@@ -5,22 +5,22 @@
    "en": "Enchanted forest",
    "tag": "wild",
    "scene": [
-    "moon oak root bridge",
-    "moon oak woodland shrine",
-    "moon oak fern ravine",
-    "moon oak mushroom ring",
-    "moon oak treehouse",
-    "moon oak hidden pond",
-    "moon oak fallen trunk",
-    "moon oak seed nursery"
+    "root bridge",
+    "moonlit clearing",
+    "fern ravine",
+    "mushroom ring",
+    "woodland shrine",
+    "hidden pond",
+    "fallen trunk",
+    "seed nursery"
    ],
    "subject": [
-    "moon oak seed vault",
-    "moon oak carved totem",
-    "moon oak flowering arch",
-    "moon oak spiral staircase",
-    "moon oak hollow bell",
-    "forest warden carrying the moon oak seal",
+    "lantern caught in ivy",
+    "carved owl totem",
+    "flowering arch",
+    "stairway of living roots",
+    "hollow silver bell",
+    "forest warden in a leaf cloak",
     "white stag"
    ],
    "near": [
@@ -33,31 +33,30 @@
     "leaves orbit an unseen heart",
     "roots braid into letters",
     "blossoms open in sequence"
-   ],
-   "material": "moon oak"
+   ]
   },
   {
-   "es": "Árboles gigantes",
+   "es": "Arboleda de gigantes",
    "en": "Titan grove",
    "tag": "wild",
    "scene": [
-    "redwood root bridge",
-    "redwood woodland shrine",
-    "redwood fern ravine",
-    "redwood mushroom ring",
-    "redwood treehouse",
-    "redwood hidden pond",
-    "redwood fallen trunk",
-    "redwood seed nursery"
+    "canopy crossroads",
+    "buttress hollow",
+    "high ropewalk",
+    "bark terrace",
+    "treetop village",
+    "resin spring",
+    "woodpecker gallery",
+    "crown lookout"
    ],
    "subject": [
-    "redwood seed vault",
-    "redwood carved totem",
-    "redwood flowering arch",
-    "redwood spiral staircase",
-    "redwood hollow bell",
-    "forest warden carrying the redwood seal",
-    "white stag"
+    "suspended seed vault",
+    "amber lift",
+    "woven lookout nest",
+    "spiral bark stair",
+    "giant pinecone gondola",
+    "canopy surveyor",
+    "red squirrel"
    ],
    "near": [
     "buttress roots",
@@ -69,31 +68,30 @@
     "branches cradle a cloud",
     "tree rings turn like dials",
     "a staircase grows from bark"
-   ],
-   "material": "redwood"
+   ]
   },
   {
    "es": "Jardín imposible",
    "en": "Impossible garden",
    "tag": "wild",
    "scene": [
-    "orchid root bridge",
-    "orchid woodland shrine",
-    "orchid fern ravine",
-    "orchid mushroom ring",
-    "orchid treehouse",
-    "orchid hidden pond",
-    "orchid fallen trunk",
-    "orchid seed nursery"
+    "orchid maze",
+    "upside-down pergola",
+    "terraced rose beds",
+    "glass lily pool",
+    "thorn labyrinth",
+    "pollinator path",
+    "ivy pavilion",
+    "hanging orchard"
    ],
    "subject": [
-    "orchid seed vault",
-    "orchid carved totem",
-    "orchid flowering arch",
-    "orchid spiral staircase",
-    "orchid hollow bell",
-    "forest warden carrying the orchid seal",
-    "white stag"
+    "walking sundial",
+    "fountain of petals",
+    "folded hedge dragon",
+    "floating trellis",
+    "giant unopened bud",
+    "blind gardener",
+    "emerald hummingbird"
    ],
    "near": [
     "orchid petals",
@@ -105,31 +103,30 @@
     "vines draw an arch in air",
     "flowers bloom backwards",
     "pollen outlines a hidden gate"
-   ],
-   "material": "orchid"
+   ]
   },
   {
    "es": "Reino diminuto",
    "en": "Miniature realm",
    "tag": "wild",
    "scene": [
-    "acorn root bridge",
-    "acorn woodland shrine",
-    "acorn fern ravine",
-    "acorn mushroom ring",
-    "acorn treehouse",
-    "acorn hidden pond",
-    "acorn fallen trunk",
-    "acorn seed nursery"
+    "acorn village",
+    "clover meadow",
+    "thimble courtyard",
+    "mossy doorstep",
+    "beetle trail",
+    "dandelion landing",
+    "mushroom awning",
+    "teacup harbour"
    ],
    "subject": [
-    "acorn seed vault",
-    "acorn carved totem",
-    "acorn flowering arch",
-    "acorn spiral staircase",
-    "acorn hollow bell",
-    "forest warden carrying the acorn seal",
-    "white stag"
+    "walnut carriage",
+    "dewdrop greenhouse",
+    "matchstick bridge",
+    "needle tower",
+    "acorn bakery",
+    "thumb-sized courier",
+    "blue snail"
    ],
    "near": [
     "pinhead dew",
@@ -141,30 +138,29 @@
     "a drop contains a forest",
     "grass bends into a tunnel",
     "a seed unfolds into a house"
-   ],
-   "material": "acorn"
+   ]
   },
   {
    "es": "Tren imposible",
    "en": "Impossible railway",
    "tag": "rail",
    "scene": [
-    "levitating steam departure hall",
-    "levitating steam viaduct",
-    "levitating steam switchyard",
-    "levitating steam luggage arcade",
-    "levitating steam clock platform",
-    "levitating steam signal tower",
-    "levitating steam engine shed",
-    "levitating steam rail cutting"
+    "departure hall",
+    "broken viaduct",
+    "gravity switchyard",
+    "luggage arcade",
+    "clock platform",
+    "signal tower",
+    "engine shed",
+    "rail cutting"
    ],
    "subject": [
-    "levitating steam sleeping carriage",
-    "levitating steam brass locomotive",
-    "levitating steam oversized ticket punch",
-    "levitating steam glass caboose",
-    "levitating steam signal clock",
-    "stationmaster carrying the levitating steam seal",
+    "glass carriage",
+    "levitating locomotive",
+    "brass switch engine",
+    "velvet caboose",
+    "winged dining car",
+    "whistle-blowing conductor",
     "carrier pigeon"
    ],
    "near": [
@@ -177,31 +173,30 @@
     "rails curl into a treble clef",
     "a locomotive sheds its shadow",
     "tickets fold into tiny trains"
-   ],
-   "material": "levitating steam"
+   ]
   },
   {
    "es": "Estación mágica",
    "en": "Magic station",
    "tag": "rail",
    "scene": [
-    "witchglass departure hall",
-    "witchglass viaduct",
-    "witchglass switchyard",
-    "witchglass luggage arcade",
-    "witchglass clock platform",
-    "witchglass signal tower",
-    "witchglass engine shed",
-    "witchglass rail cutting"
+    "witching-hour platform",
+    "bell terminal",
+    "waiting room",
+    "arched concourse",
+    "porter lodge",
+    "station arcade",
+    "moon gate",
+    "forgotten ticket hall"
    ],
    "subject": [
-    "witchglass sleeping carriage",
-    "witchglass brass locomotive",
-    "witchglass oversized ticket punch",
-    "witchglass glass caboose",
-    "witchglass signal clock",
-    "stationmaster carrying the witchglass seal",
-    "carrier pigeon"
+    "enchanted timetable",
+    "sleeping carriage",
+    "oversized ticket punch",
+    "prism clock",
+    "mirror ticket booth",
+    "stationmaster holding a key",
+    "black station cat"
    ],
    "near": [
     "a station map",
@@ -213,31 +208,30 @@
     "clock hands cast moving bridges",
     "a platform slides through a wall",
     "departure signs spell dreams"
-   ],
-   "material": "witchglass"
+   ]
   },
   {
    "es": "Expreso de cobre",
    "en": "Copper express",
    "tag": "rail",
    "scene": [
-    "copper departure hall",
-    "copper viaduct",
-    "copper switchyard",
-    "copper luggage arcade",
-    "copper clock platform",
-    "copper signal tower",
-    "copper engine shed",
-    "copper rail cutting"
+    "foundry sidings",
+    "copper truss bridge",
+    "coal depot",
+    "freight terminal",
+    "maintenance bay",
+    "iron turntable",
+    "boiler yard",
+    "railway museum"
    ],
    "subject": [
-    "copper sleeping carriage",
-    "copper brass locomotive",
-    "copper oversized ticket punch",
-    "copper glass caboose",
-    "copper signal clock",
-    "stationmaster carrying the copper seal",
-    "carrier pigeon"
+    "polished steam engine",
+    "pressure regulator",
+    "copper observation car",
+    "armoured tender",
+    "brass water crane",
+    "engineer with soot-streaked cheeks",
+    "red kite"
    ],
    "near": [
     "loose gears",
@@ -249,31 +243,30 @@
     "steam turns into a map",
     "wheels hover above the rails",
     "cogs assemble in midair"
-   ],
-   "material": "copper"
+   ]
   },
   {
    "es": "Metro onírico",
    "en": "Dream subway",
    "tag": "rail",
    "scene": [
-    "phantom departure hall",
-    "phantom viaduct",
-    "phantom switchyard",
-    "phantom luggage arcade",
-    "phantom clock platform",
-    "phantom signal tower",
-    "phantom engine shed",
-    "phantom rail cutting"
+    "subway mezzanine",
+    "tile-lined tunnel",
+    "abandoned interchange",
+    "underground kiosk",
+    "escalator shaft",
+    "ghost platform",
+    "turnstile maze",
+    "subterranean junction"
    ],
    "subject": [
-    "phantom sleeping carriage",
-    "phantom brass locomotive",
-    "phantom oversized ticket punch",
-    "phantom glass caboose",
-    "phantom signal clock",
-    "stationmaster carrying the phantom seal",
-    "carrier pigeon"
+    "driverless tram",
+    "light-filled escalator",
+    "translucent train",
+    "brass turnstile",
+    "warped route map",
+    "last passenger",
+    "albino rat"
    ],
    "near": [
     "tile fragments",
@@ -285,30 +278,29 @@
     "tunnels repeat into infinity",
     "stairs flow like water",
     "doors open onto stars"
-   ],
-   "material": "phantom"
+   ]
   },
   {
    "es": "Ciudad flotante",
    "en": "Floating city",
    "tag": "sky",
    "scene": [
-    "porcelain suspended market",
-    "porcelain mooring deck",
-    "porcelain wind temple",
-    "porcelain cloud harbor",
-    "porcelain kite terrace",
-    "porcelain floating aqueduct",
-    "porcelain high observatory",
-    "porcelain balloon hangar"
+    "suspended market",
+    "mooring deck",
+    "wind temple",
+    "cloud harbour",
+    "kite terrace",
+    "floating aqueduct",
+    "high observatory",
+    "balloon hangar"
    ],
    "subject": [
-    "porcelain winged skiff",
+    "winged skiff",
     "porcelain weather vane",
-    "porcelain sail tower",
-    "porcelain anchored airship",
-    "porcelain prayer wheel",
-    "sky pilot carrying the porcelain seal",
+    "sail tower",
+    "anchored airship",
+    "prayer wheel",
+    "sky pilot",
     "peregrine falcon"
    ],
    "near": [
@@ -321,31 +313,30 @@
     "stairs unfold in midair",
     "islands trade shadows",
     "a feather bends gravity"
-   ],
-   "material": "porcelain"
+   ]
   },
   {
    "es": "Islas del viento",
    "en": "Wind islands",
    "tag": "sky",
    "scene": [
-    "windwoven suspended market",
-    "windwoven mooring deck",
-    "windwoven wind temple",
-    "windwoven cloud harbor",
-    "windwoven kite terrace",
-    "windwoven floating aqueduct",
-    "windwoven high observatory",
-    "windwoven balloon hangar"
+    "updraft channel",
+    "kite dock",
+    "sailmaker lane",
+    "cliff anchorage",
+    "windmill ridge",
+    "glider port",
+    "windward courtyard",
+    "swinging footbridge"
    ],
    "subject": [
-    "windwoven winged skiff",
-    "windwoven weather vane",
-    "windwoven sail tower",
-    "windwoven anchored airship",
-    "windwoven prayer wheel",
-    "sky pilot carrying the windwoven seal",
-    "peregrine falcon"
+    "silk glider",
+    "kite ferry",
+    "wind harp",
+    "spinning beacon",
+    "parachute basket",
+    "wind cartographer",
+    "wandering albatross"
    ],
    "near": [
     "kite strings",
@@ -357,31 +348,30 @@
     "wind takes visible form",
     "sails gather clouds",
     "ropes climb into the void"
-   ],
-   "material": "windwoven"
+   ]
   },
   {
-   "es": "Archipiélago solar",
+   "es": "Islas solares",
    "en": "Solar isles",
    "tag": "sky",
    "scene": [
-    "sunstone suspended market",
-    "sunstone mooring deck",
-    "sunstone wind temple",
-    "sunstone cloud harbor",
-    "sunstone kite terrace",
-    "sunstone floating aqueduct",
-    "sunstone high observatory",
-    "sunstone balloon hangar"
+    "heliostat garden",
+    "sunstone quay",
+    "mirror array",
+    "radiant plaza",
+    "collector field",
+    "prism terrace",
+    "solar orchard",
+    "thermal tower"
    ],
    "subject": [
-    "sunstone winged skiff",
-    "sunstone weather vane",
-    "sunstone sail tower",
-    "sunstone anchored airship",
-    "sunstone prayer wheel",
-    "sky pilot carrying the sunstone seal",
-    "peregrine falcon"
+    "solar barque",
+    "golden heliostat",
+    "lens pavilion",
+    "facet-winged aircraft",
+    "sun dial monument",
+    "mirror keeper",
+    "sunbird"
    ],
    "near": [
     "sun prisms",
@@ -393,31 +383,30 @@
     "light pours into basins",
     "a sunbeam hardens into a road",
     "mirrors spin without support"
-   ],
-   "material": "sunstone"
+   ]
   },
   {
    "es": "Reino de nubes",
    "en": "Cloud kingdom",
    "tag": "sky",
    "scene": [
-    "cloud silk suspended market",
-    "cloud silk mooring deck",
-    "cloud silk wind temple",
-    "cloud silk cloud harbor",
-    "cloud silk kite terrace",
-    "cloud silk floating aqueduct",
-    "cloud silk high observatory",
-    "cloud silk balloon hangar"
+    "pearly causeway",
+    "cloudbank palace",
+    "mist balcony",
+    "storm gate",
+    "vapour lake",
+    "rain reservoir",
+    "high nave",
+    "dew landing"
    ],
    "subject": [
-    "cloud silk winged skiff",
-    "cloud silk weather vane",
-    "cloud silk sail tower",
-    "cloud silk anchored airship",
-    "cloud silk prayer wheel",
-    "sky pilot carrying the cloud silk seal",
-    "peregrine falcon"
+    "cloud palace",
+    "storm chariot",
+    "rain loom",
+    "weather balloon",
+    "iridescent throne",
+    "cloud shepherd",
+    "crane with silver wings"
    ],
    "near": [
     "cloud wisps",
@@ -429,8 +418,7 @@
     "clouds become marble",
     "rain falls sideways",
     "an arch dissolves into vapour"
-   ],
-   "material": "cloud silk"
+   ]
   },
   {
    "es": "Castillo lunar",
@@ -438,21 +426,21 @@
    "tag": "stone",
    "scene": [
     "moonstone gatehouse",
-    "moonstone bell court",
-    "moonstone guard tower",
-    "moonstone vaulted passage",
-    "moonstone outer wall",
-    "moonstone banquet hall",
-    "moonstone drawbridge",
-    "moonstone royal chapel"
+    "bell court",
+    "guard tower",
+    "vaulted passage",
+    "outer wall",
+    "banquet hall",
+    "drawbridge",
+    "royal chapel"
    ],
    "subject": [
-    "moonstone empty armor",
-    "moonstone broken crown",
-    "moonstone stone throne",
-    "moonstone crystal shield",
-    "moonstone heraldic standard",
-    "wandering knight carrying the moonstone seal",
+    "empty suit of armour",
+    "broken crown",
+    "stone throne",
+    "crystal shield",
+    "heraldic standard",
+    "wandering knight",
     "silver dragon"
    ],
    "near": [
@@ -465,31 +453,30 @@
     "banners reveal a forgotten battle",
     "stones drift back into place",
     "a doorway opens onto its past"
-   ],
-   "material": "moonstone"
+   ]
   },
   {
    "es": "Fantasía oscura",
    "en": "Dark fantasy",
    "tag": "stone",
    "scene": [
-    "black iron gatehouse",
-    "black iron bell court",
-    "black iron guard tower",
-    "black iron vaulted passage",
-    "black iron outer wall",
-    "black iron banquet hall",
-    "black iron drawbridge",
-    "black iron royal chapel"
+    "iron keep",
+    "ruined crypt",
+    "prison yard",
+    "forbidden hall",
+    "abandoned cloister",
+    "black altar",
+    "thorn gate",
+    "ash courtyard"
    ],
    "subject": [
-    "black iron empty armor",
-    "black iron broken crown",
-    "black iron stone throne",
-    "black iron crystal shield",
-    "black iron heraldic standard",
-    "wandering knight carrying the black iron seal",
-    "silver dragon"
+    "black iron helm",
+    "cracked reliquary",
+    "barbed crown",
+    "obsidian coffin",
+    "chain-bound door",
+    "exiled queen",
+    "black wolf"
    ],
    "near": [
     "broken shackles",
@@ -501,31 +488,30 @@
     "shadows crawl against the light",
     "stone weeps ink",
     "the walls breathe"
-   ],
-   "material": "black iron"
+   ]
   },
   {
    "es": "Aldea medieval",
    "en": "Medieval village",
    "tag": "stone",
    "scene": [
-    "oak beam gatehouse",
-    "oak beam bell court",
-    "oak beam guard tower",
-    "oak beam vaulted passage",
-    "oak beam outer wall",
-    "oak beam banquet hall",
-    "oak beam drawbridge",
-    "oak beam royal chapel"
+    "village square",
+    "thatched lane",
+    "smithy arch",
+    "well court",
+    "market crossroads",
+    "granary yard",
+    "oak palisade",
+    "chapel steps"
    ],
    "subject": [
-    "oak beam empty armor",
-    "oak beam broken crown",
-    "oak beam stone throne",
-    "oak beam crystal shield",
-    "oak beam heraldic standard",
-    "wandering knight carrying the oak beam seal",
-    "silver dragon"
+    "painted cart",
+    "carved wellhead",
+    "festival pole",
+    "wooden watchtower",
+    "blacksmith forge",
+    "travelling minstrel",
+    "grey donkey"
    ],
    "near": [
     "straw bundles",
@@ -537,31 +523,30 @@
     "a well reflects tomorrow",
     "timber sprouts leaves",
     "bells ring in perfect stillness"
-   ],
-   "material": "oak beam"
+   ]
   },
   {
    "es": "Ciudadela dragón",
    "en": "Dragon citadel",
    "tag": "stone",
    "scene": [
-    "dragonbone gatehouse",
-    "dragonbone bell court",
-    "dragonbone guard tower",
-    "dragonbone vaulted passage",
-    "dragonbone outer wall",
-    "dragonbone banquet hall",
-    "dragonbone drawbridge",
-    "dragonbone royal chapel"
+    "dragon roost",
+    "scale-lined gallery",
+    "high battlement",
+    "fire gate",
+    "dragonbone vault",
+    "hatchling court",
+    "basalt moat",
+    "watch platform"
    ],
    "subject": [
-    "dragonbone empty armor",
-    "dragonbone broken crown",
-    "dragonbone stone throne",
-    "dragonbone crystal shield",
-    "dragonbone heraldic standard",
-    "wandering knight carrying the dragonbone seal",
-    "silver dragon"
+    "dragon egg",
+    "wing-shaped throne",
+    "bronze brazier",
+    "fossil skull",
+    "ember shield",
+    "dragon rider",
+    "copper wyvern"
    ],
    "near": [
     "scorched shields",
@@ -573,31 +558,30 @@
     "embers sketch wings",
     "an ancient crest exhales fire",
     "a dragon shadow crosses the walls"
-   ],
-   "material": "dragonbone"
+   ]
   },
   {
    "es": "Casa acogedora",
    "en": "Cozy cottage",
    "tag": "home",
    "scene": [
-    "pine hearth room",
-    "pine loft",
-    "pine covered porch",
-    "pine pantry",
-    "pine attic workshop",
-    "pine winter kitchen",
-    "pine window alcove",
-    "pine reading nook"
+    "hearth room",
+    "loft",
+    "covered porch",
+    "pantry",
+    "attic workshop",
+    "winter kitchen",
+    "window alcove",
+    "reading nook"
    ],
    "subject": [
-    "pine kettle",
-    "pine patchwork chair",
-    "pine ceramic stove",
-    "pine miniature cottage",
-    "pine spinning wheel",
-    "old baker carrying the pine seal",
-    "sleeping cat"
+    "steaming kettle",
+    "patchwork chair",
+    "ceramic stove",
+    "miniature cottage",
+    "spinning wheel",
+    "old baker",
+    "sleeping tabby"
    ],
    "near": [
     "bread crumbs",
@@ -609,31 +593,30 @@
     "steam sketches a distant village",
     "shadows knit a blanket",
     "a toy house grows windows"
-   ],
-   "material": "pine"
+   ]
   },
   {
    "es": "Cabaña nevada",
    "en": "Snow cabin",
    "tag": "home",
    "scene": [
-    "cedar hearth room",
-    "cedar loft",
-    "cedar covered porch",
-    "cedar pantry",
-    "cedar attic workshop",
-    "cedar winter kitchen",
-    "cedar window alcove",
-    "cedar reading nook"
+    "cabin vestibule",
+    "log bedroom",
+    "firewood alcove",
+    "snowbound porch",
+    "cedar kitchen",
+    "window seat",
+    "cabin loft",
+    "boot room"
    ],
    "subject": [
-    "cedar kettle",
-    "cedar patchwork chair",
-    "cedar ceramic stove",
-    "cedar miniature cottage",
-    "cedar spinning wheel",
-    "old baker carrying the cedar seal",
-    "sleeping cat"
+    "cast iron stove",
+    "rocking chair",
+    "woollen cradle",
+    "cedar chest",
+    "carved sled",
+    "woodcarver",
+    "curled husky"
    ],
    "near": [
     "pine needles",
@@ -645,31 +628,30 @@
     "frost draws a landscape",
     "snow drifts inside a jar",
     "a quilt becomes a valley"
-   ],
-   "material": "cedar"
+   ]
   },
   {
    "es": "Casa de té",
    "en": "Tea house",
    "tag": "home",
    "scene": [
-    "bamboo hearth room",
-    "bamboo loft",
-    "bamboo covered porch",
-    "bamboo pantry",
-    "bamboo attic workshop",
-    "bamboo winter kitchen",
-    "bamboo window alcove",
-    "bamboo reading nook"
+    "bamboo veranda",
+    "tea pavilion",
+    "screened dining room",
+    "tatami alcove",
+    "tea garden shelter",
+    "matting hall",
+    "paper doorway",
+    "tea preparation room"
    ],
    "subject": [
-    "bamboo kettle",
-    "bamboo patchwork chair",
-    "bamboo ceramic stove",
-    "bamboo miniature cottage",
-    "bamboo spinning wheel",
-    "old baker carrying the bamboo seal",
-    "sleeping cat"
+    "glazed teapot",
+    "bamboo screen",
+    "painted tea caddy",
+    "paper lantern",
+    "stoneware tea set",
+    "tea master",
+    "white rabbit"
    ],
    "near": [
     "bamboo trays",
@@ -681,31 +663,30 @@
     "tea reflects the moon",
     "a paper screen becomes sky",
     "petals hover in a spiral"
-   ],
-   "material": "bamboo"
+   ]
   },
   {
    "es": "Refugio de hadas",
    "en": "Fairy lodge",
    "tag": "home",
    "scene": [
-    "hazel hearth room",
-    "hazel loft",
-    "hazel covered porch",
-    "hazel pantry",
-    "hazel attic workshop",
-    "hazel winter kitchen",
-    "hazel window alcove",
-    "hazel reading nook"
+    "fairy hearth",
+    "mushroom parlour",
+    "twig workshop",
+    "nut shell kitchen",
+    "moss bedroom",
+    "hidden cupboard",
+    "leaf balcony",
+    "hazel doorway"
    ],
    "subject": [
-    "hazel kettle",
-    "hazel patchwork chair",
-    "hazel ceramic stove",
-    "hazel miniature cottage",
-    "hazel spinning wheel",
-    "old baker carrying the hazel seal",
-    "sleeping cat"
+    "mushroom lamp",
+    "walnut bed",
+    "thistle loom",
+    "acorn table",
+    "poppy cradle",
+    "fairy seamstress",
+    "dormouse"
    ],
    "near": [
     "nut shells",
@@ -717,30 +698,29 @@
     "a lantern grows wings",
     "a teacup fills with stars",
     "acorns tell time"
-   ],
-   "material": "hazel"
+   ]
   },
   {
    "es": "Invierno eterno",
    "en": "Eternal winter",
    "tag": "polar",
    "scene": [
-    "blue icebound shelf",
-    "blue ice glacier cave",
-    "blue ice frozen inlet",
-    "blue ice snowfield",
-    "blue ice basalt ridge",
-    "blue ice frost garden",
-    "blue icebound canyon",
-    "blue ice silent fjord"
+    "ice shelf",
+    "glacier cave",
+    "frozen inlet",
+    "snowfield",
+    "basalt ridge",
+    "frost garden",
+    "ice canyon",
+    "silent fjord"
    ],
    "subject": [
-    "blue icebound obelisk",
-    "blue ice abandoned sled",
-    "blue ice faceted dome",
-    "blue ice frozen mast",
-    "blue ice snow shrine",
-    "polar explorer carrying the blue ice seal",
+    "ice obelisk",
+    "abandoned sled",
+    "faceted dome",
+    "frozen mast",
+    "snow shrine",
+    "polar explorer",
     "arctic fox"
    ],
    "near": [
@@ -753,31 +733,30 @@
     "ice blooms into prisms",
     "snow rises in spirals",
     "echoes ripple through ice"
-   ],
-   "material": "blue ice"
+   ]
   },
   {
    "es": "Auroras",
    "en": "Aurora coast",
    "tag": "polar",
    "scene": [
-    "opal ice shelf",
-    "opal glacier cave",
-    "opal frozen inlet",
-    "opal snowfield",
-    "opal basalt ridge",
-    "opal frost garden",
-    "opal ice canyon",
-    "opal silent fjord"
+    "aurora beach",
+    "icebound pier",
+    "tidal shelf",
+    "frozen bay",
+    "northern headland",
+    "opal shore",
+    "polar lagoon",
+    "sea arch"
    ],
    "subject": [
-    "opal ice obelisk",
-    "opal abandoned sled",
-    "opal faceted dome",
-    "opal frozen mast",
-    "opal snow shrine",
-    "polar explorer carrying the opal seal",
-    "arctic fox"
+    "opal lighthouse",
+    "icebound fishing boat",
+    "signal mirror",
+    "coastal watch hut",
+    "aurora compass",
+    "northern fisher",
+    "harp seal"
    ],
    "near": [
     "salt crystals",
@@ -789,31 +768,30 @@
     "auroras touch the ground",
     "light pools in footprints",
     "the horizon undulates"
-   ],
-   "material": "opal"
+   ]
   },
   {
    "es": "Tundra de cristal",
    "en": "Crystal tundra",
    "tag": "polar",
    "scene": [
-    "quartz ice shelf",
-    "quartz glacier cave",
-    "quartz frozen inlet",
-    "quartz snowfield",
-    "quartz basalt ridge",
-    "quartz frost garden",
-    "quartz ice canyon",
-    "quartz silent fjord"
+    "quartz plain",
+    "amethyst hollow",
+    "geode field",
+    "crystal pass",
+    "shattered plateau",
+    "mineral gorge",
+    "frozen spring",
+    "gemstone ridge"
    ],
    "subject": [
-    "quartz ice obelisk",
-    "quartz abandoned sled",
-    "quartz faceted dome",
-    "quartz frozen mast",
-    "quartz snow shrine",
-    "polar explorer carrying the quartz seal",
-    "arctic fox"
+    "quartz sundial",
+    "crystalline yurt",
+    "geode altar",
+    "shard tower",
+    "prismatic cairn",
+    "mineral prospector",
+    "snowy owl"
    ],
    "near": [
     "quartz points",
@@ -825,31 +803,30 @@
     "crystals hum in waves",
     "facets reveal other worlds",
     "geodes crack open to starlight"
-   ],
-   "material": "quartz"
+   ]
   },
   {
    "es": "Montaña blanca",
    "en": "White mountain",
    "tag": "polar",
    "scene": [
-    "alabaster ice shelf",
-    "alabaster glacier cave",
-    "alabaster frozen inlet",
-    "alabaster snowfield",
-    "alabaster basalt ridge",
-    "alabaster frost garden",
-    "alabaster ice canyon",
-    "alabaster silent fjord"
+    "summit trail",
+    "avalanche chute",
+    "high saddle",
+    "scree basin",
+    "alpine shelf",
+    "snow cornice",
+    "glacier pass",
+    "white summit"
    ],
    "subject": [
-    "alabaster ice obelisk",
-    "alabaster abandoned sled",
-    "alabaster faceted dome",
-    "alabaster frozen mast",
-    "alabaster snow shrine",
-    "polar explorer carrying the alabaster seal",
-    "arctic fox"
+    "alabaster arch",
+    "rope bridge",
+    "buried tent",
+    "stone cairn",
+    "cliffside refuge",
+    "mountain guide",
+    "snow leopard"
    ],
    "near": [
     "snow cornices",
@@ -861,30 +838,29 @@
     "a summit floats free",
     "avalanches freeze in place",
     "a pass opens in solid rock"
-   ],
-   "material": "alabaster"
+   ]
   },
   {
    "es": "Cielos estrellados",
    "en": "Starry skies",
    "tag": "cosmos",
    "scene": [
-    "stellar meteor field",
-    "stellar lunar basin",
-    "stellar orbital temple",
-    "stellar star nursery",
-    "stellar comet trail",
-    "stellar planetary ring",
-    "stellar gravity well",
-    "stellar nebula shelf"
+    "meteor field",
+    "orbital temple",
+    "star nursery",
+    "comet trail",
+    "planetary ring",
+    "gravity well",
+    "nebula shelf",
+    "starlight terrace"
    ],
    "subject": [
-    "stellar orrery",
-    "stellar ringed monolith",
-    "stellar crystal satellite",
-    "stellar solar barge",
-    "stellar fractured sphere",
-    "star navigator carrying the stellar seal",
+    "celestial orrery",
+    "ringed monolith",
+    "crystal satellite",
+    "solar barge",
+    "fractured sphere",
+    "star navigator",
     "celestial whale"
    ],
    "near": [
@@ -897,31 +873,30 @@
     "constellations stitch themselves together",
     "time splits into shells",
     "stars pour through a crack"
-   ],
-   "material": "stellar"
+   ]
   },
   {
    "es": "Lunas gigantes",
    "en": "Giant moons",
    "tag": "cosmos",
    "scene": [
-    "lunar meteor field",
-    "lunar lunar basin",
-    "lunar orbital temple",
-    "lunar star nursery",
-    "lunar comet trail",
-    "lunar planetary ring",
-    "lunar gravity well",
-    "lunar nebula shelf"
+    "lunar basin",
+    "crater rim",
+    "moon valley",
+    "eclipse plain",
+    "lava tube entrance",
+    "dust sea",
+    "satellite ridge",
+    "lunar terminator"
    ],
    "subject": [
-    "lunar orrery",
-    "lunar ringed monolith",
-    "lunar crystal satellite",
-    "lunar solar barge",
-    "lunar fractured sphere",
-    "star navigator carrying the lunar seal",
-    "celestial whale"
+    "lunar rover",
+    "giant crescent",
+    "impact spire",
+    "abandoned lander",
+    "moon dial",
+    "astronaut in a gold visor",
+    "moon hare"
    ],
    "near": [
     "moon dust",
@@ -933,31 +908,30 @@
     "a second moon unfolds",
     "craters fill with silver",
     "gravity lifts a ribbon of dust"
-   ],
-   "material": "lunar"
+   ]
   },
   {
    "es": "Galaxias",
    "en": "Galaxies",
    "tag": "cosmos",
    "scene": [
-    "galactic meteor field",
-    "galactic lunar basin",
-    "galactic orbital temple",
-    "galactic star nursery",
-    "galactic comet trail",
-    "galactic planetary ring",
-    "galactic gravity well",
-    "galactic nebula shelf"
+    "spiral arm",
+    "galactic core",
+    "nebula corridor",
+    "stellar cloud",
+    "quasar jet",
+    "interstellar gulf",
+    "dust lane",
+    "galaxy cluster"
    ],
    "subject": [
-    "galactic orrery",
-    "galactic ringed monolith",
-    "galactic crystal satellite",
-    "galactic solar barge",
-    "galactic fractured sphere",
-    "star navigator carrying the galactic seal",
-    "celestial whale"
+    "spiral galaxy",
+    "pulsar",
+    "orbital city",
+    "ring of stars",
+    "interstellar sail",
+    "cosmic voyager",
+    "star serpent"
    ],
    "near": [
     "plasma threads",
@@ -969,31 +943,30 @@
     "spiral arms intertwine",
     "a nebula forms an eye",
     "a galaxy folds inward"
-   ],
-   "material": "galactic"
+   ]
   },
   {
    "es": "Océano cósmico",
    "en": "Cosmic ocean",
    "tag": "cosmos",
    "scene": [
-    "astral tide meteor field",
-    "astral tide lunar basin",
-    "astral tide orbital temple",
-    "astral tide star nursery",
-    "astral tide comet trail",
-    "astral tide planetary ring",
-    "astral tide gravity well",
-    "astral tide nebula shelf"
+    "astral reef",
+    "tide of stars",
+    "celestial strait",
+    "cosmic whirlpool",
+    "silver current",
+    "comet harbour",
+    "star lagoon",
+    "nebular ocean"
    ],
    "subject": [
-    "astral tide orrery",
-    "astral tide ringed monolith",
-    "astral tide crystal satellite",
-    "astral tide solar barge",
-    "astral tide fractured sphere",
-    "star navigator carrying the astral tide seal",
-    "celestial whale"
+    "planet-bearing wave",
+    "comet schooner",
+    "astral buoy",
+    "star fishing boat",
+    "spiral maelstrom",
+    "celestial mariner",
+    "cosmic jellyfish"
    ],
    "near": [
     "star foam",
@@ -1005,30 +978,29 @@
     "waves carry planets",
     "an ocean spills into space",
     "a whirlpool opens onto infinity"
-   ],
-   "material": "astral tide"
+   ]
   },
   {
    "es": "Mundo submarino",
    "en": "Underwater realm",
    "tag": "sea",
    "scene": [
-    "mother-of-pearl reef arch",
-    "mother-of-pearl kelp corridor",
-    "mother-of-pearl drowned plaza",
-    "mother-of-pearl coral shelf",
-    "mother-of-pearl tidal grotto",
-    "mother-of-pearl ship graveyard",
-    "mother-of-pearl pearl farm",
-    "mother-of-pearl deep trench"
+    "reef arch",
+    "kelp corridor",
+    "drowned plaza",
+    "coral shelf",
+    "tidal grotto",
+    "ship graveyard",
+    "pearl farm",
+    "deep trench"
    ],
    "subject": [
-    "mother-of-pearl shell palace",
-    "mother-of-pearl sunken bell",
-    "mother-of-pearl pearl throne",
-    "mother-of-pearl coral harp",
-    "mother-of-pearl nautilus vessel",
-    "reef diver carrying the mother-of-pearl seal",
+    "shell palace",
+    "sunken bell",
+    "pearl throne",
+    "coral harp",
+    "nautilus vessel",
+    "reef diver",
     "manta ray"
    ],
    "near": [
@@ -1041,31 +1013,30 @@
     "bubbles form a staircase",
     "tides carry whispers in glass beads",
     "coral traces a map"
-   ],
-   "material": "mother-of-pearl"
+   ]
   },
   {
    "es": "Atlántida",
    "en": "Atlantis",
    "tag": "sea",
    "scene": [
-    "marble reef arch",
-    "marble kelp corridor",
-    "marble drowned plaza",
-    "marble coral shelf",
-    "marble tidal grotto",
-    "marble ship graveyard",
-    "marble pearl farm",
-    "marble deep trench"
+    "submerged agora",
+    "marble ruins",
+    "drowned avenue",
+    "statue garden",
+    "half-buried temple",
+    "ancient harbour",
+    "underwater amphitheatre",
+    "flooded palace"
    ],
    "subject": [
-    "marble shell palace",
-    "marble sunken bell",
-    "marble pearl throne",
-    "marble coral harp",
-    "marble nautilus vessel",
-    "reef diver carrying the marble seal",
-    "manta ray"
+    "marble chariot",
+    "fallen colossus",
+    "ancient crown",
+    "bronze trident",
+    "alabaster temple",
+    "helmeted archaeologist",
+    "leatherback turtle"
    ],
    "near": [
     "marble chips",
@@ -1077,31 +1048,30 @@
     "columns rise from sand",
     "statues turn their heads",
     "ruins rebuild in reverse"
-   ],
-   "material": "marble"
+   ]
   },
   {
    "es": "Abismo luminoso",
    "en": "Luminous abyss",
    "tag": "sea",
    "scene": [
-    "bioluminescent reef arch",
-    "bioluminescent kelp corridor",
-    "bioluminescent drowned plaza",
-    "bioluminescent coral shelf",
-    "bioluminescent tidal grotto",
-    "bioluminescent ship graveyard",
-    "bioluminescent pearl farm",
-    "bioluminescent deep trench"
+    "vent field",
+    "abyssal canyon",
+    "black smoker ridge",
+    "deep sea plain",
+    "trench wall",
+    "hydrothermal chimney",
+    "basalt fissure",
+    "midnight reef"
    ],
    "subject": [
-    "bioluminescent shell palace",
-    "bioluminescent sunken bell",
-    "bioluminescent pearl throne",
-    "bioluminescent coral harp",
-    "bioluminescent nautilus vessel",
-    "reef diver carrying the bioluminescent seal",
-    "manta ray"
+    "luminous siphonophore",
+    "deep-sea probe",
+    "glowing anemone",
+    "glass submarine",
+    "geothermal vent",
+    "dive suit operator",
+    "anglerfish"
    ],
    "near": [
     "glowing spores",
@@ -1113,31 +1083,30 @@
     "darkness parts like silk",
     "vents release geometric rings",
     "the trench pulses with light"
-   ],
-   "material": "bioluminescent"
+   ]
   },
   {
    "es": "Mar de sirenas",
    "en": "Siren sea",
    "tag": "sea",
    "scene": [
-    "abalone reef arch",
-    "abalone kelp corridor",
-    "abalone drowned plaza",
-    "abalone coral shelf",
-    "abalone tidal grotto",
-    "abalone ship graveyard",
-    "abalone pearl farm",
-    "abalone deep trench"
+    "siren lagoon",
+    "coral ballroom",
+    "shell garden",
+    "pearl grotto",
+    "sunken music hall",
+    "sea grass valley",
+    "sea cave",
+    "crystal reef"
    ],
    "subject": [
-    "abalone shell palace",
-    "abalone sunken bell",
-    "abalone pearl throne",
-    "abalone coral harp",
-    "abalone nautilus vessel",
-    "reef diver carrying the abalone seal",
-    "manta ray"
+    "abalone lyre",
+    "shell coronet",
+    "pearl mirror",
+    "coral organ",
+    "spiral shell horn",
+    "pearl collector",
+    "spotted seahorse"
    ],
    "near": [
     "pearl strings",
@@ -1149,30 +1118,29 @@
     "a song shapes the currents",
     "pearls align into runes",
     "water braids itself"
-   ],
-   "material": "abalone"
+   ]
   },
   {
    "es": "Biblioteca mágica",
    "en": "Magic library",
    "tag": "lore",
    "scene": [
-    "enchanted vellum scriptorium",
-    "enchanted vellum map room",
-    "enchanted vellum rotunda",
-    "enchanted vellum archive",
-    "enchanted vellum scroll gallery",
-    "enchanted vellum bookbindery",
-    "enchanted vellum study",
-    "enchanted vellum ink workshop"
+    "scriptorium",
+    "map room",
+    "rotunda",
+    "archive",
+    "scroll gallery",
+    "bookbindery",
+    "study",
+    "ink workshop"
    ],
    "subject": [
-    "enchanted vellum open atlas",
-    "enchanted vellum runic portal",
-    "enchanted vellum quill automaton",
-    "enchanted vellum sealed codex",
-    "enchanted vellum astrolabe",
-    "apprentice mage carrying the enchanted vellum seal",
+    "open atlas",
+    "runic portal",
+    "quill automaton",
+    "sealed codex",
+    "astrolabe",
+    "apprentice mage",
     "raven"
    ],
    "near": [
@@ -1185,31 +1153,30 @@
     "words escape their margins",
     "maps redraw the horizon",
     "pages turn into a winding road"
-   ],
-   "material": "enchanted vellum"
+   ]
   },
   {
    "es": "Portales",
    "en": "Portals",
    "tag": "lore",
    "scene": [
-    "dimensional scriptorium",
-    "dimensional map room",
-    "dimensional rotunda",
-    "dimensional archive",
-    "dimensional scroll gallery",
-    "dimensional bookbindery",
-    "dimensional study",
-    "dimensional ink workshop"
+    "gateway hall",
+    "door archive",
+    "threshold chamber",
+    "mirror vestibule",
+    "gate laboratory",
+    "portal gallery",
+    "key workshop",
+    "circular antechamber"
    ],
    "subject": [
-    "dimensional open atlas",
-    "dimensional runic portal",
-    "dimensional quill automaton",
-    "dimensional sealed codex",
-    "dimensional astrolabe",
-    "apprentice mage carrying the dimensional seal",
-    "raven"
+    "dimensional arch",
+    "glowing keyhole",
+    "door without walls",
+    "folding gateway",
+    "glass lock",
+    "gatekeeper",
+    "red fox"
    ],
    "near": [
     "portal shards",
@@ -1221,31 +1188,30 @@
     "two rooms overlap",
     "a threshold floats free",
     "a keyhole widens into a landscape"
-   ],
-   "material": "dimensional"
+   ]
   },
   {
    "es": "Archivo de sueños",
    "en": "Dream archive",
    "tag": "lore",
    "scene": [
-    "dreamwoven scriptorium",
-    "dreamwoven map room",
-    "dreamwoven rotunda",
-    "dreamwoven archive",
-    "dreamwoven scroll gallery",
-    "dreamwoven bookbindery",
-    "dreamwoven study",
-    "dreamwoven ink workshop"
+    "dream vault",
+    "sleeping gallery",
+    "quiet stacks",
+    "memory hall",
+    "velvet alcove",
+    "dream study",
+    "night archive",
+    "pillow library"
    ],
    "subject": [
-    "dreamwoven open atlas",
-    "dreamwoven runic portal",
-    "dreamwoven quill automaton",
-    "dreamwoven sealed codex",
-    "dreamwoven astrolabe",
-    "apprentice mage carrying the dreamwoven seal",
-    "raven"
+    "bottled memory",
+    "unfinished journal",
+    "dream catcher",
+    "velvet-bound volume",
+    "silver quill",
+    "sleepwalker",
+    "barn owl"
    ],
    "near": [
     "folded letters",
@@ -1257,31 +1223,30 @@
     "dreams drift out of bottles",
     "memories pool on the floor",
     "ink becomes mist"
-   ],
-   "material": "dreamwoven"
+   ]
   },
   {
    "es": "Torre del tiempo",
    "en": "Time tower",
    "tag": "lore",
    "scene": [
-    "clockwork scriptorium",
-    "clockwork map room",
-    "clockwork rotunda",
-    "clockwork archive",
-    "clockwork scroll gallery",
-    "clockwork bookbindery",
-    "clockwork study",
-    "clockwork ink workshop"
+    "clock tower",
+    "pendulum chamber",
+    "mechanism gallery",
+    "time archive",
+    "gear loft",
+    "clockmaker study",
+    "hourglass room",
+    "watch workshop"
    ],
    "subject": [
-    "clockwork open atlas",
-    "clockwork runic portal",
-    "clockwork quill automaton",
-    "clockwork sealed codex",
-    "clockwork astrolabe",
-    "apprentice mage carrying the clockwork seal",
-    "raven"
+    "clockwork orrery",
+    "giant escapement",
+    "pendulum",
+    "fractured hourglass",
+    "astronomical clock",
+    "watchmaker",
+    "clockwork magpie"
    ],
    "near": [
     "watch springs",
@@ -1293,30 +1258,29 @@
     "sand flows upward",
     "shadows run backwards",
     "an instant repeats in layers"
-   ],
-   "material": "clockwork"
+   ]
   },
   {
    "es": "Steampunk",
    "en": "Steampunk",
    "tag": "city",
    "scene": [
-    "steam-powered canal district",
-    "steam-powered central square",
-    "steam-powered tower garden",
-    "steam-powered covered bazaar",
-    "steam-powered old quay",
-    "steam-powered artisan quarter",
-    "steam-powered rooftop orchard",
-    "steam-powered public baths"
+    "canal district",
+    "factory square",
+    "boiler quarter",
+    "covered bazaar",
+    "old quay",
+    "artisan quarter",
+    "rooftop workshop",
+    "public baths"
    ],
    "subject": [
-    "steam-powered clockwork fountain",
-    "steam-powered tiled pavilion",
-    "steam-powered mechanical tree",
-    "steam-powered mirror gate",
-    "steam-powered ancient statue",
-    "masked artisan carrying the steam-powered seal",
+    "clockwork fountain",
+    "tiled pavilion",
+    "mechanical tree",
+    "steam organ",
+    "brass automaton",
+    "masked artisan",
     "bronze griffin"
    ],
    "near": [
@@ -1329,31 +1293,30 @@
     "pipes twist into branches",
     "steam hardens into glass",
     "gears bend space"
-   ],
-   "material": "steam-powered"
+   ]
   },
   {
    "es": "Solarpunk",
    "en": "Solarpunk",
    "tag": "city",
    "scene": [
-    "solar glass canal district",
-    "solar glass central square",
-    "solar glass tower garden",
-    "solar glass covered bazaar",
-    "solar glass old quay",
-    "solar glass artisan quarter",
-    "solar glass rooftop orchard",
-    "solar glass public baths"
+    "canopy plaza",
+    "solar greenhouse",
+    "roof orchard",
+    "green transit hub",
+    "algae farm",
+    "hydroponic market",
+    "water garden",
+    "vertical park"
    ],
    "subject": [
-    "solar glass clockwork fountain",
-    "solar glass tiled pavilion",
-    "solar glass mechanical tree",
-    "solar glass mirror gate",
-    "solar glass ancient statue",
-    "masked artisan carrying the solar glass seal",
-    "bronze griffin"
+    "solar glass tower",
+    "rain collector",
+    "petal turbine",
+    "seed exchange kiosk",
+    "solar tram",
+    "urban beekeeper",
+    "swallowtail butterfly"
    ],
    "near": [
     "solar cells",
@@ -1365,31 +1328,30 @@
     "leaves track invisible suns",
     "light sprouts from soil",
     "glass grows like vines"
-   ],
-   "material": "solar glass"
+   ]
   },
   {
    "es": "Civilización perdida",
    "en": "Lost civilization",
    "tag": "city",
    "scene": [
-    "jade canal district",
-    "jade central square",
-    "jade tower garden",
-    "jade covered bazaar",
-    "jade old quay",
-    "jade artisan quarter",
-    "jade rooftop orchard",
-    "jade public baths"
+    "jade avenue",
+    "buried courtyard",
+    "overgrown forum",
+    "stone causeway",
+    "ruined observatory",
+    "ritual pool",
+    "terraced city",
+    "ancient aqueduct"
    ],
    "subject": [
-    "jade clockwork fountain",
-    "jade tiled pavilion",
-    "jade mechanical tree",
-    "jade mirror gate",
-    "jade ancient statue",
-    "masked artisan carrying the jade seal",
-    "bronze griffin"
+    "jade idol",
+    "calendar wheel",
+    "ceremonial arch",
+    "weathered stele",
+    "ancient statue",
+    "ruin explorer",
+    "jaguar"
    ],
    "near": [
     "jade beads",
@@ -1401,31 +1363,30 @@
     "streets rearrange into a maze",
     "inscriptions glow in sequence",
     "a city returns as a mirage"
-   ],
-   "material": "jade"
+   ]
   },
   {
    "es": "Arquitectura surrealista",
    "en": "Surreal architecture",
    "tag": "city",
    "scene": [
-    "inverted canal district",
-    "inverted central square",
-    "inverted tower garden",
-    "inverted covered bazaar",
-    "inverted old quay",
-    "inverted artisan quarter",
-    "inverted rooftop orchard",
-    "inverted public baths"
+    "inverted square",
+    "folded street",
+    "looping arcade",
+    "impossible staircase",
+    "tilted boulevard",
+    "mirror canal",
+    "gravity plaza",
+    "twisted colonnade"
    ],
    "subject": [
-    "inverted clockwork fountain",
-    "inverted tiled pavilion",
-    "inverted mechanical tree",
-    "inverted mirror gate",
-    "inverted ancient statue",
-    "masked artisan carrying the inverted seal",
-    "bronze griffin"
+    "mirror gate",
+    "upside-down house",
+    "folded tower",
+    "spiral bridge",
+    "floating staircase",
+    "masked architect",
+    "flamingo"
    ],
    "near": [
     "loose cobbles",
@@ -1437,8 +1398,7 @@
     "buildings fold like paper",
     "windows reflect another century",
     "stairs meet their own beginnings"
-   ],
-   "material": "inverted"
+   ]
   }
  ],
  "style": [
@@ -1746,10 +1706,21 @@
   "tranquility"
  ],
  "profiles": {
-  "SD1.5": "{base}{subject}, {scene}, {frame}, {light}, {style}, {color}{magic}",
-  "SDXL": "{base}{subject} at the {scene}, {frame}. {depth}{light}, {air}, {color}, {style}, {lens}, {mood}{magic}",
-  "FLUX": "{base}Show the {subject} at the {scene} in a {frame}. {depth}Use {light} and {color} tones to convey {mood}. Render in the style of {style} with {lens} and {air}{magic}.",
-  "Generic": "{base}{scene} featuring the {subject}. {depth}{frame}, {light}, {air}, {style}, {color}, {mood}{magic}"
+  "SD1.5": [
+   "{base}{subject}, {scene}, {frame}, {light}, {style}, {color}{magic}"
+  ],
+  "SDXL": [
+   "{base}{subject} at the {scene}, {frame}. {depth}{light}, {air}, {color}, {style}, {lens}, {mood}{magic}",
+   "{base}At the {scene}, the {subject} draws the eye. {frame}, {light}, {air}. {depth}{style}, {color}, {mood}, {lens}{magic}",
+   "{base}Focus on the {subject} against the {scene}. {depth}{frame}, {style}, {color}, {light}, {air}, {lens}, {mood}{magic}"
+  ],
+  "FLUX": [
+   "{base}Show the {subject} at the {scene}. Use a {frame} composition. {depth}Use {light} and {color} tones to convey {mood}. Render in the style of {style} with {lens} and {air}{magic}",
+   "{base}At the {scene}, make the {subject} the focal point. {depth}Compose a {frame} view in {color} tones. Use {light}, {air} and {lens} for a sense of {mood}. Visual style — {style}{magic}"
+  ],
+  "Generic": [
+   "{base}{scene} featuring the {subject}. {depth}{frame}, {light}, {air}, {style}, {color}, {mood}{magic}"
+  ]
  },
  "rules": {
   "sea": [
@@ -1811,6 +1782,158 @@
     0,
     13
    ]
+  ],
+  "inside": [
+   [
+    0,
+    5
+   ],
+   [
+    10,
+    20
+   ]
+  ],
+  "rail": [
+   [
+    5,
+    50
+   ],
+   [
+    0,
+    13
+   ]
+  ]
+ },
+ "extraLocks": {
+  "style": [
+   "photorealism",
+   "cinematic"
+  ],
+  "color": [
+   "blue and violet"
+  ]
+ },
+ "backdrop": {
+  "wild": [
+   "a wall of tangled leaves",
+   "a canopy of crossing branches",
+   "overlapping silhouettes of trees"
+  ],
+  "rail": [
+   "a receding line of signals",
+   "a curve of converging tracks",
+   "the far end of the line"
+  ],
+  "sky": [
+   "a chain of floating islands",
+   "distant cloud banks",
+   "the faint outline of a sky port"
+  ],
+  "stone": [
+   "a distant stone arch",
+   "a succession of shadowed doorways",
+   "the outline of an old tower"
+  ],
+  "home": [
+   "a half-open door",
+   "a patterned curtain",
+   "a row of timber beams"
+  ],
+  "polar": [
+   "a ridge of blue ice",
+   "successive bands of snow",
+   "a distant glacial wall"
+  ],
+  "cosmos": [
+   "a veil of stars",
+   "the arc of a remote planet",
+   "a cluster of dim constellations"
+  ],
+  "sea": [
+   "a darkening expanse of water",
+   "a distant shelf of rock",
+   "a curtain of rising bubbles"
+  ],
+  "lore": [
+   "a distant arched window",
+   "a row of tall cabinets",
+   "a shadowed gallery"
+  ],
+  "city": [
+   "a distant colonnade",
+   "overlapping rooftops",
+   "the far side of the district"
+  ]
+ },
+ "depthPatterns": [
+  "In the foreground, {near}. In the distance, {far}.",
+  "The view opens past {near} toward {far}.",
+  "At the lower edge, {near}. Beyond the focal point, {far}.",
+  "The composition leads from {near} in the foreground to {far}.",
+  "Frame the lower edge with {near}. Keep {far} soft.",
+  "Nearest the viewer, {near}. On the far side, {far}."
+ ],
+ "interior": [
+  "waiting room",
+  "engine shed",
+  "subway mezzanine",
+  "tile-lined tunnel",
+  "underground kiosk",
+  "escalator shaft",
+  "subterranean junction",
+  "vaulted passage",
+  "banquet hall",
+  "royal chapel",
+  "ruined crypt",
+  "forbidden hall",
+  "dragonbone vault",
+  "glacier cave",
+  "covered bazaar",
+  "public baths",
+  "solar greenhouse"
+ ],
+ "exclusions": {
+  "wet": [
+   "soft rain",
+   "light drizzle",
+   "passing storm",
+   "freezing rain",
+   "overcast daylight"
+  ],
+  "sun": [
+   "midday sun",
+   "golden hour",
+   "winter sunlight",
+   "first sunrise rays",
+   "setting sun",
+   "morning sunshine",
+   "late afternoon sun"
+  ],
+  "flat": [
+   "cyanotype",
+   "silverpoint",
+   "graphite study",
+   "charcoal sketch",
+   "ink wash",
+   "woodcut",
+   "sumi-e",
+   "scratchboard",
+   "architectural etching",
+   "linocut",
+   "ink stippling",
+   "block print",
+   "stone lithograph",
+   "anatomical engraving"
+  ],
+  "illustrationLens": [
+   "soft bloom",
+   "selective focus",
+   "soft vignette",
+   "crisp microcontrast",
+   "matte blacks",
+   "shadow lift",
+   "satin finish",
+   "soft highlight rolloff"
   ]
  }
 }

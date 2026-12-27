@@ -99,7 +99,9 @@ def forge(seed, profile='SDXL', **o):
     w=C['world'][i]
     j=int(o.get('mix',-1))
     b=C['world'][j] if 0<=j<len(C['world']) and C['world'][j]['tag']==w['tag'] else w
-    light,air=C['rules'].get(w['tag'],C['rules']['default'])
+    scene=pick('scene',b['scene'])
+    tag='inside' if scene in C['interior'] else w['tag']
+    light,air=C['rules'].get(tag,C['rules']['default'])
     dark=roll('dark')<n('dark')
     subjects=w['subject'][:5]
     for idx,k in enumerate(['human','animal'],5):
@@ -108,24 +110,32 @@ def forge(seed, profile='SDXL', **o):
             break
         if o.get(k)!='off': subjects.append(w['subject'][idx])
     v={k:pick(k,C[k]) for k in ['frame','color','lens']}
-    v.update(world=i,subject=pick('subject',subjects),scene=pick('scene',b['scene']),
+    v.update(world=i,subject=pick('subject',subjects),scene=scene,
              near=pick('near',w['near']),event=pick('event',b['event']),
              style=pick('style',['photorealism'] if roll('real')<n('real') else C['style']),
              mood=pick('mood',C['mood'][10:20] if dark else C['mood'][:10]+C['mood'][20:]),
              light=pick('light',C['light'][light[0]:min(light[1],20) if dark else light[1]]),
              air=pick('air',C['air'][slice(*air)]))
-    if locks.get('style') in C['style']+['photorealism']: v['style']=locks['style']
+    for key,extra in C['extraLocks'].items():
+        if locks.get(key) in C[key]+extra: v[key]=locks[key]
     if locks.get('light') in C['light'][slice(*light)]: v['light']=locks['light']
     if locks.get('mood') in C['mood']: v['mood']=locks['mood']
     v['base']=o.get('base','').strip()
     if v['base']: v['base']+=', '
-    v['depth']=f"Beyond {v['near']}, the {w['en'].lower()} fades into the distance. " if n('detail')>=30 else ''
-    v['magic']=', '+v['event'] if roll('eventChance',300)<sum(map(n,['magic','fantasy','surreal'])) and n('fantasy') else ''
+    rules=C['exclusions']
+    if v['light'] in rules['sun'] and v['air'] in rules['wet']:
+        v['air']=pick('dry',[x for x in C['air'][slice(*air)] if x not in rules['wet']])
+    if v['style'] in rules['flat'] and v['lens'] not in rules['illustrationLens']:
+        v['lens']=pick('finish',rules['illustrationLens'])
+    v['far']=pick('far',C['backdrop'][w['tag']])
+    v['depthIndex']=roll('depth',len(C['depthPatterns']))
+    depth=C['depthPatterns'][v['depthIndex']].format(**v)
+    v['depth']=depth+' ' if n('detail')>=30 else ''
+    magic=roll('eventChance',300)<sum(map(n,['magic','fantasy','surreal'])) and n('fantasy')
+    v['magic']=('. '+v['event'][0].upper()+v['event'][1:]+'.' if magic else '.') if profile!='SD1.5' else (', '+v['event'] if magic else '')
     v['frame']=o.get('format','landscape')+' '+v['frame']
-    scene=v['scene']
-    if w==b and w['material'] in v['subject']:
-        scene=scene.removeprefix(w['material']+' ')
-    positive=C['profiles'][profile].format(**dict(v,scene=scene))
+    v['layout']=roll('layout',len(C['profiles'][profile]))
+    positive=C['profiles'][profile][v['layout']].format(**v)
     negative='' if profile=='FLUX' else ', '.join(filter(None,['watermark, text, distorted anatomy' if profile.startswith('SD') else '',o.get('exclude','').strip()]))
     return positive,negative,seed,json.dumps(dict(seed=seed,profile=profile,options=o,parts=v),ensure_ascii=False)
 

@@ -19,3 +19,4 @@ Prueba Ciudad flotante con SDXL y semilla 42. Los [ejemplos API](workflows) nece
 ![Interfaz móvil](docs/390.png)
 
 MIT se propone para revisión del propietario. No se ha incorporado una licencia.
+Consulta el [contrato de enlaces NOCTILVA v1](docs/noctilva.md) y el [vocabulario JSON](site/noctilva-v1.json).

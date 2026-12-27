@@ -10,3 +10,4 @@ node_modules/
 *.png
 !docs/*.png
 !site/*.png
+Integracion/

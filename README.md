@@ -27,3 +27,4 @@ The browser stores ratings and history locally. Surprise adjusts world selection
 Use Python 3.10+ and Node 20+. Run `python -m unittest test_node` and `python check.py`. Deploy only site/ to a static host supporting clean HTML paths. [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 MIT is proposed, pending owner approval. No MIT license is granted by this proposal.
+See the [NOCTILVA v1 deep link contract](docs/noctilva.md) and [shared JSON vocabulary](site/noctilva-v1.json).

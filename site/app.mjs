@@ -1,3 +1,4 @@
+import {readLink} from './noctilva.mjs'
 import {forge} from './engine.mjs'
 const C=await (await fetch('/catalog.json')).json()
 const lang=document.documentElement.lang,t=(es,en)=>lang==='en'?en:es,$=id=>document.getElementById(id)
@@ -18,12 +19,12 @@ ${['human','animal'].map((k,i)=>select(k,i?t('Animales','Animals'):t('Personas',
 ${select('mix',t('Mezcla compatible','Compatible blend'),['Auto'])}
 <label>${t('Exclusiones · sin negativo en FLUX','Exclusions · no negative for FLUX')}<input id="exclude" maxlength="500"></label>
 <div id="locks" class="fields"></div><div class="row"><button id="preset">${t('Guardar preset','Save preset')}</button><button id="restore">${t('Restaurar','Restore')}</button><button id="config">↓ JSON</button><input id="file" type=file accept=".json"></div></details></section>
-<section><small id="meta"></small><h2>${t('Tu escena','Your scene')}</h2><label>${t('Positivo','Positive')}<textarea id="pos" rows="7"></textarea></label>
+<section id="result"><small id="meta"></small><h2>${t('Tu escena','Your scene')}</h2><label>${t('Positivo','Positive')}<textarea id="pos" rows="7"></textarea></label>
 <label>${t('Negativo','Negative')}<textarea id="neg" rows="2"></textarea></label>
-<div class="row"><button id="copy">${t('Copiar','Copy')}</button><button id="vary">${t('Variar','Vary')}</button><button id="fav" aria-label="Favorito / Favorite">♡</button><button id="compare">${t('Comparar','Compare')}</button></div><p id="status" role="status"></p><div id="batch" class="row"></div>
+<div class="row"><button id="copy" class="primary">${t('Copiar positivo','Copy positive')}</button><button id="copyNeg">${t('Copiar negativo','Copy negative')}</button><button id="vary">${t('Variar','Vary')}</button><button id="fav" aria-label="Favorito / Favorite">♡</button><button id="compare">${t('Comparar','Compare')}</button></div><p id="status" role="status"></p><div id="batch" class="row"></div>
 <div class="row"><small>${t('Descargar','Download')}</small><button id="txt">TXT</button><button id="csv">CSV</button><button id="json">JSON</button></div>
 <div id="private"></div></section></div>
-<details><summary>${t('Historial y preferencias','History and preferences')}</summary><div class="row"><button aria-label="Favoritos / Favorites" id="stars">♡</button><button id="stats"></button><button id="backup">↓ JSON</button><button id="clear">${t('Borrar datos','Clear data')}</button><button id="undo">${t('Deshacer','Undo')}</button></div><label>${t('Valorar escena actual','Rate current scene')}<input id="rating" type=range min=1 max=5></label><label>${t('Motivo de rechazo','Rejection reason')}<input id="reason"></label><button id="reject">${t('Rechazar','Reject')}</button><div id="history"></div></details><dialog id="modal"><p id="message"></p><button id="close">OK</button></dialog>`
+<details><summary>${t('Historial y preferencias','History and preferences')}</summary><div class="row"><button aria-label="Favoritos / Favorites" id="stars">♡</button><button id="stats"></button><button id="backup">↓ JSON</button><button id="clear">${t('Borrar datos','Clear data')}</button><button id="undo">${t('Deshacer','Undo')}</button></div><label>${t('Valorar escena actual','Rate current scene')}<input id="rating" type=range min=1 max=5></label><label>${t('Motivo de rechazo','Rejection reason')}<input id="reason"></label><button id="reject">${t('Rechazar','Reject')}</button><label>${t('Buscar en el historial','Search history')}<input type=search id=search></label><div id="history"></div></details><dialog id="modal"><p id="message"></p><button id="close">OK</button></dialog>`
 const fields=['profile','base','exclude','format','human','animal','count','seed',...Object.keys(sliders)]
 let historyData=JSON.parse(localStorage.getItem('ff1')||'[]'),batch=[],current,stars=false,undo,reference
 function blend(){
@@ -37,7 +38,7 @@ function options(){
  const o=Object.fromEntries(fields.map(k=>[k,$(k).value]))
  o.seed=+$('seed').value>>>0;o.world=$('world').selectedIndex-1;o.mix=+$('mix').value;o.locks={}
  for(const k of keys)if($('l'+k)?.checked)o.locks[k]=current.parts[k]
- if(Object.keys(o.locks).length)o.world=current.parts.world
+ if(Object.keys(o.locks).length&&o.world<0)o.world=current.parts.world
  return o
 }
 function restore(o){
@@ -47,23 +48,37 @@ function restore(o){
  for(const k in sliders)$(k).oninput()
 }
 function save(){
+ renderHistory()
+ persist()
+}
+function persist(){
  try{localStorage.setItem('ff1',JSON.stringify(historyData))}catch{$('status').textContent=t('Almacenamiento lleno','Storage full')}
+}
+$('search').oninput=renderHistory
+function renderHistory(){
+ $('stars').textContent=t('♥ Favoritos','♥ Favorites')
+ $('stars').setAttribute('aria-pressed',String(stars))
  $('stats').textContent=historyData.length+' · ★ '+historyData.filter(x=>x.rating>=4).length+' · × '+historyData.filter(x=>x.rejected).length
  $('history').replaceChildren()
- for(const x of historyData.filter(x=>!stars||x.fav)){
+ for(const x of historyData.filter(x=>(!stars||x.fav)&&x.positive.toLowerCase().includes($('search').value.toLowerCase()))){
  const b=document.createElement('button');b.textContent=(x.fav?'♥ ':'')+(x.rating||'–')+' ★ '+x.positive.slice(0,100)
- b.onclick=()=>{batch=[x];show(x)};$('history').append(b)}
+ b.onclick=()=>{batch=[x];show(x);$('result').scrollIntoView()};$('history').append(b)}
 }
 function show(x){
  current=x;if(historyData.includes(x)){historyData=[x,...historyData.filter(y=>y!==x)];save()}restore(x.options)
  $('pos').value=x.positive;$('neg').value=x.negative;$('meta').textContent=x.profile+' / '+x.seed+' · '+worlds[x.parts.world+1]
- $('fav').textContent=x.fav?'♥':'♡';$('rating').value=x.rating||3;$('reason').value=x.reason||''
+ favoriteLabel();$('rating').value=x.rating||3;$('reason').value=x.reason||''
  $('locks').replaceChildren()
  for(const k of keys){
  const l=document.createElement('label'),a=document.createElement('input')
  a.type='checkbox';a.id='l'+k;a.checked=!!x.options.locks?.[k];l.append(a,' 🔒 '+x.parts[k]);$('locks').append(l)}
  $('batch').replaceChildren()
- if(batch.length>1)batch.forEach((r,i)=>{let b=document.createElement('button');b.textContent=i+1;b.onclick=()=>show(r);$('batch').append(b)})
+ if(batch.length>1){
+ const indicator=document.createElement('span')
+ indicator.textContent=(batch.indexOf(x)+1)+' / '+batch.length
+ $('batch').append(indicator)
+ }
+ if(batch.length>1)batch.forEach((r,i)=>{let b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-pressed',String(r===x));b.onclick=()=>show(r);$('batch').append(b)})
 }
 function generate(o,fixed=false){
  batch=[]
@@ -72,14 +87,17 @@ function generate(o,fixed=false){
  let x
  for(let tries=0;tries<15;tries++){
  x=forge(C,{...o,seed:(o.seed+i+skipped)>>>0})
- if(fixed||!batch.some(y=>y.parts.subject===x.parts.subject&&y.parts.scene===x.parts.scene)&&!historyData.some(y=>y.positive===x.positive))break
+ const recent=batch.slice(-12)
+ const similar=recent.some(y=>y.parts.subject===x.parts.subject&&y.parts.scene===x.parts.scene)
+ const duplicate=historyData.some(y=>y.positive===x.positive)
+ if(fixed||(!duplicate&&!similar)||tries===14)break
  skipped++
  }
  const known=historyData.find(y=>y.positive===x.positive)
  batch.push(known||x);if(!known)historyData.unshift(x)
  }
  historyData=historyData.filter((x,i)=>i<300||x.fav||x.rating).slice(0,800)
- historyData=[batch[0],...historyData.filter(x=>x!==batch[0])];show(batch[0]);save();$('status').textContent=batch.length+' · '+t('Similares omitidos','Similar skipped')+' '+skipped
+ historyData=[batch[0],...historyData.filter(x=>x!==batch[0])];show(batch[0]);$('status').textContent=batch.length+' · '+t('Similares omitidos','Similar skipped')+' '+skipped
 }
 for(const k in sliders)$(k).oninput=()=>$(k).previousElementSibling.value=$(k).value
 let explicit=false
@@ -96,10 +114,27 @@ function modal(s){$('message').textContent=s;$('modal').showModal()}
 $('close').onclick=()=>$('modal').close()
 $('ai').onclick=()=>modal(t('La web funciona sin inferencia. Ollama es opcional en Studio privado.','No inference on this site. Optional Ollama is available in private Studio.'))
 $('compare').onclick=()=>{if(reference){modal(reference+' ↔ '+current.positive);reference=null}else{reference=current.positive;$('status').textContent=t('Elige otra escena y pulsa Comparar','Choose another scene and compare again')}}
-$('pos').oninput=$('neg').oninput=()=>{current.positive=$('pos').value;current.negative=$('neg').value;save()}
-$('copy').onclick=async()=>{await navigator.clipboard.writeText(current.positive);$('status').textContent='✓'}
-$('fav').onclick=()=>{current.fav=!current.fav;$('fav').textContent=current.fav?'♥':'♡';save()}
-$('stars').onclick=()=>{stars=!stars;save()}
+$('pos').oninput=$('neg').oninput=()=>{current.positive=$('pos').value;current.negative=$('neg').value;persist()}
+$('pos').onchange=$('neg').onchange=renderHistory
+async function copy(id){
+ const input=$(id)
+ if(!input.value){$('status').textContent=t('Campo vacío','Empty field');return}
+ try{
+  await navigator.clipboard.writeText(input.value)
+  $('status').textContent=t('✓ Texto copiado','✓ Text copied')
+ }catch{
+  input.focus();input.select()
+  $('status').textContent=t('Texto seleccionado. Usa Copiar.','Text selected. Use Copy.')
+ }
+}
+$('copy').onclick=()=>copy('pos')
+$('copyNeg').onclick=()=>copy('neg')
+function favoriteLabel(){
+ $('fav').setAttribute('aria-pressed',String(!!current.fav))
+ $('fav').textContent=current.fav?t('♥ Guardado','♥ Saved'):t('♡ Favorito','♡ Favorite')
+}
+$('fav').onclick=()=>{current.fav=!current.fav;favoriteLabel();save()}
+$('stars').onclick=()=>{stars=!stars;renderHistory()}
 $('rating').onchange=()=>{current.rating=+$('rating').value;current.rejected=false;save()}
 $('reject').onclick=()=>{current.rejected=true;current.reason=$('reason').value;save()}
 $('stats').onclick=()=>modal(t('Sorpréndeme pondera cada universo según estrellas, favoritos y rechazos. Sin entrenamiento.','Surprise weights worlds by ratings, favorites and rejections. No training.'))
@@ -124,5 +159,33 @@ $('file').onchange=async e=>{
  else if(valid(a))generate(a,true);else throw Error()
  }catch{modal('JSON inválido / Invalid JSON')}
 }
-if(historyData.length){batch=[historyData[0]];show(batch[0]);save()}else generate({...options(),world:8},true)
+let inspiration
+if(location.search){
+ try{
+  const vocabulary=await (await fetch('/noctilva-v1.json',{referrerPolicy:'no-referrer'})).json()
+  inspiration=readLink(location.search,vocabulary,C)
+ }catch{ /* The regular generator remains available offline. */ }
+}
+if(inspiration){
+ const {options:creative,href}=inspiration
+ const panel=document.createElement('aside')
+ panel.className='inspiration row'
+ const badge=document.createElement('strong')
+ badge.textContent=t('Inspirado en NOCTILVA','Inspired by NOCTILVA')
+ const vary=document.createElement('button')
+ vary.textContent=t('Crear otra variación','Create another variation')
+ const defaults=options()
+ const create=()=>generate({...defaults,...creative,base:'',exclude:'',count:'1',profile:'SDXL',mix:-1,seed:random()})
+ vary.onclick=()=>{create();$('result').scrollIntoView({block:'start'})}
+ panel.append(badge,vary)
+ if(href){
+  const back=document.createElement('a')
+  back.href=href
+  back.rel='noreferrer'
+  back.textContent=t('Volver a la obra original','Back to the original artwork')
+  panel.append(back)
+ }
+ document.querySelector('.hero').after(panel)
+ create()
+}else if(historyData.length){batch=[historyData[0]];show(batch[0]);save()}else generate({...options(),world:8},true)
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')

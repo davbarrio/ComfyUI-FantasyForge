@@ -15,3 +15,4 @@ jobs:
           node-version: '22'
       - run: python -m unittest test_node
       - run: python check.py
+      - run: node tests/noctilva.mjs

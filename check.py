@@ -27,3 +27,36 @@ for path in Path('workflows').glob('*.json'):
 for k in 'light style mood frame color lens scene subject event near air'.split():
     v=json.loads(forge(42,world=8)[-1])['parts']
     assert json.loads(forge(100,world=8,locks={k:v[k]})[-1])['parts'][k]==v[k],k
+linked=dict(seed=42,world=0,locks=dict(style='cinematic',color='blue and violet',light='moonlight',mood='mystery'))
+assert list(forge(**linked)[:2])==json.loads(subprocess.check_output(['node','tests/check.mjs'],input=json.dumps([linked]).encode()))
+
+groups={k:[x for w in C['world'] for x in w[k]] for k in ('scene','subject','near','event')}
+groups.update({k:C[k] for k in 'style light air frame color lens mood'.split()})
+groups['world']=[w['en'] for w in C['world']]
+groups['backdrop']=[x for xs in C['backdrop'].values() for x in xs]
+assert sum(map(len,groups.values()))==1240
+for k,values in groups.items():
+    assert len(set(x.casefold().strip() for x in values))==len(values),k
+    assert all(x and x==x.strip() and '  ' not in x for x in values)
+assert len({w['es'] for w in C['world']})==40
+assert set(C['backdrop'])=={w['tag'] for w in C['world']}
+assert set(C['interior'])<=set(groups['scene'])
+layouts=set()
+subjects=set()
+pairs=set()
+for seed in range(500):
+    prompt,_,_,meta=forge(seed)
+    v=json.loads(meta)['parts']
+    w=C['world'][v['world']]
+    assert v['subject'] in prompt and v['near'] in prompt and v['far'] in prompt
+    assert v['far'] in C['backdrop'][w['tag']]
+    assert 'fades into the distance' not in prompt and 'carrying the' not in v['subject']
+    r=C['exclusions']
+    assert not (v['light'] in r['sun'] and v['air'] in r['wet'])
+    assert v['style'] not in r['flat'] or v['lens'] in r['illustrationLens']
+    if v['scene'] in C['interior']: assert v['light'] in C['light'][:5]
+    layouts.add((v['layout'],v['depthIndex']))
+    subjects.add(v['subject'])
+    pairs.add((v['subject'],v['scene']))
+assert len(layouts)>=15 and len(subjects)>=220 and len(pairs)>=440
+print('500 SDXL',len(layouts),len(subjects),len(pairs))
