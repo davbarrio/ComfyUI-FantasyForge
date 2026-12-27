@@ -1,6 +1,6 @@
 # FantasyForge by TEKLAB
 
-[Open the generator](https://fantasyforge.pages.dev/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
+[Open the generator](https://fantasyforge.teklabtools.com/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
 
 Create English fantasy prompts locally with a seed, a world and a model profile. No GPU, account or model download is needed for text generation. This prerelease awaits hardware testing in ComfyUI.
 
@@ -20,7 +20,7 @@ Restart and search for FantasyForge in TEKLAB. Existing TeklabFantasyForge graph
 
 Try SDXL, Floating city and seed 42. Change the image sampler seed separately. For FLUX use positive conditioning and the appropriate model workflow. Its negative output is empty. The [SDXL](workflows/SDXL.json) and [SD 1.5](workflows/SD1.5.json) files are **API graphs**, not canvas exports. Replace SELECT_LOCAL_CHECKPOINT.safetensors with the exact installed checkpoint before submitting as the prompt field to your local ComfyUI API. They have been checked structurally only.
 
-The browser stores ratings and history locally. Surprise adjusts world selection using ratings and rejections. This does not train a model. Export JSON before clearing storage. Private production tools and NOCTILVA assets are excluded.
+The browser stores ratings and history locally. Surprise adjusts world selection using ratings and rejections. This does not train a model. Export JSON before clearing storage. Private production tools and [NOCTILVA](https://noctilva.com/) assets are excluded.
 
 ## Development
 
