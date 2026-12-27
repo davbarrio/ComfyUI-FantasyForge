@@ -1,0 +1,12 @@
+.private/
+*.zip
+*.sqlite*
+__pycache__/
+.wrangler/
+.env*
+node_modules/
+*.log
+*.cmd
+*.png
+!docs/*.png
+!site/*.png

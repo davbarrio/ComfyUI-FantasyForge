@@ -75,3 +75,113 @@ class FantasyForge:
 
 NODE_CLASS_MAPPINGS = {"TeklabFantasyForge": FantasyForge}
 NODE_DISPLAY_NAME_MAPPINGS = {"TeklabFantasyForge": "FantasyForge · TEKLAB"}
+
+import json
+from pathlib import Path
+C = json.loads((Path(__file__).parent/'site/catalog.json').read_text('utf8'))
+
+def forge(seed, profile='SDXL', **o):
+    seed = int(seed) % 2**32
+    locks = dict(o.get('locks', {}))
+    if 'frame' in locks: locks['frame']=locks['frame'].removeprefix(o.get('format','landscape')+' ')
+    def n(key):
+        return int(o.get(key,50))
+    def roll(k,size=100):
+        x=seed
+        for char in k:
+            x=(x*1664525+1013904223+ord(char))%2**32
+        x=((x^(x>>16))*2246822507)%2**32
+        return (x^(x>>13))%size
+    def pick(k,a):
+        return locks[k] if locks.get(k) in a else a[roll(k,len(a))]
+    i=int(o.get('world',-1))
+    if i<0: i=roll('world',len(C['world']))
+    w=C['world'][i]
+    j=int(o.get('mix',-1))
+    b=C['world'][j] if 0<=j<len(C['world']) and C['world'][j]['tag']==w['tag'] else w
+    light,air=C['rules'].get(w['tag'],C['rules']['default'])
+    dark=roll('dark')<n('dark')
+    subjects=w['subject'][:5]
+    for idx,k in enumerate(['human','animal'],5):
+        if o.get(k)=='only':
+            subjects=[w['subject'][idx]]
+            break
+        if o.get(k)!='off': subjects.append(w['subject'][idx])
+    v={k:pick(k,C[k]) for k in ['frame','color','lens']}
+    v.update(world=i,subject=pick('subject',subjects),scene=pick('scene',b['scene']),
+             near=pick('near',w['near']),event=pick('event',b['event']),
+             style=pick('style',['photorealism'] if roll('real')<n('real') else C['style']),
+             mood=pick('mood',C['mood'][10:20] if dark else C['mood'][:10]+C['mood'][20:]),
+             light=pick('light',C['light'][light[0]:min(light[1],20) if dark else light[1]]),
+             air=pick('air',C['air'][slice(*air)]))
+    if locks.get('style') in C['style']+['photorealism']: v['style']=locks['style']
+    if locks.get('light') in C['light'][slice(*light)]: v['light']=locks['light']
+    if locks.get('mood') in C['mood']: v['mood']=locks['mood']
+    v['base']=o.get('base','').strip()
+    if v['base']: v['base']+=', '
+    v['depth']=f"Beyond {v['near']}, the {w['en'].lower()} fades into the distance. " if n('detail')>=30 else ''
+    v['magic']=', '+v['event'] if roll('eventChance',300)<sum(map(n,['magic','fantasy','surreal'])) and n('fantasy') else ''
+    v['frame']=o.get('format','landscape')+' '+v['frame']
+    scene=v['scene']
+    if w==b and w['material'] in v['subject']:
+        scene=scene.removeprefix(w['material']+' ')
+    positive=C['profiles'][profile].format(**dict(v,scene=scene))
+    negative='' if profile=='FLUX' else ', '.join(filter(None,['watermark, text, distorted anatomy' if profile.startswith('SD') else '',o.get('exclude','').strip()]))
+    return positive,negative,seed,json.dumps(dict(seed=seed,profile=profile,options=o,parts=v),ensure_ascii=False)
+
+class Generator:
+    CATEGORY='TEKLAB/FantasyForge'
+    FUNCTION='run'
+    RETURN_TYPES=('STRING','STRING','INT','STRING')
+    RETURN_NAMES=('positive','negative','seed','metadata')
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {'required':dict(seed=('INT',dict(default=42,min=0,max=4294967295)),profile=(list(C['profiles']),dict(default='SDXL')),universe=(['Auto']+[w['en'] for w in C['world']],),base=('STRING',dict(multiline=True,default='')),exclude=('STRING',dict(default='')))}
+    def run(self,seed,profile='SDXL',universe='Auto',**o):
+        o['world']=self.INPUT_TYPES()['required']['universe'][0].index(universe)-1
+        return forge(seed,profile,**o)
+
+class Advanced(Generator):
+    @classmethod
+    def INPUT_TYPES(cls):
+        r=super().INPUT_TYPES()
+        r['required'].update({k:('INT',dict(default=50,min=0,max=100)) for k in 'magic fantasy surreal real dark detail'.split()})
+        r['required'].update(format=(['landscape','portrait','square'],),human=(['auto','off','only'],),animal=(['auto','off','only'],))
+        return r
+
+class Batch(Advanced):
+    OUTPUT_IS_LIST=(True,)*4
+    @classmethod
+    def INPUT_TYPES(cls):
+        r=super().INPUT_TYPES()
+        r['required']['count']=('INT',dict(default=5,min=1,max=100))
+        return r
+    def run(self,seed,count=5,**kwargs):
+        return tuple(map(list,zip(*(super(Batch,self).run(seed+i,**kwargs) for i in range(count)))))
+
+class Variations(Generator):
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {'required':dict(seed=super().INPUT_TYPES()['required']['seed'],metadata=('STRING',dict(forceInput=True)))}
+    def run(self,seed,metadata):
+        m=json.loads(metadata)
+        o=m['options']
+        o.update(world=m['parts']['world'],locks=dict(o.get('locks',{}),subject=m['parts']['subject']))
+        return forge(seed,m['profile'],**o)
+
+class Viewer:
+    CATEGORY=Generator.CATEGORY
+    OUTPUT_NODE=True
+    RETURN_TYPES=('STRING',)
+    FUNCTION='show'
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {'required':{'prompt':('STRING',{'forceInput':True})}}
+    def show(self,prompt):
+        print('[FantasyForge]',prompt)
+        return {'ui':{'text':[prompt]},'result':(prompt,)}
+
+for node in (Generator,Advanced,Batch,Variations,Viewer):
+    key='FantasyForge'+node.__name__
+    NODE_CLASS_MAPPINGS[key]=node
+    NODE_DISPLAY_NAME_MAPPINGS[key]='FantasyForge '+('Prompt Viewer' if node is Viewer else node.__name__)

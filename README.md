@@ -1,19 +1,29 @@
-# FantasyForge · TEKLAB
+# FantasyForge by TEKLAB
 
-Offline English fantasy prompt generator for ComfyUI. Spanish controls. No API keys, model downloads or extra dependencies. Version 0.1.0.
+[Open the generator](https://fantasyforge.pages.dev/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
 
-## Instalación
+Create English fantasy prompts locally with a seed, a world and a model profile. No GPU, account or model download is needed for text generation. This prerelease awaits hardware testing in ComfyUI.
 
-Copia la carpeta ComfyUI-FantasyForge dentro de ComfyUI/custom_nodes. Comprueba que __init__.py está directamente dentro de ComfyUI-FantasyForge. Reinicia ComfyUI y busca FantasyForge en TEKLAB.
+![FantasyForge desktop](docs/1440.png)
 
-## Primera escena
+## Install manually
 
-1. Abre tu flujo SDXL normal y añade FantasyForge.
-2. En cada CLIP Text Encode convierte el campo text en entrada si todavía no aparece el conector.
-3. Conecta positive al text del codificador positivo y negative al del negativo. Conserva las conexiones CLIP y KSampler existentes.
-4. Selecciona Ferrocarril astral y semilla 42. Fija la semilla del nodo y cambia solo el estilo para mantener el tema, la luz y el encuadre del texto. Para comparar imágenes fija también la semilla del KSampler. La composición visual puede variar.
-5. Usa increment en la semilla del nodo para variar el texto en una cola. Las combinaciones pueden repetirse. Escribe detalles extra en inglés o deja el negativo vacío si tu flujo lo requiere.
+Close ComfyUI. From its custom_nodes directory run
 
-18 escenas originales × 5 estilos × 5 luces × 4 encuadres. Para ampliar el catálogo edita WORLDS en __init__.py y reinicia.
+```sh
+git clone https://github.com/davbarrio/ComfyUI-FantasyForge.git
+```
 
-Pruebas locales con Python 3 desde esta carpeta: python test_node.py. Pendiente de validación dentro de ComfyUI.
+Restart and search for FantasyForge in TEKLAB. Existing TeklabFantasyForge graphs keep the original two strings. Generator and Advanced emit positive and negative strings, integer seed and JSON metadata. Feed the strings to CLIP Text Encode. Connect metadata to Variations and change its seed to preserve the subject. Batch emits lists. Viewer passes text through and prints it to the server console. Avoid private text in shared logs.
+
+## Example
+
+Try SDXL, Floating city and seed 42. Change the image sampler seed separately. For FLUX use positive conditioning and the appropriate model workflow. Its negative output is empty. The [SDXL](workflows/SDXL.json) and [SD 1.5](workflows/SD1.5.json) files are **API graphs**, not canvas exports. Replace SELECT_LOCAL_CHECKPOINT.safetensors with the exact installed checkpoint before submitting as the prompt field to your local ComfyUI API. They have been checked structurally only.
+
+The browser stores ratings and history locally. Surprise adjusts world selection using ratings and rejections. This does not train a model. Export JSON before clearing storage. Private production tools and NOCTILVA assets are excluded.
+
+## Development
+
+Use Python 3.10+ and Node 20+. Run `python -m unittest test_node` and `python check.py`. Deploy only site/ to a static host supporting clean HTML paths. [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+MIT is proposed, pending owner approval. No MIT license is granted by this proposal.
