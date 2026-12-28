@@ -7,10 +7,11 @@ const sliders={fantasy:t('Fantasía','Fantasy'),magic:t('Magia','Magic'),real:t(
 const select=(id,label,arr)=>'<label>'+label+'<select id="'+id+'">'+arr.map(x=>'<option>'+x+'</option>').join('')+'</select></label>'
 const worlds=['Auto',...C.world.map(w=>w[lang])]
 const keys=['subject','scene','style','light','color','lens','mood','air','near','event','frame']
-$('app').innerHTML=`<div class="hero"><small>✦ ${t('Estudio de prompts','Prompt studio')} / 01</small><h1>${t('Forja tu universo','Forge your universe')}</h1><p>${t('De una idea a una escena de fantasía. Crea y guarda prompts en inglés directamente en tu navegador.','Turn an idea into a fantasy scene. Create and save English prompts in your browser.')}</p></div>
+$('app').innerHTML=`
 <div class="grid"><section><div class="row"><h2>${t('Universo','Universe')}</h2><button id="ai">✧ ${t('IA local','Local AI')}</button></div>
-<div class="tiles">${[0,4,8,12].map((x,i)=>'<button data-w="'+x+'" style="filter:hue-rotate('+i*75+'deg)">'+worlds[x+1]+'</button>').join('')}</div>
+<div class="tiles">${[0,4,12,30,17,32].map((x,i)=>'<button data-w="'+x+'"><span aria-hidden="true">'+['♧','✧','♜','◈','❄','☽'][i]+'</span>'+worlds[x+1]+'</button>').join('')}</div>
 ${select('world',t('Los 40 universos','All 40 worlds'),worlds)}
+<div class="fields" id="direction">${['style','color','mood','frame'].map((k,i)=>select('pick'+k,[t('Estilo','Style'),t('Paleta','Palette'),t('Emoción','Mood'),t('Composición','Composition')][i],['Auto',...new Set([...(C.extraLocks[k]||[]),...C[k]])])).join('')}</div>
 <label>${t('Idea base en inglés','Base idea in English')}<input id="base" maxlength="800" placeholder="A lantern beside a silver river"></label>
 <div class="fields">${select('profile',t('Modelo','Model'),['SDXL','FLUX','SD1.5','Generic'])}${select('count',t('Cantidad','Batch'),[1,5,10,25,50,100])}</div>
 <div class="row"><button id="go" class="primary">✦ ${t('Generar prompt','Generate prompt')}</button><button id="surprise">⚄ ${t('Sorpréndeme','Surprise me')}</button></div>
@@ -37,14 +38,23 @@ blend()
 function options(){
  const o=Object.fromEntries(fields.map(k=>[k,$(k).value]))
  o.seed=+$('seed').value>>>0;o.world=$('world').selectedIndex-1;o.mix=+$('mix').value;o.locks={}
- for(const k of keys)if($('l'+k)?.checked)o.locks[k]=current.parts[k]
- if(Object.keys(o.locks).length&&o.world<0)o.world=current.parts.world
+ for(const k of keys)if($('l'+k)?.checked&&!$('pick'+k))o.locks[k]=current.parts[k]
+ for(const k of ['style','color','mood','frame']){
+  const choice=$('pick'+k)
+  if(choice.selectedIndex>0)o.locks[k]=choice.value
+ }
+ if(keys.some(k=>$('l'+k)?.checked&&!$('pick'+k)).length&&o.world<0)o.world=current.parts.world
  return o
 }
 function restore(o){
  if(!C.profiles[o.profile]||!Number.isInteger(o.world)||o.world< -1||o.world>=40)throw Error()
  for(const k of fields)if(o[k]!=null)$(k).value=o[k]
  $('world').selectedIndex=o.world+1;blend();$('mix').value=o.mix??-1
+ for(const k of ['style','color','mood','frame']){
+  const choice=$('pick'+k)
+  choice.value=o.locks?.[k]||'Auto'
+  if(choice.selectedIndex<0)choice.selectedIndex=0
+ }
  for(const k in sliders)$(k).oninput()
 }
 function save(){
@@ -70,6 +80,7 @@ function show(x){
  favoriteLabel();$('rating').value=x.rating||3;$('reason').value=x.reason||''
  $('locks').replaceChildren()
  for(const k of keys){
+ if($('pick'+k))continue
  const l=document.createElement('label'),a=document.createElement('input')
  a.type='checkbox';a.id='l'+k;a.checked=!!x.options.locks?.[k];l.append(a,' 🔒 '+x.parts[k]);$('locks').append(l)}
  $('batch').replaceChildren()
@@ -109,7 +120,7 @@ $('surprise').onclick=()=>{
  let r=Math.random()*weights.reduce((a,b)=>a+b)
  generate({...options(),world:weights.findIndex(x=>(r-=x)<0),mix:-1,seed:random(),locks:{},base:''})
 }
-document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('world').selectedIndex=+b.dataset.w+1;blend();generate({...options(),world:+b.dataset.w,locks:{},seed:random()})})
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('world').selectedIndex=+b.dataset.w+1;blend();generate({...options(),world:+b.dataset.w,seed:random()})})
 function modal(s){$('message').textContent=s;$('modal').showModal()}
 $('close').onclick=()=>$('modal').close()
 $('ai').onclick=()=>modal(t('La web funciona sin inferencia. Ollama es opcional en Studio privado.','No inference on this site. Optional Ollama is available in private Studio.'))
@@ -187,5 +198,29 @@ if(inspiration){
  }
  document.querySelector('.hero').after(panel)
  create()
+}else if(/^#scene-[0-5]$/.test(location.hash)){
+ recipe(document.querySelector('[href="'+location.hash+'"][data-recipe]'))
 }else if(historyData.length){batch=[historyData[0]];show(batch[0]);save()}else generate({...options(),world:8},true)
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
+
+function recipe(link){
+ const [world,style,color,mood,frame]=JSON.parse(link.dataset.recipe)
+ generate({...options(),world,mix:-1,base:'',count:1,seed:random(),locks:{style,color,mood,frame}})
+ document.querySelector('#app').scrollIntoView()
+}
+document.querySelectorAll('[data-recipe]').forEach(link=>link.onclick=e=>{
+ e.preventDefault()
+ recipe(link)
+})
+for(const b of document.querySelectorAll('#go,#surprise,[data-w]')){
+ b.addEventListener('click',()=>{if(matchMedia('(max-width:780px)').matches)$('result').scrollIntoView()})
+}
+for(const link of document.querySelectorAll('[data-jump]')){
+ link.onclick=event=>{
+  event.preventDefault()
+  const target=document.getElementById(link.hash.slice(1))
+  target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView()
+ }
+}

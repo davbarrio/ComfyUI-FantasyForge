@@ -7,3 +7,57 @@
 #copy{flex:1 0 auto;min-width:max-content}#result .row button{min-height:44px}
 @media(max-width:780px){.hero{background-image:linear-gradient(90deg,#121127ee,#12112785),url(sky.svg);margin:14px 0}.hero h1{font-size:32px}.hero p{font-size:14px}.inspiration{margin:0 0 14px}.inspiration+.grid #result{grid-row:1}.inspiration+.grid #pos{font-size:17px}.inspiration+.grid #result h2{margin-bottom:4px}#copy,#copyNeg{flex:1 0 45%;font-size:14px;padding:10px 6px}}
 @supports (field-sizing:content){#pos{field-sizing:content;min-height:180px;max-height:420px}}
+
+/* Moonlit studio */
+body{max-width:1390px;background:radial-gradient(ellipse at 82% 0%,#142844,transparent 55vh),#080f1c;color:#f5f1e7}
+header{padding:18px 0;border:0}
+.brand{text-decoration:none;color:#fff4d7}
+nav a,.hero a{text-decoration:none;color:#eee9dd;font-size:14px}
+nav{gap:22px}
+nav a:hover,.hero a:hover{text-decoration:underline}
+.hero{margin:0 0 22px;padding:clamp(28px,3vw,48px) 5%;background:linear-gradient(90deg,#050c18dd,transparent 75%),url('/citadel.webp') center 46%/cover;border:1px solid #ffffff24;border-radius:20px}
+.hero h1{font-size:clamp(36px,4.4vw,70px);letter-spacing:-.037em}
+em,.hero a{color:#ffda90}
+.hero p{color:#e0e6f4;margin:0 0 18px;max-width:min(440px,47%)}
+.hero a{margin-right:24px;font-weight:600}
+section,article{background:#101b2c;border:1px solid #29384f}
+.grid{align-items:start}
+section h2{font-size:29px;margin:0}
+section .row{justify-content:space-between}
+input,select,textarea,button{background:#0b1424;border-color:#34445c;color:#eef3ff}
+select,button{cursor:pointer}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles button{background:linear-gradient(115deg,#203f42,#102935);padding:10px 5px;font-weight:550;font-size:13px;border-color:#ffffff20}
+.tiles button:nth-child(3n+2){background:linear-gradient(115deg,#463445,#29213b)}
+.tiles button:nth-child(3n){background:linear-gradient(115deg,#283555,#1b2547)}
+.tiles span{display:block;color:#ffdf9a;font-size:22px;line-height:1.2}
+.fields{gap:0 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{min-width:0;color:#c4cfe4}
+select,input{margin-top:5px}
+#go,.make{background:linear-gradient(105deg,#ffdf9d,#eab56b);color:#25190c}
+#go,#surprise{margin-top:10px}
+#pos{color:#fff3dc;border-color:#625640;background:#091322;font-size:18px;padding:16px}
+#meta{color:#86e3d6;letter-spacing:1.2px}
+#result h2{margin-top:8px}
+#ideas{margin-top:24px;padding:clamp(18px,3vw,42px)}
+.recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.recipes a{border:1px solid #35445e;border-radius:15px;text-decoration:none;background:linear-gradient(145deg,#283550,#0c1525);padding:20px;color:#c1cfe0;font-size:14px}
+.recipes a:nth-child(even){background:linear-gradient(145deg,#203f42,#10182a)}
+.recipes a:hover{border-color:#f5cd80}
+h3{font:23px Georgia;color:white;margin:10px 0}
+blockquote{border-left:2px solid #ffda90;margin:20px 0;padding:16px 22px;background:#0a1422;font:20px/1.6 Georgia;color:#f9deb1}
+article h2{margin:25px 0 8px}
+footer{padding-top:24px;border-top:1px solid #34445c}
+footer a{color:#b4cbd9}
+#app,#ideas{scroll-margin:14px}
+@media(max-width:850px){.recipes{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+header{gap:8px;padding:12px 0}nav{width:100%;justify-content:space-between;gap:4px}
+.hero{padding:94px 18px 18px;background:linear-gradient(0deg,#060e1cf7 10%,#060e1cc9 50%,transparent 86%),url('/citadel.webp') 87% 0/auto 74% no-repeat,#060e1c}
+.hero h1{font-size:clamp(28px,8vw,40px);margin:10px 0}.hero p{max-width:100%;margin-bottom:10px}.hero a{font-size:13px;margin-right:15px}
+.recipes{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr);gap:6px}.tiles button{font-size:12px}
+article{padding:16px}article h1{font-size:32px}#pos{font-size:16px}
+}
+#app:focus,#ideas:focus{outline:none}
+#app .row:has(#go){position:sticky;bottom:6px;z-index:1;background:#101b2cf7;padding:0 0 10px;border-radius:12px}
+@media(max-width:480px){#go,#surprise{font-size:13px;padding:12px 7px}#app .row:has(#go){gap:6px}}
