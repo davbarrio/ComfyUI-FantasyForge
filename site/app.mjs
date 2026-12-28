@@ -1,3 +1,5 @@
+import {snapshot,recover} from './batches.mjs'
+import {connect} from './connect.mjs'
 import {readLink} from './noctilva.mjs'
 import {forge} from './engine.mjs'
 const C=await (await fetch('/catalog.json')).json()
@@ -27,7 +29,11 @@ ${select('mix',t('Mezcla compatible','Compatible blend'),['Auto'])}
 <div id="private"></div></section></div>
 <details><summary>${t('Historial y preferencias','History and preferences')}</summary><div class="row"><button aria-label="Favoritos / Favorites" id="stars">♡</button><button id="stats"></button><button id="backup">↓ JSON</button><button id="clear">${t('Borrar datos','Clear data')}</button><button id="undo">${t('Deshacer','Undo')}</button></div><label>${t('Valorar escena actual','Rate current scene')}<input id="rating" type=range min=1 max=5></label><label>${t('Motivo de rechazo','Rejection reason')}<input id="reason"></label><button id="reject">${t('Rechazar','Reject')}</button><label>${t('Buscar en el historial','Search history')}<input type=search id=search></label><div id="history"></div></details><dialog id="modal"><p id="message"></p><button id="close">OK</button></dialog>`
 const fields=['profile','base','exclude','format','human','animal','count','seed',...Object.keys(sliders)]
-let historyData=JSON.parse(localStorage.getItem('ff1')||'[]'),batch=[],current,stars=false,undo,reference
+function saved(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+const session=recover({...saved('ffBatch',{}),history:saved('ff1',[])})
+let historyData=session.history,batch=[],current,stars=false,undo,reference
 function blend(){
  const w=C.world[$('world').selectedIndex-1]
  $('mix').replaceChildren(new Option('Auto','-1'))
@@ -62,7 +68,12 @@ function save(){
  persist()
 }
 function persist(){
- try{localStorage.setItem('ff1',JSON.stringify(historyData))}catch{$('status').textContent=t('Almacenamiento lleno','Storage full')}
+ try{
+  const {history,...selection}=snapshot(historyData,batch,current)
+  localStorage.removeItem('ffBatch')
+  localStorage.setItem('ff1',JSON.stringify(history))
+  if(history.length)localStorage.setItem('ffBatch',JSON.stringify(selection))
+ }catch{$('status').textContent=t('Almacenamiento lleno','Storage full')}
 }
 $('search').oninput=renderHistory
 function renderHistory(){
@@ -108,7 +119,7 @@ function generate(o,fixed=false){
  batch.push(known||x);if(!known)historyData.unshift(x)
  }
  historyData=historyData.filter((x,i)=>i<300||x.fav||x.rating).slice(0,800)
- historyData=[batch[0],...historyData.filter(x=>x!==batch[0])];show(batch[0]);$('status').textContent=batch.length+' · '+t('Similares omitidos','Similar skipped')+' '+skipped
+ historyData=[...new Set([...batch,...historyData])].slice(0,800);show(batch[0]);$('status').textContent=batch.length+' · '+t('Similares omitidos','Similar skipped')+' '+skipped
 }
 for(const k in sliders)$(k).oninput=()=>$(k).previousElementSibling.value=$(k).value
 let explicit=false
@@ -177,6 +188,10 @@ if(location.search){
   inspiration=readLink(location.search,vocabulary,C)
  }catch{ /* The regular generator remains available offline. */ }
 }
+const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'
+const samePage=history.state?.forgeSession===true
+history.replaceState({forgeSession:true},'')
+function resume(){batch=session.batch;show(batch[session.active])}
 if(inspiration){
  const {options:creative,href}=inspiration
  const panel=document.createElement('aside')
@@ -197,10 +212,10 @@ if(inspiration){
   panel.append(back)
  }
  document.querySelector('.hero').after(panel)
- create()
-}else if(/^#scene-[0-5]$/.test(location.hash)){
+ if(reload&&samePage&&session.batch.length)resume();else create()
+}else if(reload&&samePage&&session.batch.length){resume()}else if(/^#scene-[0-5]$/.test(location.hash)){
  recipe(document.querySelector('[href="'+location.hash+'"][data-recipe]'))
-}else if(historyData.length){batch=[historyData[0]];show(batch[0]);save()}else generate({...options(),world:8},true)
+}else if(historyData.length){resume()}else generate({...options(),world:8},true)
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
 
 function recipe(link){
@@ -224,3 +239,5 @@ for(const link of document.querySelectorAll('[data-jump]')){
   target.scrollIntoView()
  }
 }
+
+connect($('result'),()=>({batch,current}),t)

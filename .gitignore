@@ -11,3 +11,4 @@ node_modules/
 !docs/*.png
 !site/*.png
 Integracion/
+/PLAN-1.1.md

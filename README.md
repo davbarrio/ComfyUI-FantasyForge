@@ -28,3 +28,5 @@ Use Python 3.10+ and Node 20+. Run `python -m unittest test_node` and `python ch
 
 MIT is proposed, pending owner approval. No MIT license is granted by this proposal.
 See the [NOCTILVA v1 deep link contract](docs/noctilva.md) and [shared JSON vocabulary](site/noctilva-v1.json).
+
+## 1.1 · [Optional private rendering and batch recovery](docs/connect.md)

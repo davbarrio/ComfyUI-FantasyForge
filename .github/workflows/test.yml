@@ -17,3 +17,4 @@ jobs:
       - run: python check.py
       - run: node tests/noctilva.mjs
       - run: node tests/editorial.mjs
+      - run: node tests/batches.mjs
