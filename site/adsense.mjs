@@ -1,5 +1,5 @@
 // This companion observes the existing CMP. It never creates a second CMP.
-export const paths=['/guia','/comfyui','/sdxl','/flux','/ejemplos']
+export const paths=["/guia", "/paisajes", "/comfyui", "/sdxl", "/flux", "/negativos", "/miniaturas", "/iluminacion", "/ejemplos", "/perfiles", "/prompt-writing", "/landscapes", "/comfyui-prompts", "/sdxl-guide", "/flux-guide", "/negative-prompts", "/tiny-worlds", "/cinematic-light", "/fantasy-examples", "/model-comparison"]
 export function permitted(t,ok){
  return ok===true && t?.cmpStatus==='loaded' && t.cmpId===300 &&
   t.tcfPolicyVersion===5 && t.gdprApplies===true && t.isServiceSpecific===true &&

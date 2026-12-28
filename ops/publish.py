@@ -5,7 +5,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 site = root / 'site'
-routes = ['/guia','/comfyui','/sdxl','/flux','/ejemplos']
+routes = ['/guia', '/paisajes', '/comfyui', '/sdxl', '/flux', '/negativos', '/miniaturas', '/iluminacion', '/ejemplos', '/perfiles', '/prompt-writing', '/landscapes', '/comfyui-prompts', '/sdxl-guide', '/flux-guide', '/negative-prompts', '/tiny-worlds', '/cinematic-light', '/fantasy-examples', '/model-comparison']
 def run(*args):
     return subprocess.check_output(args, text=True).strip()
 
@@ -35,7 +35,19 @@ def prepare():
     boot=out/'consent.mjs'
     code=boot.read_text('utf8')
     require(code.count('install(')==1 and 'analytics' in code, 'Unexpected Core bootstrap')
-    code=code.replace('install(', 'const privacy=install(')
+    cfg=json.loads(code.split('install(',1)[1].strip()[:-1])
+    public=['/','/en',*routes]
+    cfg['publicPaths']=[*public,'/privacidad','/cookies','/legal']
+    cfg['analytics']['paths']=cfg['analytics']['verified']['paths']=public
+    code=code.split('install(',1)[0]+'const privacy=install('+json.dumps(cfg)+')'
+    code+="""
+if(privacy)addEventListener('forge-action',({detail})=>{
+ if(!['classic','ai','variation','copy','favorite','download','quota','noctilva'].includes(detail))return
+ const consent=Array.from(window.dataLayer||[]).reverse().find(x=>x[0]==='consent')
+ if(consent?.[2]?.analytics_storage==='granted'&&!location.search&&!location.hash)
+  fetch('/events/'+detail,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
+})
+"""
     boot.write_text("import {attachAds} from './adsense.mjs'\n"+code+"\nif(privacy)attachAds()\n",'utf8')
     for lang in ['cookies','privacidad']:
         # These already explain the active services. Avoid the legacy duplicate paragraph.
@@ -46,8 +58,15 @@ def prepare():
     for page in out.glob('*.html'):
         if page.name!='404.html':
             require(page.read_text('utf8').count('src="/consent.mjs"')==1,'Missing or duplicate CMP')
-    shutil.copyfile(root/'ops/editorial-worker.mjs',out/'_worker.js')
-    (out/'_routes.json').write_text(json.dumps(dict(version=1,include=routes,exclude=[])),'utf8')
+    worker=(root/'ops/editorial-worker.mjs').read_text('utf8')
+    ai=(root/'ops/ai.mjs').read_text('utf8')
+    (out/'_worker.js').write_text(ai.replace('export ','')+'\n'+worker[worker.index('export default'):],'utf8')
+    h=out/'_headers'
+    text=h.read_text('utf8')
+    policy=next(line for line in text.splitlines() if 'default-src' in line and 'fundingchoices' in line)
+    text=text.replace(policy,policy.replace("script-src 'self'", "script-src 'self' https://challenges.cloudflare.com").replace("frame-src 'self'", "frame-src 'self' https://challenges.cloudflare.com"))
+    h.write_text(text+''.join(path+'\n'+policy+'\n' for path in routes if path+'\n' not in text)+"https://fantasyforge.pages.dev/*\n  X-Robots-Tag: noindex\n",'utf8')
+    (out/'_routes.json').write_text(json.dumps(dict(version=1,include=routes+["/api/*","/events/*"],exclude=[])),'utf8')
     with (out/'_headers').open('a',encoding='utf8') as headers:
         headers.write('/sw.js\n  Cache-Control: no-cache\n/404\n  X-Robots-Tag: noindex\n')
     print(out,flush=True)

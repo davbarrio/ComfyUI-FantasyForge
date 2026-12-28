@@ -1,5 +1,5 @@
-const cache='forge-studio-110'
-const files=['/','/en','/app.mjs','/batches.mjs','/connect.mjs','/noctilva.mjs','/noctilva-v1.json','/engine.mjs','/catalog.json','/theme.css','/citadel.webp','/icon.png','/manifest.webmanifest','/icon192.png','/icon512.png']
+const cache='forge-studio-120'
+const files=['/','/en','/app.mjs','/batches.mjs','/create.mjs','/noctilva.mjs','/noctilva-v1.json','/engine.mjs','/catalog.json','/collections.json','/theme.css','/citadel.webp','/icon.png','/manifest.webmanifest','/icon192.png','/icon512.png']
 self.oninstall=e=>e.waitUntil((async()=>{
  const store=await caches.open(cache)
  await store.addAll(files.map(path=>new Request(path,{cache:'reload'})))

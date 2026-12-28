@@ -1,3 +1,7 @@
+# Web 1.2
+
+Bilingual prompt editor, 20 curated classic collections, ten paired guides and a fail-closed Workers AI endpoint. Private rendering stays in Studio 1.1 prerelease. No changes to the node, seed algorithm or NOCTILVA contract.
+
 # 1.0.1 prerelease
 
 Adds validated NOCTILVA links, a public vocabulary, five linked examples, new scene and subject descriptions, family backgrounds, lighting filters and mobile result controls. See [quality measurements](docs/quality-1.0.1.md). Existing history retains saved text. New renders may differ from 1.0.0. Hardware validation remains pending.

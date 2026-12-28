@@ -1,5 +1,6 @@
+import {start} from './create.mjs'
 import {snapshot,recover} from './batches.mjs'
-import {connect} from './connect.mjs'
+
 import {readLink} from './noctilva.mjs'
 import {forge} from './engine.mjs'
 const C=await (await fetch('/catalog.json')).json()
@@ -10,7 +11,7 @@ const select=(id,label,arr)=>'<label>'+label+'<select id="'+id+'">'+arr.map(x=>'
 const worlds=['Auto',...C.world.map(w=>w[lang])]
 const keys=['subject','scene','style','light','color','lens','mood','air','near','event','frame']
 $('app').innerHTML=`
-<div class="grid"><section><div class="row"><h2>${t('Universo','Universe')}</h2><button id="ai">✧ ${t('IA local','Local AI')}</button></div>
+<div class="grid"><section><div class="row"><h2>${t('Universo','Universe')}</h2></div>
 <div class="tiles">${[0,4,12,30,17,32].map((x,i)=>'<button data-w="'+x+'"><span aria-hidden="true">'+['♧','✧','♜','◈','❄','☽'][i]+'</span>'+worlds[x+1]+'</button>').join('')}</div>
 ${select('world',t('Los 40 universos','All 40 worlds'),worlds)}
 <div class="fields" id="direction">${['style','color','mood','frame'].map((k,i)=>select('pick'+k,[t('Estilo','Style'),t('Paleta','Palette'),t('Emoción','Mood'),t('Composición','Composition')][i],['Auto',...new Set([...(C.extraLocks[k]||[]),...C[k]])])).join('')}</div>
@@ -26,7 +27,7 @@ ${select('mix',t('Mezcla compatible','Compatible blend'),['Auto'])}
 <label>${t('Negativo','Negative')}<textarea id="neg" rows="2"></textarea></label>
 <div class="row"><button id="copy" class="primary">${t('Copiar positivo','Copy positive')}</button><button id="copyNeg">${t('Copiar negativo','Copy negative')}</button><button id="vary">${t('Variar','Vary')}</button><button id="fav" aria-label="Favorito / Favorite">♡</button><button id="compare">${t('Comparar','Compare')}</button></div><p id="status" role="status"></p><div id="batch" class="row"></div>
 <div class="row"><small>${t('Descargar','Download')}</small><button id="txt">TXT</button><button id="csv">CSV</button><button id="json">JSON</button></div>
-<div id="private"></div></section></div>
+</section></div>
 <details><summary>${t('Historial y preferencias','History and preferences')}</summary><div class="row"><button aria-label="Favoritos / Favorites" id="stars">♡</button><button id="stats"></button><button id="backup">↓ JSON</button><button id="clear">${t('Borrar datos','Clear data')}</button><button id="undo">${t('Deshacer','Undo')}</button></div><label>${t('Valorar escena actual','Rate current scene')}<input id="rating" type=range min=1 max=5></label><label>${t('Motivo de rechazo','Rejection reason')}<input id="reason"></label><button id="reject">${t('Rechazar','Reject')}</button><label>${t('Buscar en el historial','Search history')}<input type=search id=search></label><div id="history"></div></details><dialog id="modal"><p id="message"></p><button id="close">OK</button></dialog>`
 const fields=['profile','base','exclude','format','human','animal','count','seed',...Object.keys(sliders)]
 function saved(key,fallback){
@@ -134,7 +135,7 @@ $('surprise').onclick=()=>{
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('world').selectedIndex=+b.dataset.w+1;blend();generate({...options(),world:+b.dataset.w,seed:random()})})
 function modal(s){$('message').textContent=s;$('modal').showModal()}
 $('close').onclick=()=>$('modal').close()
-$('ai').onclick=()=>modal(t('La web funciona sin inferencia. Ollama es opcional en Studio privado.','No inference on this site. Optional Ollama is available in private Studio.'))
+
 $('compare').onclick=()=>{if(reference){modal(reference+' ↔ '+current.positive);reference=null}else{reference=current.positive;$('status').textContent=t('Elige otra escena y pulsa Comparar','Choose another scene and compare again')}}
 $('pos').oninput=$('neg').oninput=()=>{current.positive=$('pos').value;current.negative=$('neg').value;persist()}
 $('pos').onchange=$('neg').onchange=renderHistory
@@ -202,7 +203,7 @@ if(inspiration){
  vary.textContent=t('Crear otra variación','Create another variation')
  const defaults=options()
  const create=()=>generate({...defaults,...creative,base:'',exclude:'',count:'1',profile:'SDXL',mix:-1,seed:random()})
- vary.onclick=()=>{create();$('result').scrollIntoView({block:'start'})}
+ vary.onclick=()=>{$('app').hidden=false;$('maker').hidden=true;create();$('result').scrollIntoView({block:'start'})}
  panel.append(badge,vary)
  if(href){
   const back=document.createElement('a')
@@ -219,6 +220,7 @@ if(inspiration){
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
 
 function recipe(link){
+ $('app').hidden=false;document.getElementById('maker').hidden=true
  const [world,style,color,mood,frame]=JSON.parse(link.dataset.recipe)
  generate({...options(),world,mix:-1,base:'',count:1,seed:random(),locks:{style,color,mood,frame}})
  document.querySelector('#app').scrollIntoView()
@@ -240,4 +242,6 @@ for(const link of document.querySelectorAll('[data-jump]')){
  }
 }
 
-connect($('result'),()=>({batch,current}),t)
+
+
+await start({C,t,generate,options,random,initial:!!inspiration||new URLSearchParams(location.search).has('source')||location.hash.startsWith('#scene-')||location.hash==='#app'||(reload&&session.batch.length>1),scene:()=>current})

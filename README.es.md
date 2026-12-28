@@ -1,5 +1,7 @@
 # FantasyForge · TEKLAB
 
+**Web 1.2** · [Generador público y presupuesto IA](docs/web-1.2.md). Connect está disponible solo en Studio privado.
+
 [Generador web](https://fantasyforge.teklabtools.com/) · [Documentación en inglés](README.md)
 
 Genera textos en inglés sin descargar modelos. Selecciona universo, cantidad y perfil. En ajustes avanzados escribe una semilla y pulsa Generar para repetir la selección. Bloquea componentes o pulsa Variar para conservar el protagonista. Sorpréndeme tiene en cuenta valoraciones, rechazos y favoritos del navegador. Exporta el historial antes de borrar los datos.

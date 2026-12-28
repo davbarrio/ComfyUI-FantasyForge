@@ -1,5 +1,7 @@
 # FantasyForge by TEKLAB
 
+**Web 1.2** · [Public generator and AI budget](docs/web-1.2.md). Connect is restricted to private Studio.
+
 [Open the generator](https://fantasyforge.teklabtools.com/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
 
 Create English fantasy prompts locally with a seed, a world and a model profile. No GPU, account or model download is needed for text generation. This prerelease awaits hardware testing in ComfyUI.

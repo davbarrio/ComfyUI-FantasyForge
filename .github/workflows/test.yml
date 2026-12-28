@@ -18,3 +18,4 @@ jobs:
       - run: node tests/noctilva.mjs
       - run: node tests/editorial.mjs
       - run: node tests/batches.mjs
+      - run: node tests/ai.mjs
