@@ -7,7 +7,7 @@ export async function start({C,t,generate,options,random,initial,scene}){
  const say=s=>$('feedback').textContent=s
  const idea=$('idea'),out=$('draft'),neg=$('negative')
  const examples=[[idea.value,out.value],['A glasshouse drifting under the sea','A diver plants red kelp in a submerged greenhouse. Shafts of sunlight mark the curve of its roof, with distant rays passing over the glass.'],['A clockmaker on a tiny island','A clockmaker winds a lighthouse mechanism on a basalt island. Brass gears fill the foreground, a single white sail crosses the horizon.']]
- const controls={theme:[t('Temática','Theme'),sets.map(x=>x[lang])],palette:[t('Paleta','Palette'),C.color],light:[t('Iluminación','Lighting'),C.light],lens:[t('Perspectiva','Perspective'),C.lens],mood:[t('Ambiente','Mood'),C.mood],realism:[t('Realismo','Realism'),[0,25,50,75,100]],fantasy:[t('Fantasía','Fantasy'),[0,25,50,75,100]],detail:[t('Complejidad','Complexity'),['minimal','balanced','intricate']],frame:[t('Composición','Composition'),C.frame],format:[t('Formato','Format'),['landscape','portrait','square']],length:[t('Longitud','Length'),['short','medium','long']],language:[t('Idioma','Language'),['English','Español']],exclude:[t('Exclusiones','Exclusions')]}
+ const controls={theme:[t('Temática','Theme'),sets.map(x=>x[lang])],palette:[t('Paleta','Palette'),C.color],light:[t('Iluminación','Lighting'),C.light],lens:[t('Acabado óptico','Lens treatment'),C.lens],mood:[t('Ambiente','Mood'),C.mood],realism:[t('Realismo','Realism'),[0,25,50,75,100]],fantasy:[t('Fantasía','Fantasy'),[0,25,50,75,100]],detail:[t('Complejidad','Complexity'),['minimal','balanced','intricate']],frame:[t('Composición','Composition'),C.frame],format:[t('Formato','Format'),['landscape','portrait','square']],length:[t('Longitud','Length'),['short','medium','long']],language:[t('Idioma','Language'),['English','Español']],exclude:[t('Exclusiones','Exclusions')]}
  for(const style of new Set(C.style))if(style!=='cinematic')$('art').add(new Option(style,style))
  for(const [id,[label,values]] of Object.entries(controls)){
   const l=document.createElement('label'),el=document.createElement(values?'select':'input')
@@ -21,6 +21,58 @@ export async function start({C,t,generate,options,random,initial,scene}){
  document.querySelectorAll('a[href="#app"],a[href="#maker"]').forEach(a=>a.onclick=e=>{
   e.preventDefault();mode(a.hash==='#app');const el=document.querySelector(a.hash);el.tabIndex=-1;el.focus();el.scrollIntoView()
  })
+ if(lang==='es' && $('atlas')){
+  const entries=[...document.querySelectorAll('[data-key]')]
+  const names=new Map(entries.map(el=>[el.dataset.key,el]))
+  for(const id of ['art','pickstyle']){
+   for(const option of $(id).options){
+    option.value=option.value
+    const row=names.get(option.value)
+    if(row)option.textContent=row.querySelector('summary').firstChild.textContent.trim()
+    if(option.value==='photorealism')option.textContent='Fotorrealismo'
+   }
+  }
+  const explain=()=>{
+   $('stylename').textContent=$('art').selectedOptions[0].textContent+'.'
+   $('definition').textContent=names.get($('art').value)?.querySelector('p').textContent||'Apariencia de fotografía.'
+  }
+  $('art').addEventListener('change',explain)
+  explain()
+  const help=[...document.querySelectorAll('#handbook details p')]
+  const context=document.createElement('p')
+  context.className='hint'
+  context.setAttribute('aria-live','polite')
+  $('settings').before(context)
+  for(const [i,key] of Object.keys(controls).entries()){
+   const control=$('opt-'+key)
+   const explainOption=()=>{context.textContent=help[6+i].textContent}
+   control.addEventListener('focus',explainOption)
+   control.addEventListener('change',explainOption)
+  }
+  context.textContent=help[6].textContent
+  const model=document.createElement('div')
+  model.className='model-note'
+  model.setAttribute('aria-live','polite')
+  $('target').closest('.quick').after(model)
+  const explainModel=()=>{model.textContent=help[1+$('target').selectedIndex].textContent}
+  $('target').addEventListener('change',explainModel)
+  explainModel()
+  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  $('lookup').oninput=()=>{
+   const q=normalize($('lookup').value.trim())
+   for(const row of entries)row.hidden=!normalize(row.textContent).includes(q)
+   $('matches').textContent=entries.filter(row=>!row.hidden).length+' estilos'
+  }
+  for(const button of document.querySelectorAll('[data-apply]'))button.onclick=()=>{
+   const key=entries[+button.dataset.apply].dataset.key
+   const dest=$('maker').hidden?'pickstyle':'art'
+   $(dest).value=key
+   $(dest).dispatchEvent(new Event('change'))
+   $(dest).focus()
+   $(dest).scrollIntoView({block:'center'})
+  }
+  document.querySelectorAll('[href="#handbook"]').forEach(a=>a.onclick=()=>{$('handbook').open=true})
+ }
  function collection(i){
   const c=sets[i];if(!c)return
   mode(true);generate({...options(),world:c.world,base:c.base,seed:random(),count:1,mix:-1,locks:{}});$('app').scrollIntoView();metric('classic')
