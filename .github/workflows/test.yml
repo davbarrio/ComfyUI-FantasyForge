@@ -16,3 +16,4 @@ jobs:
       - run: python -m unittest test_node
       - run: python check.py
       - run: node tests/noctilva.mjs
+      - run: node tests/editorial.mjs

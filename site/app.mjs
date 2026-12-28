@@ -43,7 +43,7 @@ function options(){
   const choice=$('pick'+k)
   if(choice.selectedIndex>0)o.locks[k]=choice.value
  }
- if(keys.some(k=>$('l'+k)?.checked&&!$('pick'+k)).length&&o.world<0)o.world=current.parts.world
+ if(keys.some(k=>$('l'+k)?.checked&&!$('pick'+k))&&o.world<0)o.world=current.parts.world
  return o
 }
 function restore(o){

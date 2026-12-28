@@ -1,3 +1,18 @@
-const cache='forge-studio-102'
-self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['/','/en','/app.mjs','/noctilva.mjs','/noctilva-v1.json','/engine.mjs','/catalog.json','/theme.css','/citadel.webp','/sky.svg','/icon.png','/manifest.webmanifest','/icon192.png','/icon512.png'])))
-self.onfetch=e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))}
+const cache='forge-studio-103'
+const files=['/','/en','/app.mjs','/noctilva.mjs','/noctilva-v1.json','/engine.mjs','/catalog.json','/theme.css','/citadel.webp','/icon.png','/manifest.webmanifest','/icon192.png','/icon512.png']
+self.oninstall=e=>e.waitUntil((async()=>{
+ const store=await caches.open(cache)
+ await store.addAll(files.map(path=>new Request(path,{cache:'reload'})))
+ await self.skipWaiting()
+})())
+self.onactivate=e=>e.waitUntil((async()=>{
+ for(const key of await caches.keys()){
+  if(key!==cache&&/^forge-(?:1|noctilva-\d+|studio-\d+)$/.test(key))await caches.delete(key)
+ }
+ await self.clients.claim()
+})())
+self.onfetch=e=>{
+ const url=new URL(e.request.url)
+ if(e.request.method!=='GET'||url.origin!==location.origin||!files.includes(url.pathname))return
+ e.respondWith(fetch(e.request).catch(async()=>await (await caches.open(cache)).match(url.pathname)||Response.error()))
+}

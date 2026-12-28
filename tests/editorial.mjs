@@ -20,3 +20,14 @@ for(const page of ['en','index']){
   }
  }
 }
+for(const id of [1,2,7,9,10]){
+ const consents={...t.purpose.consents,[id]:false}
+ assert(!permitted({...t,purpose:{consents}},true))
+}
+assert(!permitted({...t,tcString:123},true))
+assert(!permitted({...t,eventStatus:'cmpuishown'},true))
+assert(!permitted({...t,vendor:{consents:{755:false}}},true))
+const {paths}=await import('../site/adsense.mjs')
+assert.deepEqual(paths,['/guia','/comfyui','/sdxl','/flux','/ejemplos'])
+assert.match(readFileSync('site/theme.css','utf8'),/citadel\.webp/)
+assert.equal(readFileSync('site/citadel.webp').toString('ascii',8,12),'WEBP')
