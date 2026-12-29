@@ -7,11 +7,16 @@
 <section><h2><i>01</i>Tu idea</h2>
 <textarea id="idea" aria-label="Tu idea" maxlength="900" placeholder="Describe la imagen que imaginas..."></textarea>
 <div class="quick"><label>Modelo<select id="target"><option>SDXL</option><option>SD 1.5</option><option>FLUX</option><option>Midjourney</option><option>Generic</option></select></label><label>Estilo<select id="art"><option value="cinematic">Cinematográfico</option></select></label>
-<button disabled class="gold" id="create">Generar prompt</button></div>
+<button type="button" id="chooseArt">Explorar estilos por categoría</button></div>
+<dialog id="artBrowser"><form method="dialog"><button>× Cerrar</button></form><select id="artGroup" aria-label="Explorar estilos por categoría"></select><div id="artList"></div></dialog>
+<label class="consentAI"><input type="checkbox" id="aiConsent"> Acepto enviar el texto y los ajustes a Cloudflare Workers AI. Evitaré datos personales.</label>
+<div id="challenge"></div>
+<button disabled class="gold" id="create" aria-describedby="aiStatus">Generar mi prompt con IA</button>
+<p id="aiStatus" role="status" aria-live="polite"></p>
 <p role="status" id="availability">Comprobando disponibilidad…</p>
 <div class="row"><a href="#app">Generador clásico</a><button id="sample">Otro ejemplo</button></div>
 <details><summary>Ajustes avanzados</summary><div class="fields" id="settings"></div></details>
-<p id="policy">Solo texto. Al solicitar IA, envías la idea o el prompt y los ajustes a Cloudflare. Evita datos personales.</p><div id="challenge"></div></section>
+</section>
 <section id="output"><h2><i>02</i>Tu prompt</h2><textarea id="draft" aria-label="Prompt" maxlength="1600"></textarea>
 <div class="row tools"><button class="mint" id="clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3H16V5"/></svg>Copiar prompt</button><button data-op="vary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 0116-5l2 3m0-6v6h-6M21 13a9 9 0 01-16 5l-2-3m0 6v-6h6"/></svg>Crear variación</button></div>
 <p id="feedback" role="status"></p><div id="versions" class="row"></div><label hidden id="minus">Negativo<textarea id="negative"></textarea></label>

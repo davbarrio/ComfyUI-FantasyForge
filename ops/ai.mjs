@@ -26,6 +26,16 @@ export function prepare(x,model){
  const [a,b]=rates.get(model)
  return {input:{messages,response_format,max_tokens,temperature:0.72},cost:Math.max(18,Math.ceil(((bytes+512)*a+max_tokens*b)/1e6)),n,negative}
 }
+const wait=(error,retryAfter,status=429)=>Response.json({error,retryAfter},{status,headers:{'Cache-Control':'no-store','Retry-After':String(retryAfter)}})
+export function extract(result,job){
+ const raw=result?.choices?.[0]?.message?.content??result?.response??result
+ const value=typeof raw==='string'?JSON.parse(raw.trim().replace(/^`{3}(?:json)?|`{3}$/gi,'').trim()):raw
+ if(!Array.isArray(value?.rows)||value.rows.length!==job.n)throw Error()
+ return value.rows.map(r=>{
+  if(typeof r?.positive!=='string'||!r.positive.trim()||r.positive.length>1600)throw Error()
+  return {positive:r.positive.trim(),negative:job.negative&&typeof r.negative==='string'?r.negative.slice(0,400):''}
+ })
+}
 const cap=(value,max)=>value===undefined?max:Number.isInteger(+value)&&+value>=0?Math.min(+value,max):0
 export async function api(request,env){
  const url=new URL(request.url)
@@ -49,27 +59,33 @@ export async function api(request,env){
   try{return json(enabled&&ip?await balance():{enabled:false})}catch{return json({enabled:false})}
  }
  if(!enabled)return json({error:'paused'},503)
- if(url.pathname!=='/api/prompt'||request.method!=='POST'||request.headers.get('Origin')!==origin||request.headers.get('Content-Type')!=='application/json')return json({},403)
+ if(!['/api/prompt','/api/ack'].includes(url.pathname)||request.method!=='POST'||request.headers.get('Origin')!==origin||request.headers.get('Content-Type')!=='application/json')return json({},403)
  const length=Number(request.headers.get('Content-Length'))
  if(!ip||!(length>0&&length<=12000))return json({},413)
  let x,job
  try{
   x=await request.json()
+  if(core&&url.pathname==='/api/ack'){
+   if(!/^[a-f0-9-]{36}$/.test(x.id))return json({error:'invalid'},400)
+   await ledger('ack',{id:x.id})
+   return json(await balance())
+  }
   if(typeof x.id!=='string'||!/^[a-f0-9-]{36}$/.test(x.id)||typeof x.token!=='string'||!x.token||x.token.length>2048)throw Error()
   job=prepare(x,env.MODEL)
- }catch{return json({},400)}
- let booked=false
+ }catch{return json({error:'invalid'},400)}
+ let booked=false,stage='verification',valid=false
  try{
   const verified=await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:x.token,remoteip:ip}),signal:AbortSignal.timeout(6000)})).json()
-  if(verified.success!==true||verified.hostname!==url.hostname||verified.action!=='prompt')return json({},403)
-  if(Date.now()>=reset)return json({error:'busy'},429)
+  if(verified.success!==true||verified.hostname!==url.hostname||verified.action!=='prompt')return json({error:verified['error-codes']?.includes('timeout-or-duplicate')?'expired':'verification'},403)
+  stage='budget'
+  if(Date.now()>=reset)return wait('reset',1)
   let used
   if(core){
    const b=await balance()
-   if(!b.left)return json(b,429)
+   if(!b.left)return wait(b.error,Math.max(1,Math.ceil((reset-Date.now())/1000)))
    const result=await ledger('reserve',{id:x.id,neurons:job.cost})
    booked=result.reserved===true
-   if(!booked)return json({...await balance(),error:'busy'},429)
+   if(!booked)return wait(result.error||'capacity',result.retryAfter||3)
    used=result.used
   }else{
   const result=await env.DB.prepare(reserve).bind(x.id,visitor,day,now,job.cost,limit,global,budget).run()
@@ -80,14 +96,16 @@ export async function api(request,env){
   const shared=await env.SHARED_BUDGET.fetch('https://budget/reserve',{method:'POST',body:JSON.stringify({app:'fantasyforge',day,id:x.id,neurons:job.cost,model:env.MODEL})})
   if(!shared.ok||(await shared.json()).reserved!==true)return json({error:'budget'},503)
   }
-  if(Date.now()>=reset)return json({error:'busy'},429)
+  if(Date.now()>=reset)return wait('reset',1)
+  stage='provider'
   const resultAI=await env.AI.run(env.MODEL,job.input)
-  const {rows}=JSON.parse(resultAI.choices?.[0]?.message?.content??resultAI.response)
-  if(rows.length!==job.n)throw Error()
-  return json({left:limit-used,limit,rows:rows.map(r=>{
-   if(typeof r.positive!=='string'||!r.positive.trim()||r.positive.length>1600)throw Error()
-   return {positive:r.positive,negative:job.negative&&typeof r.negative==='string'?r.negative.slice(0,400):''}
-  })})
- }catch{return json({error:'provider'},502)}
- finally{if(booked&&core)await ledger('finish',{id:x.id}).catch(()=>{});else if(booked)await env.DB.prepare('UPDATE reservations SET until_ms=0 WHERE id=?').bind(x.id).run().catch(()=>{})}
+  stage='format'
+  const rows=extract(resultAI,job)
+  valid=true
+  return json({left:limit-used,limit,rows})
+ }catch{return json({error:stage},stage==='budget'?503:502)}
+ finally{
+  if(booked&&core)await ledger('finish',{id:x.id,valid}).catch(()=>{})
+  else if(booked)await env.DB.prepare('UPDATE reservations SET until_ms=0 WHERE id=?').bind(x.id).run().catch(()=>{})
+ }
 }

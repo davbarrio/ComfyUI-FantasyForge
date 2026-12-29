@@ -5,7 +5,7 @@ import {api} from '../ops/ai.mjs'
 const db=new DatabaseSync(':memory:')
 const sql={exec(q,...args){
  const s=db.prepare(q)
- if(q.startsWith('SELECT'))return {one:()=>s.get(...args),toArray:()=>s.all(...args)}
+ if(q.startsWith('SELECT')||q.includes(' RETURNING '))return {one:()=>s.get(...args),toArray:()=>s.all(...args)}
  return {rowsWritten:s.run(...args).changes}
 }}
 const ledger=new BudgetLedger({storage:{sql}},{})
@@ -17,7 +17,15 @@ const env={AI_ENABLED:'1',DAILY_SECRET:'test',SITE_KEY:'test',TURNSTILE_SECRET:'
 globalThis.fetch=async()=>Response.json({success:true,action:'prompt',hostname:new URL(origin).hostname})
 let now=86400000*20000+50000
 Date.now=()=>now
-const req=()=>api(new Request(origin+'/api/prompt',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','Content-Length':'200','CF-Connecting-IP':'test'},body:JSON.stringify({action:'create',text:'tren',model:'SDXL',style:'ink',settings:{},id:crypto.randomUUID(),token:'test'})}),env)
+const req=async()=>{
+ const id=crypto.randomUUID()
+ const response=await api(new Request(origin+'/api/prompt',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','Content-Length':'200','CF-Connecting-IP':'test'},body:JSON.stringify({action:'create',text:'tren',model:'SDXL',style:'ink',settings:{},id,token:'test'})}),env)
+ if(response.ok){
+  const ack=await api(new Request(origin+'/api/ack',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','Content-Length':'45','CF-Connecting-IP':'test'},body:JSON.stringify({id})}),env)
+  assert(ack.ok)
+ }
+ return response
+}
 const results=await Promise.all(Array.from({length:20},req))
 assert.equal(results.filter(r=>r.ok).length,1)
 assert.equal(calls,1)
@@ -30,3 +38,16 @@ now+=86400000
 assert(await book(7))
 assert.equal(db.prepare('select cost from totals').get().cost,1800)
 console.log('Core OK, concurrent API, deduplication, 5/100/1800, UTC')
+
+env.AI.run=async()=>({response:'broken'})
+for(let i=0;i<3;i++){
+ now+=16000
+ const failure=await req()
+ assert.equal((await failure.json()).error,'format')
+ const block=await req()
+ assert.equal(block.headers.get('Retry-After'),'15')
+}
+now+=16000
+assert.equal((await (await req()).json()).error,'attempts')
+assert.equal(db.prepare('select count(*) n from receipts where delivered=1').get().n,0)
+assert.equal(db.prepare('select sum(cost) n from jobs').get().n,72)

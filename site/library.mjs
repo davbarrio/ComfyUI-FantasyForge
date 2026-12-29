@@ -101,6 +101,16 @@ export async function library({t,mode,metric,generate,options,random}){
   }
  }
  categories.forEach((v,i)=>$('category').add(new Option(v,i)))
+ const browser=$('artBrowser'),picker=$('artGroup'),tiles=$('artList')
+ categories.forEach((v,i)=>picker.add(new Option(v,i)))
+ picker.onchange=()=>{
+  tiles.replaceChildren()
+  for(const x of list.filter(x=>!+picker.value||group(x)===+picker.value)){
+   const tile=button(tiles,name(x),()=>{set('art',x.style);browser.close()})
+   const image=figure(x);image.loading='lazy';tile.prepend(image)
+  }
+ }
+ $('chooseArt').onclick=()=>{picker.onchange();browser.showModal()}
  let expanded=false
  function render(){
   const q=norm($('findStyle').value.trim()),cat=+$('category').value

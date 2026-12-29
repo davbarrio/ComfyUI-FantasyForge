@@ -1,6 +1,17 @@
 import {library} from './library.mjs'
 const $=id=>document.getElementById(id)
 const metric=name=>window.dispatchEvent(new CustomEvent('forge-action',{detail:name}))
+export function resolveStyle(text,manual){
+ if(manual)return manual
+ const q=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const tags=[]
+ if(/foto|photo|realism|realist|hiperreal/.test(q))tags.push('realistic photography')
+ if(/cinema|cine\b/.test(q))tags.push('cinematic lighting')
+ if(/macro/.test(q))tags.push('macro')
+ if(/retrato|portrait/.test(q))tags.push('portrait')
+ if(/fauna|wildlife|animales/.test(q))tags.push('wildlife')
+ return tags.join(', ')||'Match the medium and style requested in the idea'
+}
 export async function start({C,t,generate,restore,options,random,creative,scene}){
  const sets=await (await fetch('/collections.json')).json()
  const lang=document.documentElement.lang
@@ -9,6 +20,8 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  const examples=[['A train of crystal in a firefly forest',''],['A glasshouse drifting under the sea','A diver plants red kelp in a submerged greenhouse. Shafts of sunlight mark the curve of its roof, with distant rays passing over the glass.'],['A clockmaker on a tiny island','A clockmaker winds a lighthouse mechanism on a basalt island. Brass gears fill the foreground, a single white sail crosses the horizon.']]
  const controls={theme:[t('Temática','Theme'),sets.map(x=>x[lang])],palette:[t('Paleta','Palette'),C.color],light:[t('Iluminación','Lighting'),C.light],lens:[t('Perspectiva','Perspective'),C.lens],mood:[t('Ambiente','Mood'),C.mood],realism:[t('Realismo','Realism'),[0,25,50,75,100]],fantasy:[t('Fantasía','Fantasy'),[0,25,50,75,100]],detail:[t('Complejidad','Complexity'),['minimal','balanced','intricate']],frame:[t('Composición','Composition'),C.frame],format:[t('Formato','Format'),['landscape','portrait','square']],length:[t('Longitud','Length'),['short','medium','long']],language:[t('Idioma','Language'),['English','Español']],exclude:[t('Exclusiones','Exclusions')]}
  for(const style of new Set(C.style))if(style!=='cinematic')$('art').add(new Option(style,style))
+ $('art').add(new Option(t('Automático según mi idea','Automatic from my idea'),''),0)
+ $('art').value=''
  for(const [id,[label,values]] of Object.entries(controls)){
   const l=document.createElement('label'),el=document.createElement(values?'select':'input')
   el.id='opt-'+id;l.textContent=label;l.append(el);$('settings').append(l)
@@ -54,7 +67,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.previousElementSibling.textContent,b))
  $('clip').onclick=()=>copy(out.value)
  let index=0,previous='',busy=false,config={},widget,token
- const reveal=()=>{if(matchMedia('(max-width:800px)').matches)$('output').scrollIntoView()}
+ const reveal=()=>{mode(false);out.focus({preventScroll:true});$('output').scrollIntoView({block:'center'})}
  function display(row,label){
   previous=out.value;out.value=row.positive;neg.value=row.negative||'';$('minus').hidden=!neg.value;say(label)
  }
@@ -88,15 +101,50 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  btn('actions',t('Comparar','Compare'),()=>{$('previous').textContent=previous||t('Referencia guardada. Edita el texto y compara de nuevo.','Reference saved. Edit and compare again.');if(!previous)previous=out.value})
  const params=()=>Object.fromEntries(Object.keys(controls).map(k=>[k,$('opt-'+k).value]))
  const paused=t('La inteligencia artificial no está disponible en este momento. Puedes seguir creando con el generador clásico','AI is currently unavailable. You can continue with the classic generator.')
- const quota=t('Has utilizado tus 5 intentos gratuitos de hoy. Podrás volver a utilizar la IA gratis cuando se renueve tu cuota. Mientras tanto, sigue creando sin límites con el generador clásico','You used all five free attempts today. Use the unlimited classic generator until your quota resets.')
+ const quota=t('Has utilizado tus 5 consultas gratuitos de hoy. Podrás volver a utilizar la IA gratis cuando se renueve tu cuota. Mientras tanto, sigue creando sin límites con el generador clásico','You used all five free requests today. Use the unlimited classic generator until your quota resets.')
  const globalQuota=t('Se han agotado los créditos gratuitos de IA de hoy. El generador clásico continúa disponible sin límites','Today’s free AI credits have run out. The classic generator remains unlimited.')
- let timer
+ let timer,waiting=0,clock,sequence=0
+ const notice=$('aiStatus')
+ const note=msg=>{notice.textContent=msg}
+ function lock(){
+  const blocked=busy||waiting>Date.now()||!config.enabled||['daily','global'].includes(config.error)
+  $('create').disabled=blocked
+  $('maker').querySelectorAll('[data-op],#actions button').forEach((b,i)=>{if(i===0||i>3)b.disabled=blocked})
+ }
+ function countdown(msg,seconds){
+  clearInterval(clock)
+  waiting=Date.now()+seconds*1000
+  const tick=()=>{
+   const left=Math.ceil((waiting-Date.now())/1000)
+   if(left>0)note(msg+' · '+left+' s')
+   else{clearInterval(clock);note(t('Puedes volver a generar.','Ready to generate.'));refresh()}
+   lock()
+  }
+  clock=setInterval(tick,1000);tick()
+ }
+ let progress
+ const messages={
+  daily:quota,global:globalQuota,
+  cooldown:t('Pausa entre solicitudes','Time between requests'),
+  capacity:t('La IA está ocupada','AI is busy'),
+  inflight:t('Hay una solicitud en curso','A request is in progress'),
+  duplicate:t('Solicitud ya recibida','Request already received'),
+  reset:t('Renovando la cuota','Resetting quota'),
+  attempts:t('Límite diario de intentos fallidos','Daily failed attempt limit'),
+  expired:t('Verificación caducada. Verifica de nuevo.','Verification expired. Verify again.'),
+  verification:t('Completa la verificación de Cloudflare.','Complete Cloudflare verification.'),
+  format:t('La IA devolvió un formato inválido. Conservas tu crédito.','Invalid AI output. Your credit is intact.'),
+  provider:t('Granite no respondió correctamente. Conservas tu crédito.','Granite failed. Your credit is intact.'),
+  budget:t('No se pudo consultar la cuota.','Quota service unavailable.'),
+  invalid:t('Revisa la longitud de tu idea y ajustes.','Check idea and settings length.'),
+  paused
+ }
+
  function state(data){
   clearInterval(timer)
   const exhausted=['daily','global'].includes(data.error)
   const enabled=!!data.enabled&&!exhausted
-  $('create').disabled=!enabled
-  $('maker').querySelectorAll('[data-op],#actions button').forEach((b,i)=>{if(i===0||i>3)b.disabled=!enabled})
+  lock()
   const label=enabled?t('Crear con IA','Create with AI'):exhausted?t('IA · Sin saldo','AI · Daily limit'):t('IA · En pausa','AI · Paused')
   $('aiNav').lastChild.textContent=label
   $('balance').textContent=enabled?t(data.left+' de '+data.limit+' consultas gratis disponibles',data.left+' of '+data.limit+' free requests available'):label
@@ -117,37 +165,57 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
    state({})
    say(paused);$('availability').scrollIntoView();return
   }
-  if(!token){say(t('Completa la verificación','Complete verification'));$('challenge').scrollIntoView();return}
+  if(!$('aiConsent').checked){note(t('Confirma el envío del texto a Cloudflare.','Confirm sending the text to Cloudflare.'));$('aiConsent').focus();return}
+  if(!token){note(messages.verification);$('challenge').scrollIntoView({block:'center'});return}
   const text=['create','three','surprise'].includes(action)?idea.value:out.value
-  if(!text.trim()&&action!=='surprise'){say(t('Escribe una idea','Enter an idea'));return}
-  if(!confirm(t('¿Enviar este texto y los ajustes a Cloudflare Workers AI?','Send this text and settings to Cloudflare Workers AI?')))return
-  busy=true;$('create').disabled=true;say(t('Redactando…','Writing…'))
+  if(!text.trim()&&action!=='surprise'){note(t('Escribe una idea o genera primero un prompt.','Enter an idea or generate a prompt first.'));return}
+  const id=crypto.randomUUID(),start=Date.now(),headers={'Content-Type':'application/json'}
+  busy=true;lock();notice.setAttribute('aria-busy','true')
+  const update=()=>note(t('La IA está desarrollando tu idea…','AI is developing your idea…')+' '+Math.floor((Date.now()-start)/1000)+' s')
+  update();progress=setInterval(update,1000)
   try{
-   const r=await fetch('/api/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),token,action,text,model:$('target').value,style:$('art').value,settings:params()}),signal:AbortSignal.timeout(35000)})
+   const r=await fetch('/api/prompt',{method:'POST',headers,body:JSON.stringify({id,token,action,text,model:$('target').value,style:resolveStyle(text,$('art').value),settings:params()}),signal:AbortSignal.timeout(75000)})
    const data=await r.json()
-   if(r.status===429){if(['daily','global'].includes(data.error)){state({...config,...data});metric('quota')}else say(t('Espera unos segundos antes de continuar.','Please wait before continuing.'));return}
-   if(!r.ok)throw Error()
-   state({...config,...data})
+   clearInterval(progress)
+   if(!r.ok){
+    const msg=messages[data.error]||t('No se completó la solicitud.','Request failed.')
+    const seconds=Number(r.headers.get('Retry-After')||data.retryAfter)
+    if(seconds>0)countdown(msg,seconds)
+    else note(msg)
+    return
+   }
+   if(!Array.isArray(data.rows)||!data.rows[0]?.positive?.trim()){note(messages.format);return}
    $('versions').replaceChildren();display(data.rows[0],'Workers AI · '+$('target').value)
    if(data.rows.length>1)data.rows.forEach((v,i)=>btn('versions',String(i+1),()=>display(v,'Workers AI')))
-   remember();metric(action==='vary'?'variation':'ai');reveal()
-  }catch{say(t('No se pudo completar la petición. No se repite automáticamente.','Request failed. No automatic retry.'))}
-  finally{busy=false;token=null;window.turnstile?.reset(widget);await refresh()}
+   reveal();note(t('Prompt listo para copiar.','Prompt ready to copy.'))
+   await fetch('/api/ack',{method:'POST',headers,body:JSON.stringify({id}),keepalive:true,signal:AbortSignal.timeout(5000)}).catch(()=>{})
+   remember();metric(action==='vary'?'variation':'ai')
+  }catch(e){
+   note(e.name==='TimeoutError'?t('Tiempo agotado. Conservas tu crédito.','Timed out. Your credit is intact.'):e instanceof SyntaxError?messages.format:t('Error de conexión. No se repite automáticamente.','Connection failed. No automatic retry.'))
+  }finally{
+   clearInterval(progress);notice.removeAttribute('aria-busy')
+   token=null
+   try{window.turnstile?.reset(widget)}catch{note(messages.verification)}
+   await refresh();busy=false;lock()
+  }
  }
  $('create').onclick=()=>run('create');document.querySelector('[data-op]').onclick=()=>run('vary')
  for(const [k,es,en] of [['improve','Mejorar','Improve'],['surprise','Sorpréndeme','Surprise me'],['fantasy','Más fantasía','More fantasy'],['real','Más realismo','More realism'],['cinema','Cine','Cinematic'],['three','Tres propuestas','Three proposals']])btn('actions',t(es,en),()=>run(k))
  for(const [id,name] of Object.entries({go:'classic',vary:'variation',surprise:'classic',fav:'favorite',txt:'download',json:'download',csv:'download',copy:'copy',copyNeg:'copy'}))$(id).addEventListener('click',()=>metric(name))
  document.addEventListener('click',e=>{if(e.target.closest('a[href^="https://noctilva.com/"]'))metric('noctilva')})
  async function refresh(){
+  const version=++sequence
   try{
    const r=await fetch('/api/config',{cache:'no-store',signal:AbortSignal.timeout(6000)})
-   config=r.ok?await r.json():{}
-  }catch{config={}}
+   const next=r.ok?await r.json():{}
+   if(sequence!==version)return
+   config=next
+  }catch{if(sequence!==version)return;config={}}
   state(config)
   if(!$('maker').hidden&&config.enabled&&!window.turnstile&&!document.querySelector('#turnstile')){
    const script=document.createElement('script')
    script.id='turnstile';script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,size:'flexible',action:'prompt',callback:x=>token=x,'expired-callback':()=>token=null})}
+   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,size:'flexible',action:'prompt',callback:x=>token=x,'expired-callback':()=>{token=null;note(messages.expired)},'error-callback':()=>{token=null;note(messages.verification);return true}})}
    script.onerror=()=>{config={};state(config)}
    document.head.append(script)
   }
