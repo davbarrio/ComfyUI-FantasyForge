@@ -77,9 +77,15 @@ def diagram(i,name):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" role="img"><title>{html.escape(name)}</title><rect width="300" height="160" fill="{ink}"/>{s}</svg>'
 def build(out):
     lessons=json.loads((out/'lessons.json').read_bytes())
+    atlas=json.loads((out/'atlas.json').read_bytes())
+    if len(atlas)!=71 or any(x['style'] not in atlas for x in lessons[:61]):
+        raise ValueError('Incomplete style atlas')
     figures=out/'figures';figures.mkdir(exist_ok=True)
     for i,name in enumerate([r['en'] for r in lessons]+['Realism','Hyperrealism','Portrait','Photo','Macro','Wildlife','Landscape','Epic','Dark','Sci-fi']):
         (figures/f'{i}.svg').write_text(diagram(i,name),'utf8')
+    for src in atlas.values():
+        if not re.fullmatch(r'/(?:figures/[0-9]+[.]svg|assets/estilos/[a-z0-9-]+[.]webp)',src) or not (out/src[1:]).is_file():
+            raise ValueError('Unknown public style asset')
     routes=[]
     for en in (0,1):
         def t(a,b):return b if en else a
@@ -87,7 +93,8 @@ def build(out):
         def route(x):return index+'/'+x[t('slug','key')]
         def title(x):return x[t('titulo','en')]
         def note(i,x):
-            return f"""<section id="s{i}"><h2>{title(x)}</h2><img src="/figures/{i}.svg" width="300" height="160" loading="lazy" alt="{title(x)}"><p>{x[t('explicacion','definition')]}</p><blockquote>{html.escape(x['ejemplo'])}</blockquote><button data-copy>{t('Copiar','Copy')}</button><p>{x[t('tip','hint')]}</p><a href="{home}#apply-{i}">{t('Aplicar al generador','Apply to generator')} →</a></section>"""
+            image=atlas.get(x.get('style'),f'/figures/{i}.svg')
+            return f"""<section id="s{i}"><h2>{title(x)}</h2><img src="{image}" width="300" height="160" loading="lazy" alt="{title(x)}"><p>{x[t('explicacion','definition')]}</p><blockquote>{html.escape(x['ejemplo'])}</blockquote><button data-copy>{t('Copiar','Copy')}</button><p>{x[t('tip','hint')]}</p><a href="{home}#apply-{i}">{t('Aplicar al generador','Apply to generator')} →</a></section>"""
         for i in [*range(-2,61),*range(84,92)]:
             x=lessons[i]
             path=route(x) if i>=0 else index if i==-1 else t('/ajustes','/settings-guide')

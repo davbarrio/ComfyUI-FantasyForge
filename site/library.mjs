@@ -6,11 +6,23 @@ function button(parent,label,fn){
 }
 export async function library({t,mode,metric,generate,options,random}){
  const get=async name=>(await fetch('/'+name+'.json')).json()
- const [all,scenes,art]=await Promise.all([get('lessons'),get('scenes'),get('art').catch(()=>[])])
+ const [all,scenes,art,atlas]=await Promise.all([get('lessons'),get('scenes'),get('art').catch(()=>[]),get('atlas').catch(()=>({}))])
  const name=x=>t(x.titulo,x.en),desc=x=>t(x.explicacion,x.definition),tip=x=>t(x.tip,x.hint)
+ const summaries=[
+  ['Luz natural y materiales creíbles, sin exagerar el detalle.','Natural lighting and convincing everyday textures.'],
+  ['Texturas minuciosas y reflejos precisos a corta distancia.','Fine surface textures and precise reflections up close.'],
+  ['La mirada, el gesto y el encuadre cuentan la historia.','Expression, gesture and framing tell the story.'],
+  ['Instantes espontáneos con luz y color naturales.','Candid moments in available light and natural colors.'],
+  ['Detalles diminutos a gran escala con foco selectivo.','Tiny details at large scale with selective focus.'],
+  ['Conducta animal y entorno en una misma toma.','Animal behavior and habitat in one frame.'],
+  ['Capas de terreno y profundidad atmosférica.','Layered terrain and atmospheric depth.'],
+  ['Arquitectura monumental y figuras a escala humana.','Monumental architecture against human scale.'],
+  ['Siluetas y sombras que sugieren lo desconocido.','Silhouettes and shadows hint at the unknown.'],
+  ['Tecnología y espacios imaginarios con una lógica visual.','Plausible technology in imagined environments.']
+ ]
  const extra=[
  ['Realismo','Realism','photorealism','Light falling across worn leather'],['Hiperrealismo','Hyperrealism','hyperrealism','A linen sleeve with individual fibres in side light'],['Retrato','Portrait','editorial portrait','A violinist adjusting a string beside a window'],['Fotografía','Photography','documentary photography','A street vendor setting out fruit before sunrise'],['Macro','Macro','macro photography','A bead of dew magnifying a fern vein'],['Fauna','Wildlife','wildlife photography','An otter breaking the surface of a river'],['Paisaje','Landscape','landscape photography','A line of pines along a glacial lake'],['Fantasía épica','Epic fantasy','epic fantasy','A mountain fortress under a winged shadow'],['Fantasía oscura','Dark fantasy','dark fantasy','A knight beneath a ruined bell tower'],['Ciencia ficción','Science fiction','science fiction','An orbital dock lit by a blue planet']
- ].map(([titulo,en,style,idea])=>({titulo,en,style,idea,ejemplo:idea+', '+style,explicacion:idea,definition:idea}))
+ ].map(([titulo,en,style,idea],i)=>({titulo,en,style,idea,ejemplo:idea+', '+style,explicacion:summaries[i][0],definition:summaries[i][1]}))
  const categories=[t('Todas','All'),t('Cine y fotografía','Film and photography'),t('Fantasía y ficción','Fantasy and fiction'),t('Dibujo y pintura','Drawing and painting'),t('Grabado e impresión','Printmaking'),t('Materiales y 3D','Materials and 3D')]
  const styles=all.slice(0,61)
  const group=x=>{
@@ -34,6 +46,7 @@ export async function library({t,mode,metric,generate,options,random}){
   const c=$(id);if(!c||value==null)return
   if(c.tagName==='SELECT'&&!Array.from(c.options).some(o=>o.value===value))c.add(new Option(value,value))
   c.value=value;c.dispatchEvent(new Event('input'))
+  if(id==='art')c.dispatchEvent(new Event('change'))
  }
  function apply(x,withText,preload=false){
   dialog.close()
@@ -87,7 +100,7 @@ export async function library({t,mode,metric,generate,options,random}){
  function figure(x){
   const i=all.indexOf(x),img=el('img')
   const src=scenes.find(s=>s.style===x.style)||scenes[({7:1,8:10,9:4})[extra.indexOf(x)]]|| (i===44?scenes[11]:null)
-  img.src=src?.image||'/figures/'+(i<0?92+extra.indexOf(x):i)+'.svg'
+  img.src=atlas[x.style]||src?.image||'/figures/'+(i<0?92+extra.indexOf(x):i)+'.svg'
   img.alt=src?.alt||t('Esquema de ','Diagram of ')+name(x)
   return img
  }
@@ -103,14 +116,63 @@ export async function library({t,mode,metric,generate,options,random}){
  categories.forEach((v,i)=>$('category').add(new Option(v,i)))
  const browser=$('artBrowser'),picker=$('artGroup'),tiles=$('artList')
  categories.forEach((v,i)=>picker.add(new Option(v,i)))
- picker.onchange=()=>{
-  tiles.replaceChildren()
-  for(const x of list.filter(x=>!+picker.value||group(x)===+picker.value)){
-   const tile=button(tiles,name(x),()=>{set('art',x.style);browser.close()})
-   const image=figure(x);image.loading='lazy';tile.prepend(image)
-  }
+ const savedStyles=key=>{
+  try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))return a.filter(k=>list.some(x=>x.style===k))}catch{}
+  return []
  }
- $('chooseArt').onclick=()=>{picker.onchange();browser.showModal()}
+ let favorites=savedStyles('ffArtFavorites'),recent=savedStyles('ffArtRecent'),styleFilter=''
+ const save=(key,a)=>{try{localStorage.setItem(key,JSON.stringify(a))}catch{}}
+ $('art').addEventListener('change',()=>{
+  const k=$('art').value
+  if(!k)return
+  recent=[k,...recent.filter(id=>id!==k)].slice(0,12)
+  save('ffArtRecent',recent)
+ })
+ function selectArt(x){
+  set('art',x.style)
+  browser.close()
+ }
+ function paint(){
+  const q=norm($('artQuery').value.trim())
+  const groupId=+picker.value
+  const visible=list.filter(x=>(!groupId||group(x)===groupId)&&norm([x.titulo,x.en,x.style].join(' ')).includes(q)&&
+   (!styleFilter||(styleFilter==='artFav'?favorites:recent).includes(x.style)))
+  if(styleFilter==='artRecent')visible.sort((a,b)=>recent.indexOf(a.style)-recent.indexOf(b.style))
+  tiles.replaceChildren()
+  for(const x of visible){
+   const card=el('article');tiles.append(card);card.dataset.style=x.style
+   const tile=button(card,name(x),()=>selectArt(x))
+   tile.className='styleTile'
+   const image=figure(x);image.loading='lazy';tile.prepend(image)
+   card.append(el('p',desc(x)))
+   const tools=el('div');card.append(tools)
+   button(tools,t('Ampliar','Preview'),()=>{
+    show(name(x));body.append(figure(x),el('p',desc(x)))
+    button(body,t('Usar estilo','Use style'),()=>{dialog.close();selectArt(x)}).className='mint'
+   })
+   const star=button(tools,'♡',()=>{
+    favorites=favorites.includes(x.style)?favorites.filter(k=>k!==x.style):[x.style,...favorites]
+    save('ffArtFavorites',favorites)
+    if(styleFilter==='artFav')paint()
+    else mark()
+   })
+   function mark(){
+    const active=favorites.includes(x.style)
+    star.textContent=active?'♥':'♡'
+    star.setAttribute('aria-pressed',String(active))
+    star.setAttribute('aria-label',t('Favorito ','Favorite ')+name(x))
+   }
+   mark()
+  }
+  if(!visible.length)tiles.textContent=t('No hay estilos en esta selección.','No styles in this selection.')
+ }
+ for(const id of ['artFav','artRecent'])$(id).onclick=()=>{
+  styleFilter=styleFilter===id?'':id
+  for(const k of ['artFav','artRecent'])$(k).setAttribute('aria-pressed',String(styleFilter===k))
+  paint()
+ }
+ picker.onchange=$('artQuery').oninput=paint
+ $('chooseArt').onclick=()=>{paint();browser.showModal();browser.scrollTop=0}
  let expanded=false
  function render(){
   const q=norm($('findStyle').value.trim()),cat=+$('category').value

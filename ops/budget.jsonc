@@ -21,6 +21,8 @@
     }
   ],
   "vars": {
-    "PILOT_DAY": 20816
+    "PILOT_DAY": 20816,
+    "GEMMA_TEST_DAY": 20816,
+    "GEMMA_TEST_COST": 141
   }
 }

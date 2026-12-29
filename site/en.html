@@ -7,8 +7,8 @@
 <section><h2><i>01</i>Your idea</h2>
 <textarea id="idea" aria-label="Your idea" maxlength="900" placeholder="Describe the image you imagine..."></textarea>
 <div class="quick"><label>Model<select id="target"><option>SDXL</option><option>SD 1.5</option><option>FLUX</option><option>Midjourney</option><option>Generic</option></select></label><label>Style<select id="art"><option value="cinematic">Cinematic</option></select></label>
-<button type="button" id="chooseArt">Browse styles by category</button></div>
-<dialog id="artBrowser"><form method="dialog"><button>× Close</button></form><select id="artGroup" aria-label="Browse styles by category"></select><div id="artList"></div></dialog>
+<label>Art direction<select id="intensity"><option value="faithful">Faithful</option><option value="enhanced">Enhanced</option><option value="professional" selected>Professional</option><option value="surprise">Surprise me</option></select></label><button type="button" id="chooseArt">Browse styles by category</button></div>
+<dialog id="artBrowser"><form method="dialog"><button>× Close</button></form><div class="artTools"><input id="artQuery" type="search" placeholder="Search styles" aria-label="Search styles"><select id="artGroup" aria-label="Browse styles by category"></select><button id="artFav" aria-pressed="false">♡ Favorites</button><button id="artRecent" aria-pressed="false">Recent</button></div><div id="artList"></div></dialog>
 <label class="consentAI"><input type="checkbox" id="aiConsent"> I agree to send text and settings to Cloudflare Workers AI. I will omit personal data.</label>
 <div id="challenge"></div>
 <button disabled class="gold" id="create" aria-describedby="aiStatus">Generate my prompt with AI</button>

@@ -146,7 +146,15 @@ section{padding:15px}.grid{grid-template-columns:1fr}.fields{gap:10px}h2{font-si
 #aiStatus[aria-busy]::before{content:"";display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:.5rem;animation:forgeSpin .8s linear infinite}
 @keyframes forgeSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#aiStatus[aria-busy]::before{animation:none}}
-#artBrowser{width:min(90vw,56rem);max-height:85vh;overflow:auto}
-#artList{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.6rem;margin-top:.7rem}
-#artList button{display:block;white-space:normal;height:auto;padding:.45rem}
-#artList img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}
+#artBrowser{width:min(96vw,74rem);max-width:96vw;max-height:90vh;overflow:auto;padding:clamp(.65rem,2vw,1.5rem)}
+.artTools,#artList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-top:.85rem}
+#artBrowser button,#artBrowser input,#artBrowser select{min-width:0;white-space:normal;height:auto;padding:.6rem;word-break:normal;overflow-wrap:normal;hyphens:none;text-wrap:balance}
+#artList article{margin:0;display:flex;flex-direction:column;border:1px solid #335776;background:#081d34;border-radius:1rem;overflow:hidden;padding:0;min-width:0}
+#artList .styleTile{font-size:1.12rem;background:transparent;border:0;color:#ffdf91;padding:0 0 .45rem;border-radius:0}
+#artList img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;margin:0 0 .6rem}
+#artList p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.93rem;line-height:1.38;color:#c7ddee;margin:.25rem .7rem .8rem;text-wrap:pretty;overflow-wrap:normal}
+#artList article>div{display:flex;justify-content:space-between;margin:auto .6rem .65rem;gap:.2rem}
+#artBrowser [aria-pressed=true]{color:#ffda86;border-color:#ffda86;background:#243754}
+#artBrowser .styleTile:hover,#artBrowser .styleTile:focus-visible{background:#123756}
+@media(max-width:950px){.artTools,#artList{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}}
+@media(max-width:480px){#artList .styleTile{font-size:clamp(.78rem,3.8vw,.94rem)}#artList article>div{margin:auto .25rem .4rem}#artBrowser button,#artBrowser select{font-size:.85rem;padding:.45rem .28rem}#artList p{font-size:.81rem;margin:.2rem .4rem .65rem}.artTools input,.artTools select{grid-column:1/-1}}

@@ -117,7 +117,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
   const tick=()=>{
    const left=Math.ceil((waiting-Date.now())/1000)
    if(left>0)note(msg+' · '+left+' s')
-   else{clearInterval(clock);note(t('Puedes volver a generar.','Ready to generate.'));refresh()}
+   else{clearInterval(clock);waiting=0;note(t('Puedes volver a generar.','Ready to generate.'));refresh()}
    lock()
   }
   clock=setInterval(tick,1000);tick()
@@ -174,11 +174,12 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
   const update=()=>note(t('La IA está desarrollando tu idea…','AI is developing your idea…')+' '+Math.floor((Date.now()-start)/1000)+' s')
   update();progress=setInterval(update,1000)
   try{
-   const r=await fetch('/api/prompt',{method:'POST',headers,body:JSON.stringify({id,token,action,text,model:$('target').value,style:resolveStyle(text,$('art').value),settings:params()}),signal:AbortSignal.timeout(75000)})
+   const r=await fetch('/api/prompt',{method:'POST',headers,body:JSON.stringify({id,token,action,text,intensity:$('intensity').value,model:$('target').value,style:resolveStyle(text,$('art').value),settings:params()}),signal:AbortSignal.timeout(75000)})
    const data=await r.json()
    clearInterval(progress)
    if(!r.ok){
     const msg=messages[data.error]||t('No se completó la solicitud.','Request failed.')
+    if(data.error==='global')$('availability').textContent=globalQuota
     const seconds=Number(r.headers.get('Retry-After')||data.retryAfter)
     if(seconds>0)countdown(msg,seconds)
     else note(msg)
@@ -215,7 +216,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
   if(!$('maker').hidden&&config.enabled&&!window.turnstile&&!document.querySelector('#turnstile')){
    const script=document.createElement('script')
    script.id='turnstile';script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,size:'flexible',action:'prompt',callback:x=>token=x,'expired-callback':()=>{token=null;note(messages.expired)},'error-callback':()=>{token=null;note(messages.verification);return true}})}
+   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,size:'flexible',action:'prompt',callback:x=>{token=x;if([messages.expired,messages.verification].includes(notice.textContent))note('')},'expired-callback':()=>{token=null;if(!busy&&!waiting)note(messages.expired)},'error-callback':()=>{token=null;note(messages.verification);return true}})}
    script.onerror=()=>{config={};state(config)}
    document.head.append(script)
   }

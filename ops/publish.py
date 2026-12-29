@@ -18,7 +18,7 @@ def prepare():
     require((site/'citadel.webp').read_bytes()[8:12]==b'WEBP', 'Invalid image')
     for lang in ['index','en']:
         require((site/(lang+'.html')).read_text('utf8').count('data-recipe=')==6, 'Missing recipes')
-    for test in ['editorial','noctilva','batches','ai','budget','v13']:
+    for test in ['editorial','noctilva','batches','ai','budget','v13','gemma']:
         subprocess.run(['node','tests/'+test+'.mjs'],check=True)
     # Reject local files that could leak into Pages via copytree.
     tracked=set(run('git','ls-files','site').splitlines())
@@ -64,6 +64,9 @@ if(privacy)addEventListener('forge-action',({detail})=>{
             require(page.read_text('utf8').count('src="/consent.mjs"')==1,'Missing or duplicate CMP')
     worker=(root/'ops/editorial-worker.mjs').read_text('utf8')
     ai=(root/'ops/ai.mjs').read_text('utf8')
+    imports="import {gemma,granite,reservation} from './pricing.mjs'"
+    require(ai.startswith(imports),'Review Worker imports')
+    ai=ai.replace(imports,(root/'ops/pricing.mjs').read_text('utf8'),1)
     (out/'_worker.js').write_text(ai.replace('export ','')+'\n'+worker[worker.index('export default'):],'utf8')
     h=out/'_headers'
     text=h.read_text('utf8')
