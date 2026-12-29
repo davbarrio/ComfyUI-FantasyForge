@@ -18,7 +18,7 @@ def prepare():
     require((site/'citadel.webp').read_bytes()[8:12]==b'WEBP', 'Invalid image')
     for lang in ['index','en']:
         require((site/(lang+'.html')).read_text('utf8').count('data-recipe=')==6, 'Missing recipes')
-    for test in ['editorial','noctilva']:
+    for test in ['editorial','noctilva','batches','ai','v13']:
         subprocess.run(['node','tests/'+test+'.mjs'],check=True)
     # Reject local files that could leak into Pages via copytree.
     tracked=set(run('git','ls-files','site').splitlines())
@@ -31,18 +31,22 @@ def prepare():
     require(out.parent==(root/'.private/builds').resolve() and out.name.isdigit(), 'Unexpected build path')
     for name in ['theme.css','citadel.webp','app.mjs','sw.js','adsense.mjs','ads.txt']:
         require((out/name).read_bytes()==(site/name).read_bytes(), 'Stale '+name)
+    from atlas import build
+    more=build(out)
+    require(not any(f.suffix.lower() in {'.cmd','.ps1','.sqlite','.zip','.env','.py'} or f.name.lower() in {'maqueta.html','manifest.json','pendientes.json','connect.mjs','studio.mjs'} for f in out.rglob('*')), 'Private asset blocked')
+    subprocess.run([sys.executable,'-I','-B','.private/sync13.py','build',str(out)],check=True)
     # Keep upstream Core Privacy and its measurement contract unchanged.
     boot=out/'consent.mjs'
     code=boot.read_text('utf8')
     require(code.count('install(')==1 and 'analytics' in code, 'Unexpected Core bootstrap')
     cfg=json.loads(code.split('install(',1)[1].strip()[:-1])
-    public=['/','/en',*routes]
+    public=['/','/en',*routes,*more]
     cfg['publicPaths']=[*public,'/privacidad','/cookies','/legal']
     cfg['analytics']['paths']=cfg['analytics']['verified']['paths']=public
     code=code.split('install(',1)[0]+'const privacy=install('+json.dumps(cfg)+')'
     code+="""
 if(privacy)addEventListener('forge-action',({detail})=>{
- if(!['classic','ai','variation','copy','favorite','download','quota','noctilva'].includes(detail))return
+ if(!['classic','ai','variation','copy','favorite','download','quota','noctilva','mode-ai','mode-classic','style','gallery'].includes(detail))return
  const consent=Array.from(window.dataLayer||[]).reverse().find(x=>x[0]==='consent')
  if(consent?.[2]?.analytics_storage==='granted'&&!location.search&&!location.hash)
   fetch('/events/'+detail,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{})
@@ -65,7 +69,7 @@ if(privacy)addEventListener('forge-action',({detail})=>{
     text=h.read_text('utf8')
     policy=next(line for line in text.splitlines() if 'default-src' in line and 'fundingchoices' in line)
     text=text.replace(policy,policy.replace("script-src 'self'", "script-src 'self' https://challenges.cloudflare.com").replace("frame-src 'self'", "frame-src 'self' https://challenges.cloudflare.com"))
-    h.write_text(text+''.join(path+'\n'+policy+'\n' for path in routes if path+'\n' not in text)+"https://fantasyforge.pages.dev/*\n  X-Robots-Tag: noindex\n",'utf8')
+    h.write_text(text+''.join(path+'\n'+policy+'\n' for path in [*routes,"/estilos","/styles","/estilos/*","/styles/*","/ajustes","/settings-guide"] if path+'\n' not in text)+"https://fantasyforge.pages.dev/*\n  X-Robots-Tag: noindex\n",'utf8')
     (out/'_routes.json').write_text(json.dumps(dict(version=1,include=routes+["/api/*","/events/*"],exclude=[])),'utf8')
     with (out/'_headers').open('a',encoding='utf8') as headers:
         headers.write('/sw.js\n  Cache-Control: no-cache\n/404\n  X-Robots-Tag: noindex\n')

@@ -1,5 +1,5 @@
 const origin='https://fantasyforge.teklabtools.com'
-const rates=new Map([['@cf/meta/llama-3.1-8b-instruct-fp8-fast',[4119,34868]],['@cf/meta/llama-3.3-70b-instruct-fp8-fast',[26668,204805]]])
+const rates=new Map([['@cf/ibm-granite/granite-4.0-h-micro',[1542,10158]]])
 const profiles=new Map([['SDXL','Lead with the subject. Use compact visual clauses.'],['SD 1.5','Keep to 42 words in short ordered tags.'],['Midjourney','One concise descriptive line. Do not invent flags.'],['FLUX','Natural sentences with precise spatial relationships.'],['Generic','A concise visual brief.']])
 const tasks=new Map(Object.entries({create:'Compose',vary:'Vary framing and light while preserving identity',improve:'Edit for clarity and depth',translate:'Translate faithfully',surprise:'Invent one unexpected but physically legible scene',fantasy:'Heighten magic with one visible rule',real:'Make materials and light more realistic',cinema:'Use cinematic blocking and motivated lighting',three:'Write three distinct compositions of the same subject'}))
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
@@ -21,38 +21,47 @@ export function prepare(x,model){
  const bytes=new TextEncoder().encode(JSON.stringify(messages)).length
  if(bytes>5000)throw Error()
  const [a,b]=rates.get(model)
- return {input:{messages,max_tokens,temperature:0.72},cost:Math.ceil(((bytes+512)*a+max_tokens*b)/1e6),n,negative}
+ return {input:{messages,max_tokens,temperature:0.72},cost:Math.max(18,Math.ceil(((bytes+512)*a+max_tokens*b)/1e6)),n,negative}
 }
 const cap=(value,max)=>value===undefined?max:Number.isInteger(+value)&&+value>=0?Math.min(+value,max):0
 export async function api(request,env){
  const url=new URL(request.url)
  const enabled=!!(url.origin===origin&&env.AI_ENABLED==='1'&&env.AI&&env.DB&&env.SHARED_BUDGET&&env.TURNSTILE_SECRET&&env.SITE_KEY&&env.DAILY_SECRET&&rates.has(env.MODEL))
- if(url.pathname==='/api/config'&&request.method==='GET')return json({enabled,sitekey:enabled?env.SITE_KEY:undefined})
+ const limit=cap(env.VISITOR,5),global=cap(env.GLOBAL,100),budget=cap(env.NEURONS,1800)
+ const ip=request.headers.get('CF-Connecting-IP')
+ const now=Date.now(),day=Math.floor(now/86400000),reset=(day+1)*86400000
+ const visitor=enabled&&ip?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode([env.DAILY_SECRET,day,ip].join('|'))))).join('.'):''
+ async function balance(){
+  const q=await env.DB.prepare('SELECT count(*) AS total,coalesce(sum(cost),0) AS cost,count(CASE WHEN visitor=? THEN 1 END) AS personal FROM reservations WHERE day=?').bind(visitor,day).first()
+  const left=Math.max(0,Math.min(limit-q.personal,global-q.total,Math.floor((budget-q.cost)/18)))
+  return {enabled:true,sitekey:env.SITE_KEY,left,limit,now,reset,error:q.personal>=limit?'daily':left===0?'global':undefined}
+ }
+ if(url.pathname==='/api/config'&&request.method==='GET'){
+  try{return json(enabled&&ip?await balance():{enabled:false})}catch{return json({enabled:false})}
+ }
  if(!enabled)return json({error:'paused'},503)
  if(url.pathname!=='/api/prompt'||request.method!=='POST'||request.headers.get('Origin')!==origin||request.headers.get('Content-Type')!=='application/json')return json({},403)
- const ip=request.headers.get('CF-Connecting-IP')
  const length=Number(request.headers.get('Content-Length'))
  if(!ip||!(length>0&&length<=12000))return json({},413)
  let x,job
  try{
   x=await request.json()
-  if(!/^[a-f0-9-]{36}$/.test(x.id)||typeof x.token!=='string'||!x.token||x.token.length>2048)throw Error()
+  if(typeof x.id!=='string'||!/^[a-f0-9-]{36}$/.test(x.id)||typeof x.token!=='string'||!x.token||x.token.length>2048)throw Error()
   job=prepare(x,env.MODEL)
  }catch{return json({},400)}
  let booked=false
  try{
   const verified=await (await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:x.token,remoteip:ip}),signal:AbortSignal.timeout(6000)})).json()
   if(verified.success!==true||verified.hostname!==url.hostname||verified.action!=='prompt')return json({},403)
-  const now=Date.now(),day=Math.floor(now/86400000)
-  const visitor=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode([env.DAILY_SECRET,day,ip].join('|'))))).join('.')
-  const limit=cap(env.VISITOR,5)
-  const result=await env.DB.prepare(reserve).bind(x.id,visitor,day,now,job.cost,limit,cap(env.GLOBAL,150),cap(env.NEURONS,2000)).run()
+  if(Date.now()>=reset)return json({error:'busy'},429)
+  const result=await env.DB.prepare(reserve).bind(x.id,visitor,day,now,job.cost,limit,global,budget).run()
   booked=result.meta.changes===1
   const used=await env.DB.prepare('SELECT count(*) AS n FROM reservations WHERE day=? AND visitor=?').bind(day,visitor).first('n')
-  if(!booked)return json({error:used>=limit?'daily':'busy'},429)
+  if(!booked){const b=await balance();return json({...b,error:b.error||'busy'},429)}
   // The account coordinator must atomically debit ALL applications before inference.
-  const budget=await env.SHARED_BUDGET.fetch('https://budget/reserve',{method:'POST',body:JSON.stringify({app:'fantasyforge',day,id:x.id,neurons:job.cost,model:env.MODEL})})
-  if(!budget.ok||(await budget.json()).reserved!==true)return json({error:'budget'},429)
+  const shared=await env.SHARED_BUDGET.fetch('https://budget/reserve',{method:'POST',body:JSON.stringify({app:'fantasyforge',day,id:x.id,neurons:job.cost,model:env.MODEL})})
+  if(!shared.ok||(await shared.json()).reserved!==true)return json({error:'budget'},503)
+  if(Date.now()>=reset)return json({error:'busy'},429)
   const resultAI=await env.AI.run(env.MODEL,job.input)
   const {rows}=JSON.parse(resultAI.response)
   if(rows.length!==job.n)throw Error()

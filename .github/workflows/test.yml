@@ -19,3 +19,5 @@ jobs:
       - run: node tests/editorial.mjs
       - run: node tests/batches.mjs
       - run: node tests/ai.mjs
+      - run: node tests/v13.mjs
+      - run: python tests/normalized.py

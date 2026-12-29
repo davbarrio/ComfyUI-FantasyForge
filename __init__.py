@@ -136,6 +136,10 @@ def forge(seed, profile='SDXL', **o):
     v['frame']=o.get('format','landscape')+' '+v['frame']
     v['layout']=roll('layout',len(C['profiles'][profile]))
     positive=C['profiles'][profile][v['layout']].format(**v)
+    if o.get('focused') and o.get('base','').strip():
+        if locks.get('style'):v['style']=locks['style']
+        if locks.get('lens'):v['lens']=locks['lens']
+        positive=', '.join(filter(None,[o['base'].strip(),v['frame'],v['style'],v['lens'],*(locks.get(k) for k in ('light','color','mood'))]))
     negative='' if profile=='FLUX' else ', '.join(filter(None,['watermark, text, distorted anatomy' if profile.startswith('SD') else '',o.get('exclude','').strip()]))
     return positive,negative,seed,json.dumps(dict(seed=seed,profile=profile,options=o,parts=v),ensure_ascii=False)
 

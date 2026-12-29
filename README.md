@@ -1,12 +1,20 @@
 # FantasyForge by TEKLAB
 
-**Web 1.2** · [Public generator and AI budget](docs/web-1.2.md). Connect is restricted to private Studio.
+**Web 1.3** · [Public generator and AI budget](docs/web-1.3.md). Connect is restricted to private Studio.
 
 [Open the generator](https://fantasyforge.teklabtools.com/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
 
 Create English fantasy prompts locally with a seed, a world and a model profile. No GPU, account or model download is needed for text generation. This prerelease awaits hardware testing in ComfyUI.
 
-![FantasyForge desktop](docs/1440.png)
+
+
+![FantasyForge desktop](docs/web-13.png)
+
+[Mobile](docs/mobile-13.png) · [Art styles](https://fantasyforge.teklabtools.com/styles) · [NOCTILVA](https://noctilva.com/)
+
+## Reproducible example
+
+Enter “two red dragons above snow-covered mountains”, choose SDXL, cinematic, Enchanted forest and seed 42. Generate and export JSON. Try 43 to compare framing. Explore 40 worlds, 20 collections, 61 techniques and eight photography exercises. Text seeds are independent of sampler noise.
 
 ## Install manually
 
@@ -32,3 +40,7 @@ MIT is proposed, pending owner approval. No MIT license is granted by this propo
 See the [NOCTILVA v1 deep link contract](docs/noctilva.md) and [shared JSON vocabulary](site/noctilva-v1.json).
 
 ## 1.1 · [Optional private rendering and batch recovery](docs/connect.md)
+
+## Update and recovery
+
+Export history and workflows first. With ComfyUI closed use git pull --ff-only in the node folder. Record the previous revision and reinstall it in a clean folder if startup fails.

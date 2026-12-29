@@ -5,7 +5,7 @@ export default {
   const path=new URL(request.url).pathname
   if(path.startsWith('/api/'))return api(request,env)
   if(path.startsWith('/events/')){
-   const ok=request.method==='POST'&&request.headers.get('Origin')===origin&&/^\/events\/(classic|ai|copy|variation|download|favorite|quota|noctilva)$/.test(path)
+   const ok=request.method==='POST'&&request.headers.get('Origin')===origin&&/^\/events\/(classic|ai|mode-classic|mode-ai|style|gallery|copy|variation|download|favorite|quota|noctilva)$/.test(path)
    return new Response(null,{status:ok?204:403,headers:{'Cache-Control':'no-store'}})
   }
   const res=await env.ASSETS.fetch(request)

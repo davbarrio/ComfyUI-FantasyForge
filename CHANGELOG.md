@@ -1,3 +1,7 @@
+# Web 1.3
+
+Separate classic and AI editors, browser-only Spanish phrase matching, bilingual style atlas, verified NOCTILVA returns and Granite budget controls. AI stays disabled pending shared reservations. Private Studio remains a hardware prerelease.
+
 # Web 1.2
 
 Bilingual prompt editor, 20 curated classic collections, ten paired guides and a fail-closed Workers AI endpoint. Private rendering stays in Studio 1.1 prerelease. No changes to the node, seed algorithm or NOCTILVA contract.

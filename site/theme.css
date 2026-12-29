@@ -78,3 +78,60 @@ header{display:grid;grid-template-columns:1fr auto}nav{display:contents}nav a:no
 @media(max-width:365px){.brand small{display:none}.hero .row{gap:6px}.hero .action svg{display:none}.tools button{padding:7px}.tools{gap:5px}main,body>section{margin:10px}}
 @media(max-width:650px){header{grid-template-columns:1.28fr 1fr 1.15fr .76fr}nav a:nth-child(2),nav a:nth-child(3){text-align:center}.quick{grid-template-columns:.73fr 1.27fr}.hero{background-image:linear-gradient(0deg,#031326 0%,#031326 52%,transparent 68%),url(/citadel.webp)}}
 @media(max-width:365px){nav a:not(.action){font-size:15px}.quick{grid-template-columns:1fr}.quick button{grid-column:auto}}
+
+body{max-width:1180px;width:calc(100% - 40px);margin:auto}
+header{padding:0 6px;min-height:72px}header .brand{font-size:32px}header nav{font-size:17px;gap:22px}
+header .action{min-height:40px;padding:8px 14px}
+.home .hero{border:1px solid #335d77;border-radius:22px;background-position:76% 50%;padding:44px 38px;min-height:400px}
+.home .hero h1{font-size:clamp(42px,4.35vw,62px);letter-spacing:-.03em}
+.home .hero p{font-size:18px;margin:14px 0 23px}
+.paths{display:grid;grid-template-columns:1fr 1.16fr;gap:14px;width:min(64%,690px)}
+.paths .action{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:9px;padding:16px;text-decoration:none;border:1px solid #f4c664;box-shadow:0 6px 24px #0005;font:15px/1.35 "Segoe UI",sans-serif}
+.paths .mint{background:linear-gradient(130deg,#97f7e1,#4bd7bc);border-color:#a1ffea}
+.paths b{display:flex;align-items:center;font:600 19px/1.16 Georgia;gap:7px}.paths em{font:650 13px "Segoe UI",sans-serif}
+.paths [aria-current=true]{outline:2px solid #fff;outline-offset:3px}
+#learn{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:13px}
+#learn a{border:1px solid #31546c;border-radius:13px;padding:13px;display:flex;gap:13px;align-items:center;justify-content:center;text-decoration:none;background:#071e35;font:17px Georgia}
+#learn a:hover{border-color:var(--gold)}
+#learn strong{font:26px Georgia;color:var(--gold)}
+main,body>section,.inspiration,footer{margin:18px 0}
+.grid,.fields{gap:16px}section{padding:22px}
+h2{font-size:29px;margin:0 0 15px}
+textarea,input,select{font-size:16px;padding:10px 12px}
+#idea,#draft{height:170px}.quick{grid-template-columns:1fr 1fr}.quick button{grid-column:span 2}
+.quick button,.quick select,.tools button{min-height:46px;font-size:17px;padding:9px}
+#pos{min-height:230px;font:18px/1.5 Georgia;color:#fff4db}
+#base{min-height:80px}.hint,#unknown{font-size:14px;color:#b8cfe1}
+.tiles button{font-size:14px;min-height:44px;padding:6px;gap:5px}
+.tiles button span{color:var(--gold)}
+#go{flex:auto;font-weight:650}#surprise{font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:17px 0}
+.cards button{flex-direction:column;justify-content:flex-start;align-items:flex-start;overflow:hidden;padding:0 0 12px;text-align:left;text-indent:12px;border-color:#305673;font:18px Georgia}
+.cards img{width:100%;aspect-ratio:15/8;object-fit:cover}
+#photos img{aspect-ratio:3/2}
+.read{display:inline-block;margin:15px 0}
+#atlasDialog{width:min(670px,96%);padding:22px;max-height:92dvh;white-space:normal}
+#atlasDialog.zoom{width:95%;max-width:1400px}
+#atlasDialog::backdrop{background:#010a18dd}
+#dismiss{float:right;position:sticky;top:0;background:#0b2943;z-index:2}
+#detailBody img{display:block;width:100%;max-height:52vh;object-fit:contain;margin:12px 0;border-radius:10px}
+#detailBody>button{padding:0;width:100%;border:0;cursor:zoom-in}
+#atlasDialog.zoom img{max-height:none}#detailBody .row{margin:12px 0}
+article section{margin:16px 0}article section img{display:block;margin:10px auto}
+#availability{color:#ffe0a2}button:disabled{cursor:not-allowed}
+@media(min-width:801px) and (max-width:1080px){.home .hero{padding:30px 22px;background-position:70% 50%}.paths{width:72%}.paths .action{font-size:14px}.paths b{font-size:17px}.cards{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){body{width:calc(100% - 24px)}header{padding:12px 0;gap:8px}header .brand{font-size:25px}header nav{gap:10px;font-size:15px}
+.home .hero{padding:41vw 18px 22px;background:linear-gradient(0deg,#031326 0%,#031326 6%,transparent 34%) top/100% 44vw no-repeat,url(/citadel.webp) 85% top/auto 44vw no-repeat,#031326}
+.home .hero h1{font-size:clamp(29px,7vw,50px)}.home .hero p{font-size:16px;margin:10px 0 18px;max-width:none}.paths{width:100%}.paths .action{padding:14px}.paths b{font-size:17px}
+#learn{gap:6px}#learn a{flex-direction:column;text-align:center;padding:11px 5px;font:15px/1.1 Georgia;gap:6px}.cards{grid-template-columns:repeat(2,1fr);gap:10px}.cards button{font-size:16px;text-indent:0;text-align:center;align-items:center}
+section{padding:15px}.grid{grid-template-columns:1fr}.fields{gap:10px}h2{font-size:25px}}
+@media(max-width:590px){.paths{grid-template-columns:1fr;gap:12px}.paths .action{padding:12px;gap:5px;font-size:14px}.home .hero{padding:51vw 14px 18px;background-size:100% 55vw,auto 55vw,auto}.home .hero h1{font-size:8vw}.paths b{font-size:17px}.tiles{grid-template-columns:1fr 1fr}header .action{padding:5px;min-height:36px;font-size:14px;width:112px}header .brand{font-size:22px}.brand small{display:none}.quick{grid-template-columns:1fr}.quick button{grid-column:auto}.fields{grid-template-columns:1fr}#learn strong{font-size:22px}#learn a{font-size:14px}}
+@media(max-width:365px){header .brand{font-size:19px}header .action{width:102px;font-size:13px}header nav a:not(.action){font-size:14px}.cards{grid-template-columns:1fr}.paths b{font-size:16px}.home .hero h1{font-size:8.1vw}}
+
+#learn a:not(.action){grid-row:auto;grid-column:auto;text-align:center;width:auto;margin:0}
+.paths em{color:inherit;display:inline}
+.paths .action:focus-visible{outline:3px dashed white;outline-offset:5px}
+@media(min-width:1081px){.home .hero{background-size:100% 100%,cover;background-position:center,center 10%;background-color:#031326}.paths{width:55%}.paths b{font-size:18px}.paths .action{padding:14px}.home .hero{padding:30px 32px}.paths .action span{font-size:14px}}
+@media(max-width:650px){#learn a:not(.action){font-size:14px;overflow-wrap:anywhere}.home .hero{background-size:100% 56vw,auto 56vw,auto;background-position:top,85% top}}
+
+@media(min-width:1081px){.paths b{font-size:17px}.paths{grid-template-columns:1fr 1.21fr}.paths .mint b{font-size:16px}}

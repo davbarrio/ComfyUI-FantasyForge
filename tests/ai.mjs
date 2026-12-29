@@ -17,7 +17,7 @@ assert.equal(book('three','c',130000,20,2),0)
 assert.equal(book('three','c',130000,20,150,59),0)
 for(let i=1;i<=5;i++)assert.equal(book(String(i),'a',i*150000),i<5?1:0)
 let calls=0
-const env={AI_ENABLED:'1',DAILY_SECRET:'test',SITE_KEY:'test',TURNSTILE_SECRET:'test',MODEL:'@cf/meta/llama-3.1-8b-instruct-fp8-fast',AI:{run:async()=>{calls++;throw Error()}},SHARED_BUDGET:{fetch:async()=>Response.json({reserved:true})},DB:{prepare:q=>({bind:(...args)=>({run:async()=>({meta:db.prepare(q).run(...args)}),first:k=>db.prepare(q).get(...args)[k]})})}}
+const env={AI_ENABLED:'1',DAILY_SECRET:'test',SITE_KEY:'test',TURNSTILE_SECRET:'test',MODEL:'@cf/ibm-granite/granite-4.0-h-micro',AI:{run:async()=>{calls++;throw Error()}},SHARED_BUDGET:{fetch:async()=>Response.json({reserved:true})},DB:{prepare:q=>({bind:(...args)=>({run:async()=>({meta:db.prepare(q).run(...args)}),first:k=>k?db.prepare(q).get(...args)[k]:db.prepare(q).get(...args)})})}}
 const origin='https://fantasyforge.teklabtools.com'
 const x={action:'three',text:'forest',model:'FLUX',style:'ink',settings:{},id:crypto.randomUUID(),token:'test'}
 const req=()=>new Request(origin+'/api/prompt',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','Content-Length':String(JSON.stringify(x).length),'CF-Connecting-IP':'test'},body:JSON.stringify(x)})

@@ -39,5 +39,8 @@ export function forge(C,options={}){
  v.magic=profile==='SD1.5'?(magic?', '+v.event:''):(magic?'. '+v.event[0].toUpperCase()+v.event.slice(1)+'.':'.')
  v.frame=(o.format||'landscape')+' '+v.frame
  v.layout=roll('layout',C.profiles[profile].length)
- return {positive:fill(C.profiles[profile][v.layout]),negative:profile==='FLUX'?'':[profile.startsWith('SD')?'watermark, text, distorted anatomy':'',o.exclude?.trim()].filter(Boolean).join(', '),seed,profile,options:o,parts:v}
+ if(o.focused&&locks.style)v.style=locks.style
+ if(o.focused&&locks.lens)v.lens=locks.lens
+ const positive=o.focused&&o.base?.trim()?[o.base.trim(),v.frame,v.style,v.lens,...['light','color','mood'].map(k=>locks[k])].filter(Boolean).join(', '):fill(C.profiles[profile][v.layout])
+ return {positive,negative:profile==='FLUX'?'':[profile.startsWith('SD')?'watermark, text, distorted anatomy':'',o.exclude?.trim()].filter(Boolean).join(', '),seed,profile,options:o,parts:v}
 }

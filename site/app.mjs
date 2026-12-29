@@ -1,3 +1,4 @@
+import {translate} from './translate.mjs'
 import {start} from './create.mjs'
 import {snapshot,recover} from './batches.mjs'
 
@@ -11,11 +12,11 @@ const select=(id,label,arr)=>'<label>'+label+'<select id="'+id+'">'+arr.map(x=>'
 const worlds=['Auto',...C.world.map(w=>w[lang])]
 const keys=['subject','scene','style','light','color','lens','mood','air','near','event','frame']
 $('app').innerHTML=`
-<div class="grid"><section><div class="row"><h2>${t('Universo','Universe')}</h2></div>
+<div class="grid"><section><h2><i>01</i>${t('Tu idea','Your idea')}</h2><label>${t('Idea opcional','Optional idea')}<textarea id="base" maxlength="1600" rows="2" placeholder="${t('Un tren de cristal atraviesa un bosque de luciérnagas','A crystal train crosses a firefly forest')}"></textarea></label><p class="hint">${t('Puedes escribir en español. Traducimos automáticamente las expresiones reconocidas al inglés','Write in English or Spanish. Recognised Spanish expressions are translated locally.')}</p><p id="unknown" role="status"></p>
 <div class="tiles">${[0,4,12,30,17,32].map((x,i)=>'<button data-w="'+x+'"><span aria-hidden="true">'+['♧','✧','♜','◈','❄','☽'][i]+'</span>'+worlds[x+1]+'</button>').join('')}</div>
 ${select('world',t('Los 40 universos','All 40 worlds'),worlds)}
 <div class="fields" id="direction">${['style','color','mood','frame'].map((k,i)=>select('pick'+k,[t('Estilo','Style'),t('Paleta','Palette'),t('Emoción','Mood'),t('Composición','Composition')][i],['Auto',...new Set([...(C.extraLocks[k]||[]),...C[k]])])).join('')}</div>
-<label>${t('Idea base en inglés','Base idea in English')}<input id="base" maxlength="800" placeholder="A lantern beside a silver river"></label>
+
 <div class="fields">${select('profile',t('Modelo','Model'),['SDXL','FLUX','SD1.5','Generic'])}${select('count',t('Cantidad','Batch'),[1,5,10,25,50,100])}</div>
 <div class="row"><button id="go" class="primary">✦ ${t('Generar prompt','Generate prompt')}</button><button id="surprise">⚄ ${t('Sorpréndeme','Surprise me')}</button></div>
 <details><summary>${t('Ajustes avanzados','Advanced settings')}</summary><div class="fields"><label>${t('Semilla','Seed')}<input type="number" id="seed" min="0" max="4294967295" value="42"></label>${select('format',t('Encuadre','Format'),['landscape','portrait','square'])}${Object.entries(sliders).map(([k,l])=>'<label>'+l+' <output>50</output><input type=range id="'+k+'"></label>').join('')}
@@ -23,7 +24,7 @@ ${['human','animal'].map((k,i)=>select(k,i?t('Animales','Animals'):t('Personas',
 ${select('mix',t('Mezcla compatible','Compatible blend'),['Auto'])}
 <label>${t('Exclusiones · sin negativo en FLUX','Exclusions · no negative for FLUX')}<input id="exclude" maxlength="500"></label>
 <div id="locks" class="fields"></div><div class="row"><button id="preset">${t('Guardar preset','Save preset')}</button><button id="restore">${t('Restaurar','Restore')}</button><button id="config">↓ JSON</button><input id="file" type=file accept=".json"></div></details></section>
-<section id="result"><small id="meta"></small><h2>${t('Tu escena','Your scene')}</h2><label>${t('Positivo','Positive')}<textarea id="pos" rows="7"></textarea></label>
+<section id="result"><h2><i>02</i>${t('Tu prompt','Your prompt')}</h2><small id="meta"></small><label>${t('Positivo','Positive')}<textarea id="pos" rows="7"></textarea></label>
 <label>${t('Negativo','Negative')}<textarea id="neg" rows="2"></textarea></label>
 <div class="row"><button id="copy" class="primary">${t('Copiar positivo','Copy positive')}</button><button id="copyNeg">${t('Copiar negativo','Copy negative')}</button><button id="vary">${t('Variar','Vary')}</button><button id="fav" aria-label="Favorito / Favorite">♡</button><button id="compare">${t('Comparar','Compare')}</button></div><p id="status" role="status"></p><div id="batch" class="row"></div>
 <div class="row"><small>${t('Descargar','Download')}</small><button id="txt">TXT</button><button id="csv">CSV</button><button id="json">JSON</button></div>
@@ -44,7 +45,8 @@ $('world').onchange=blend
 blend()
 function options(){
  const o=Object.fromEntries(fields.map(k=>[k,$(k).value]))
- o.seed=+$('seed').value>>>0;o.world=$('world').selectedIndex-1;o.mix=+$('mix').value;o.locks={}
+ o.original=o.base;o.base=translate(o.original).text;o.focused=!!o.base.trim()
+ o.seed=+$('seed').value>>>0;o.world=$('world').selectedIndex-1;o.mix=+$('mix').value;o.locks=JSON.parse($('app').dataset.cue||'{}')
  for(const k of keys)if($('l'+k)?.checked&&!$('pick'+k))o.locks[k]=current.parts[k]
  for(const k of ['style','color','mood','frame']){
   const choice=$('pick'+k)
@@ -56,9 +58,14 @@ function options(){
 function restore(o){
  if(!C.profiles[o.profile]||!Number.isInteger(o.world)||o.world< -1||o.world>=40)throw Error()
  for(const k of fields)if(o[k]!=null)$(k).value=o[k]
+ $('app').dataset.cue=JSON.stringify(Object.fromEntries(['light','lens'].filter(k=>o.locks?.[k]).map(k=>[k,o.locks[k]])))
+ $('base').value=o.original??o.base??''
+ if(o.originalExclude!==undefined)$('exclude').value=o.originalExclude
+ $('unknown').textContent=translate($('base').value).unknown?t('Se conservaron expresiones sin traducir. Revisa el texto.','Some terms were kept as written.'):''
  $('world').selectedIndex=o.world+1;blend();$('mix').value=o.mix??-1
  for(const k of ['style','color','mood','frame']){
   const choice=$('pick'+k)
+  if(k==='style'&&o.locks?.style&&!Array.from(choice.options).some(a=>a.value===o.locks.style))choice.add(new Option(o.locks.style,o.locks.style))
   choice.value=o.locks?.[k]||'Auto'
   if(choice.selectedIndex<0)choice.selectedIndex=0
  }
@@ -86,7 +93,12 @@ function renderHistory(){
  const b=document.createElement('button');b.textContent=(x.fav?'♥ ':'')+(x.rating||'–')+' ★ '+x.positive.slice(0,100)
  b.onclick=()=>{batch=[x];show(x);$('result').scrollIntoView()};$('history').append(b)}
 }
+function ready(on){
+ for(const e of $('result').querySelectorAll('button,textarea,select'))e.disabled=!on
+ for(const k of ['rating','reason','reject'])$(k).disabled=!on
+}
 function show(x){
+ ready(true);
  current=x;if(historyData.includes(x)){historyData=[x,...historyData.filter(y=>y!==x)];save()}restore(x.options)
  $('pos').value=x.positive;$('neg').value=x.negative;$('meta').textContent=x.profile+' / '+x.seed+' · '+worlds[x.parts.world+1]
  favoriteLabel();$('rating').value=x.rating||3;$('reason').value=x.reason||''
@@ -104,6 +116,9 @@ function show(x){
  if(batch.length>1)batch.forEach((r,i)=>{let b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-pressed',String(r===x));b.onclick=()=>show(r);$('batch').append(b)})
 }
 function generate(o,fixed=false){
+ if(o.exclude){o.originalExclude=o.originalExclude??o.exclude;o.exclude=translate(o.originalExclude).text}
+ if(o.original!==undefined&&translate(o.original).text!==o.base)o.original=o.base
+ if(o.original!==undefined){o.base=translate(o.original).text;o.focused=!!o.base.trim()}
  batch=[]
  let skipped=0
  for(let i=0;i<Number(o.count||1);i++){
@@ -116,7 +131,7 @@ function generate(o,fixed=false){
  if(fixed||(!duplicate&&!similar)||tries===14)break
  skipped++
  }
- const known=historyData.find(y=>y.positive===x.positive)
+ const known=historyData.find(y=>y.positive===x.positive&&y.options.original===x.options.original&&y.negative===x.negative)
  batch.push(known||x);if(!known)historyData.unshift(x)
  }
  historyData=historyData.filter((x,i)=>i<300||x.fav||x.rating).slice(0,800)
@@ -161,7 +176,7 @@ $('stars').onclick=()=>{stars=!stars;renderHistory()}
 $('rating').onchange=()=>{current.rating=+$('rating').value;current.rejected=false;save()}
 $('reject').onclick=()=>{current.rejected=true;current.reason=$('reason').value;save()}
 $('stats').onclick=()=>modal(t('Sorpréndeme pondera cada universo según estrellas, favoritos y rechazos. Sin entrenamiento.','Surprise weights worlds by ratings, favorites and rejections. No training.'))
-$('clear').onclick=()=>{undo=historyData;historyData=[];localStorage.removeItem('preset');save()}
+$('clear').onclick=()=>{for(const key of ['ffHistory13','ffText12'])localStorage.removeItem(key);$('recent').replaceChildren();$('saved').replaceChildren();undo=historyData;historyData=[];localStorage.removeItem('preset');save()}
 $('undo').onclick=()=>{if(undo){historyData=undo;save()}}
 function download(name,data){
  const a=document.createElement('a');a.download='fantasyforge.'+name;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -203,7 +218,7 @@ if(inspiration){
  vary.textContent=t('Crear otra variación','Create another variation')
  const defaults=options()
  const create=()=>generate({...defaults,...creative,base:'',exclude:'',count:'1',profile:'SDXL',mix:-1,seed:random()})
- vary.onclick=()=>{$('app').hidden=false;$('maker').hidden=true;create();$('result').scrollIntoView({block:'start'})}
+ vary.onclick=()=>{window.dispatchEvent(new Event('classic-mode'));$('app').hidden=false;$('maker').hidden=true;create();$('result').scrollIntoView({block:'start'})}
  panel.append(badge,vary)
  if(href){
   const back=document.createElement('a')
@@ -213,16 +228,17 @@ if(inspiration){
   panel.append(back)
  }
  document.querySelector('.hero').after(panel)
- if(reload&&samePage&&session.batch.length)resume();else create()
+ if(reload&&samePage&&session.batch.length)resume();else restore({...defaults,...creative,base:'',exclude:'',count:'1',profile:'SDXL',mix:-1,seed:random()})
 }else if(reload&&samePage&&session.batch.length){resume()}else if(/^#scene-[0-5]$/.test(location.hash)){
- recipe(document.querySelector('[href="'+location.hash+'"][data-recipe]'))
-}else if(historyData.length){resume()}else generate({...options(),world:8},true)
+ recipe(document.querySelector('[href="'+location.hash+'"][data-recipe]'),true)
+}else if(historyData.length){resume()}
+if(!current){ready(false);renderHistory()}
 if(location.protocol==='https:' && 'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
 
-function recipe(link){
- $('app').hidden=false;document.getElementById('maker').hidden=true
+function recipe(link,preload=false){
+ $('app').hidden=false;document.getElementById('maker').hidden=true;window.dispatchEvent(new Event('classic-mode'))
  const [world,style,color,mood,frame]=JSON.parse(link.dataset.recipe)
- generate({...options(),world,mix:-1,base:'',count:1,seed:random(),locks:{style,color,mood,frame}})
+ ;(preload?restore:generate)({...options(),world,mix:-1,base:'',original:'',count:1,seed:random(),locks:{style,color,mood,frame}})
  document.querySelector('#app').scrollIntoView()
 }
 document.querySelectorAll('[data-recipe]').forEach(link=>link.onclick=e=>{
@@ -244,4 +260,4 @@ for(const link of document.querySelectorAll('[data-jump]')){
 
 
 
-await start({C,t,generate,options,random,initial:!!inspiration||new URLSearchParams(location.search).has('source')||location.hash.startsWith('#scene-')||location.hash==='#app'||(reload&&session.batch.length>1),scene:()=>current})
+await start({C,t,generate,restore,options,random,initial:!!inspiration||new URLSearchParams(location.search).has('source')||location.hash.startsWith('#scene-')||location.hash==='#app'||(reload&&session.batch.length>1),creative:inspiration?.options,scene:()=>current})
