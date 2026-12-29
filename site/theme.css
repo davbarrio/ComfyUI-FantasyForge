@@ -135,3 +135,5 @@ section{padding:15px}.grid{grid-template-columns:1fr}.fields{gap:10px}h2{font-si
 @media(max-width:650px){#learn a:not(.action){font-size:14px;overflow-wrap:anywhere}.home .hero{background-size:100% 56vw,auto 56vw,auto;background-position:top,85% top}}
 
 @media(min-width:1081px){.paths b{font-size:17px}.paths{grid-template-columns:1fr 1.21fr}.paths .mint b{font-size:16px}}
+
+#app:empty{min-height:100vh}#balance{display:block;min-height:1.6em}#challenge{min-height:70px}

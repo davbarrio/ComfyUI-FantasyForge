@@ -1,4 +1,4 @@
-const cache='forge-studio-130'
+const cache='forge-studio-131'
 const files=['/','/en','/app.mjs','/batches.mjs','/create.mjs','/noctilva.mjs','/noctilva-v1.json','/engine.mjs','/translate.mjs','/lexicon.mjs','/library.mjs','/scenes.json','/lessons.json','/catalog.json','/collections.json','/theme.css','/citadel.webp','/icon.png','/manifest.webmanifest','/icon192.png','/icon512.png']
 self.oninstall=e=>e.waitUntil((async()=>{
  const store=await caches.open(cache)

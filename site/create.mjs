@@ -39,7 +39,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  document.querySelectorAll('a[href="#app"],a[href="#maker"]').forEach(a=>a.onclick=e=>{
   e.preventDefault()
   if(a.hash==='#maker'&&$('base').value)idea.value=$('base').value
-  mode(a.hash==='#app');metric(a.hash==='#app'?'mode-classic':'mode-ai');const el=document.querySelector(a.hash);el.tabIndex=-1;el.focus();el.scrollIntoView()
+  mode(a.hash==='#app');if(!$('maker').hidden&&location.protocol==='https:')refresh();metric(a.hash==='#app'?'mode-classic':'mode-ai');const el=document.querySelector(a.hash);el.tabIndex=-1;el.focus();el.scrollIntoView()
  })
  function collection(i,preload=false){
   const c=sets[i];if(!c)return
@@ -144,10 +144,10 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
    config=r.ok?await r.json():{}
   }catch{config={}}
   state(config)
-  if(config.enabled&&!window.turnstile&&!document.querySelector('#turnstile')){
+  if(!$('maker').hidden&&config.enabled&&!window.turnstile&&!document.querySelector('#turnstile')){
    const script=document.createElement('script')
    script.id='turnstile';script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,action:'prompt',callback:x=>token=x,'expired-callback':()=>token=null})}
+   script.onload=()=>{widget=turnstile.render('#challenge',{sitekey:config.sitekey,size:'flexible',action:'prompt',callback:x=>token=x,'expired-callback':()=>token=null})}
    script.onerror=()=>{config={};state(config)}
    document.head.append(script)
   }
