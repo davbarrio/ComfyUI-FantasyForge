@@ -12,13 +12,14 @@ const select=(id,label,arr)=>'<label>'+label+'<select id="'+id+'">'+arr.map(x=>'
 const worlds=['Auto',...C.world.map(w=>w[lang])]
 const keys=['subject','scene','style','light','color','lens','mood','air','near','event','frame']
 $('app').innerHTML=`
-<div class="grid"><section><h2><i>01</i>${t('Tu idea','Your idea')}</h2><label>${t('Idea opcional','Optional idea')}<textarea id="base" maxlength="1600" rows="2" placeholder="${t('Un tren de cristal atraviesa un bosque de luciérnagas','A crystal train crosses a firefly forest')}"></textarea></label><p class="hint">${t('Puedes escribir en español. Traducimos automáticamente las expresiones reconocidas al inglés','Write in English or Spanish. Recognised Spanish expressions are translated locally.')}</p><p id="unknown" role="status"></p>
+<div class="grid"><section><h2><i>01</i>${t('Tu idea','Your idea')}</h2><label>${t('Idea opcional','Optional idea')}<textarea id="base" maxlength="1600" rows="2" placeholder="${t('Un tren de cristal atraviesa un bosque de luciérnagas','A crystal train crosses a firefly forest')}"></textarea></label>
+<div class="row"><button id="go" class="primary">✦ ${t('Generar prompt','Generate prompt')}</button><button id="surprise">⚄ ${t('Sorpréndeme','Surprise me')}</button></div>
+<p class="hint">${t('Puedes escribir en español. Traducimos automáticamente las expresiones reconocidas al inglés','Write in English or Spanish. Recognised Spanish expressions are translated locally.')}</p><p id="unknown" role="status"></p>
 <div class="tiles">${[0,4,12,30,17,32].map((x,i)=>'<button data-w="'+x+'"><span aria-hidden="true">'+['♧','✧','♜','◈','❄','☽'][i]+'</span>'+worlds[x+1]+'</button>').join('')}</div>
 ${select('world',t('Los 40 universos','All 40 worlds'),worlds)}
 <div class="fields" id="direction">${['style','color','mood','frame'].map((k,i)=>select('pick'+k,[t('Estilo','Style'),t('Paleta','Palette'),t('Emoción','Mood'),t('Composición','Composition')][i],['Auto',...new Set([...(C.extraLocks[k]||[]),...C[k]])])).join('')}</div>
 
 <div class="fields">${select('profile',t('Modelo','Model'),['SDXL','FLUX','SD1.5','Generic'])}${select('count',t('Cantidad','Batch'),[1,5,10,25,50,100])}</div>
-<div class="row"><button id="go" class="primary">✦ ${t('Generar prompt','Generate prompt')}</button><button id="surprise">⚄ ${t('Sorpréndeme','Surprise me')}</button></div>
 <details><summary>${t('Ajustes avanzados','Advanced settings')}</summary><div class="fields"><label>${t('Semilla','Seed')}<input type="number" id="seed" min="0" max="4294967295" value="42"></label>${select('format',t('Encuadre','Format'),['landscape','portrait','square'])}${Object.entries(sliders).map(([k,l])=>'<label>'+l+' <output>50</output><input type=range id="'+k+'"></label>').join('')}
 ${['human','animal'].map((k,i)=>select(k,i?t('Animales','Animals'):t('Personas','People'),['auto','off','only'])).join('')}</div>
 ${select('mix',t('Mezcla compatible','Compatible blend'),['Auto'])}
