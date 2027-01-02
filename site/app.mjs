@@ -165,7 +165,8 @@ function generate(o,fixed=false){
  const photo=o.focused&&/\b(?:photo(?:graph(?:y|ic)?)?|(?:hyper|photo|ultra)?realistic|portrait|headshot|macro)\b/i.test(o.base)
  const locks={...o.locks},automatic=[...(o.automatic||[])]
  if(photo){
-  const auto={style:'photorealism',lens:['clean digital capture','fine film grain','selective focus','crisp microcontrast','subtle bokeh','deep focus'][seed%6]}
+  const frames=['eye level','three quarter view','central symmetry','rule of thirds','off-axis framing','frame within frame','deep perspective','leading lines','negative space above','subject on left','subject on right','balanced asymmetry','medium distance','axial alignment','lower third anchor','upper third focus','diagonal flow','open framing']
+  const auto={style:'photorealism',frame:frames[Math.floor(seed/6)%frames.length],lens:['clean digital capture','fine film grain','selective focus','crisp microcontrast','subtle bokeh','deep focus'][seed%6]}
   for(const [k,v] of Object.entries(auto))if(!locks[k]){locks[k]=v;automatic.push(k)}
  }
  x=forge(C,{...o,seed,locks,automatic})
