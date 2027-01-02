@@ -1,0 +1,971 @@
+{
+  "cinematic": {
+    "es": "Tren sobre un viaducto nocturno bajo una gran luna naranja",
+    "en": "A train crosses a viaduct beneath a huge orange moon",
+    "mini": [
+      288,
+      360
+    ],
+    "web": [
+      896,
+      1120
+    ]
+  },
+  "wet watercolor": {
+    "es": "Paraguas rojo sobre un puente de ladrillo reflejado en el canal",
+    "en": "A red umbrella on a brick bridge reflected in a canal",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "woodcut": {
+    "es": "Ola negra que se curva sobre una pequeña embarcación",
+    "en": "A towering black wave curls over a small boat",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "oil impasto": {
+    "es": "Girasoles amarillos de pincelada gruesa sobre azul intenso",
+    "en": "Yellow sunflowers in thick strokes against vivid blue",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "ink wash": {
+    "es": "Pinos oscuros y cumbres que se desvanecen en la niebla",
+    "en": "Dark pines and peaks receding into mist",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "tempera": {
+    "es": "Jarra de cobre con higos abiertos sobre un paño blanco",
+    "en": "Copper pitcher and split figs on white linen",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "soft pastel": {
+    "es": "Bailarina de puntillas ante un ventanal con cortinas rosas",
+    "en": "A dancer on pointe against a window with pink curtains",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "silverpoint": {
+    "es": "Concha en espiral de líneas finas sobre un fondo azul grisáceo",
+    "en": "A spiral shell in fine lines against a blue-grey ground",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "stained glass": {
+    "es": "Mariposa verde entre lirios blancos con contornos oscuros",
+    "en": "Green butterfly among white lilies with dark outlines",
+    "mini": [
+      202,
+      360
+    ],
+    "web": [
+      675,
+      1200
+    ]
+  },
+  "matte painting": {
+    "es": "Tren dorado sobre un viaducto que atraviesa las nubes",
+    "en": "A golden train on a viaduct above the clouds",
+    "mini": [
+      360,
+      360
+    ],
+    "web": [
+      1024,
+      1024
+    ]
+  },
+  "paper diorama": {
+    "es": "Casa entre montañas de papel dentro de un libro abierto",
+    "en": "A house among paper mountains inside an open book",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "clay animation": {
+    "es": "Dos tejones con relojes de bolsillo dorados",
+    "en": "Two badgers with gold pocket watches",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "cel shading": {
+    "es": "Piloto con visor naranja bajo un cielo de nubes claras",
+    "en": "Pilot wearing an orange visor under a bright cloudy sky",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "linocut": {
+    "es": "Silueta de un lobo aullando ante la luna llena",
+    "en": "Silhouette of a howling wolf against a full moon",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "graphite study": {
+    "es": "Perfil de un anciano con sombrero ante montañas grises",
+    "en": "Profile of an elderly man in a brimmed hat against grey mountains",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "gouache": {
+    "es": "Casas turquesas con tejados coral vistas desde arriba",
+    "en": "Turquoise houses with coral roofs seen from above",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "pixel art": {
+    "es": "Andén vacío iluminado en violeta frente a la ciudad",
+    "en": "Empty platform lit in violet against the city skyline",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "risograph": {
+    "es": "Bicicleta naranja con cestas sobre un fondo azul oscuro",
+    "en": "Orange bicycle with baskets against a deep blue ground",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "art nouveau": {
+    "es": "Mujer vestida de verde enmarcada por lirios y arcos dorados",
+    "en": "Woman in green framed by irises and golden arches",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "baroque oil": {
+    "es": "Erudito junto a una esfera y un libro a la luz de una vela",
+    "en": "Scholar beside a globe and an open book by candlelight",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "romantic landscape": {
+    "es": "Figura con capa roja frente a una cascada entre riscos",
+    "en": "Red-cloaked figure facing a waterfall between cliffs",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "pointillism": {
+    "es": "Barcas de colores y velas blancas sobre agua punteada",
+    "en": "Colourful boats and white sails on stippled water",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "architectural etching": {
+    "es": "Puente de piedra y escaleras junto a un canal vistos bajo un arco",
+    "en": "Stone bridge and canal steps viewed through an arch",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "illuminated manuscript": {
+    "es": "Dragón azul que rodea un texto con adornos dorados",
+    "en": "Blue dragon curled around lettering with gold ornament",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "mosaic": {
+    "es": "Pulpo turquesa de pequeñas teselas sobre un fondo arena",
+    "en": "Turquoise octopus in small tiles on a sandy ground",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "fresco": {
+    "es": "Bandada de pájaros en un muro ocre bajo un arco",
+    "en": "Flock of birds on an ochre wall beneath an arch",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "charcoal sketch": {
+    "es": "Cuervo negro posado en una rama desnuda",
+    "en": "Black raven perched on a bare branch",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "cyanotype": {
+    "es": "Frondas de helecho blancas sobre un rectángulo azul profundo",
+    "en": "White fern fronds against a deep blue rectangle",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "cutaway illustration": {
+    "es": "Interior en sección con escalera curva y dos plantas",
+    "en": "Cutaway room with a curved staircase joining two floors",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "storybook illustration": {
+    "es": "Ratón en una barca de madera entre los juncos",
+    "en": "Mouse in a wooden boat among reeds",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "screen print": {
+    "es": "Ciclista inclinado sobre el manillar entre curvas rojas",
+    "en": "Cyclist leaning over the handlebars amid red curves",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "ink stippling": {
+    "es": "Casco de buceo antiguo sombreado con puntos negros",
+    "en": "Vintage diving helmet shaded with black dots",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "colored pencil": {
+    "es": "Primer plano de un loro verde con una mancha roja en la frente",
+    "en": "Close view of a green parrot with a red forehead patch",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "porcelain relief": {
+    "es": "Flores blancas en relieve sobre una placa ovalada",
+    "en": "Raised white blossoms on an oval plaque",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "thread embroidery": {
+    "es": "Martín pescador azul y naranja sobre una rama otoñal",
+    "en": "Blue and orange kingfisher on an autumn branch",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "woven tapestry": {
+    "es": "Ciervo blanco entre troncos y hojas de tonos terrosos",
+    "en": "White stag among tree trunks and earth-toned foliage",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "miniature painting": {
+    "es": "Estanque turquesa con aves en un patio de naranjos",
+    "en": "Turquoise pool with birds in a courtyard of orange trees",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "chalk drawing": {
+    "es": "Cometa blanco sobre montañas rosas y una casa solitaria",
+    "en": "White comet above pink mountains and a lone house",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "scratchboard": {
+    "es": "Lechuza de alas abiertas trazada en blanco sobre negro",
+    "en": "Owl with outstretched wings drawn in white against black",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "acrylic glazing": {
+    "es": "Granadas rojas en un jarrón azul junto a una ventana",
+    "en": "Red pomegranates in a blue vase beside a window",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "vector illustration": {
+    "es": "Velero oscuro ante el sol bajo sobre el mar azul",
+    "en": "Dark sailboat against a low sun on a blue sea",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "low poly render": {
+    "es": "Río sinuoso en un valle verde de planos triangulares",
+    "en": "Winding river in a green valley of triangular facets",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "photoreal CGI": {
+    "es": "Tetera de acero pulido sobre una encimera de madera",
+    "en": "Polished steel kettle on a wooden countertop",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "digital airbrush": {
+    "es": "Nave espacial ante un planeta violeta sobre un bosque",
+    "en": "Spacecraft passing a violet planet above a forest",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "concept art": {
+    "es": "Monolito fracturado que flota sobre una grieta turquesa",
+    "en": "Fractured monolith floating above a turquoise rift",
+    "mini": [
+      240,
+      360
+    ],
+    "web": [
+      512,
+      768
+    ]
+  },
+  "ligne claire": {
+    "es": "Tranvía amarillo entre fachadas y cables aéreos",
+    "en": "Yellow tram between buildings and overhead wires",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "comic halftone": {
+    "es": "Detective con sombrero entre tramas rojas y turquesas",
+    "en": "Detective in a fedora against red and turquoise halftones",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "abstract geometry": {
+    "es": "Círculos negros y rojos divididos sobre fondo crema",
+    "en": "Split black and red circles on a cream background",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "sumi-e": {
+    "es": "Garza entre cañas delineadas con tinta gris",
+    "en": "Heron among reeds outlined in grey ink",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "encaustic painting": {
+    "es": "Hoja dorada de ginkgo sobre una superficie translúcida",
+    "en": "Golden ginkgo leaf on a translucent surface",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "marquetry": {
+    "es": "Zorro de vetas oscuras sobre madera clara",
+    "en": "Dark wood-grain fox against pale timber",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "lacquer painting": {
+    "es": "Carpas doradas sobre dos paneles negros",
+    "en": "Golden carp on two black panels",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "bronze relief": {
+    "es": "Cabeza de caballo con pátina verde y brillos de bronce",
+    "en": "Horse head with green patina and bronze highlights",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "block print": {
+    "es": "Filas de flores azules estampadas sobre fondo claro",
+    "en": "Rows of blue floral motifs printed on a pale ground",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "silk painting": {
+    "es": "Pájaro oscuro entre magnolias rosadas",
+    "en": "Dark bird among pink magnolias",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "origami sculpture": {
+    "es": "Grulla roja de papel plegado con sombra alargada",
+    "en": "Folded red paper crane casting a long shadow",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "quilted fabric": {
+    "es": "Colinas de franjas textiles bajo un sol naranja",
+    "en": "Hills of layered fabric strips beneath an orange sun",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "glass sculpture": {
+    "es": "Ola de vidrio turquesa dentro de una curva transparente",
+    "en": "Turquoise glass wave inside a clear curved form",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "architectural maquette": {
+    "es": "Biblioteca en miniatura bajo una campana de cristal",
+    "en": "Miniature library beneath a glass dome",
+    "mini": [
+      360,
+      360
+    ],
+    "web": [
+      1024,
+      1024
+    ]
+  },
+  "anatomical engraving": {
+    "es": "Ave de frente con ambas alas extendidas sobre papel sepia",
+    "en": "Front view of a bird with wings spread on sepia paper",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "stone lithograph": {
+    "es": "Barcas amarradas junto a un embarcadero entre la bruma",
+    "en": "Boats moored at a misty landing",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "photorealism": {
+    "es": "Pescador de barba blanca y gorra azul ante el puerto",
+    "en": "White-bearded fisherman in a blue cap beside the harbour",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Realismo fotográfico",
+      "en": "Photorealism",
+      "slug": "realismo-fotografico",
+      "key": "photorealism",
+      "explicacion": "Para que una escena cotidiana resulte creíble, relaciona la luz del cielo con su efecto en la piel, la tela y el agua.",
+      "definition": "Ground an everyday scene by tracing the light from the sky to the skin, cloth and water.",
+      "tip": "Compara la lana mate de la gorra con los reflejos del puerto. Pide luz nublada y deja visible el horizonte.",
+      "hint": "Contrast the matte wool cap with the reflections in the harbour. Ask for overcast light and a visible horizon.",
+      "style": "photorealism",
+      "idea": "White-bearded fisherman in a blue cap beside the harbour",
+      "ejemplo": "White-bearded fisherman in a blue cap beside the harbour, photorealism"
+    }
+  },
+  "hyperrealism": {
+    "es": "Rostro con pecas y cristales de nieve en la bufanda",
+    "en": "Freckled face with snow crystals on a scarf",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Hiperrealismo",
+      "en": "Hyperrealism",
+      "slug": "hiperrealismo",
+      "key": "hyperrealism",
+      "explicacion": "Elige una textura diminuta que deba leerse incluso en un plano amplio. Las pecas y la escarcha tienen bordes y reflejos distintos.",
+      "definition": "Pick a tiny texture that should remain visible even at a distance. Freckles and frost have different edges and highlights.",
+      "tip": "Pide luz rasante para el hielo y luz suave en las mejillas. Reduce la nitidez del fondo para evitar un aspecto artificial.",
+      "hint": "Use grazing light on the ice and softer light across the cheeks. Soften the background to avoid a brittle look.",
+      "style": "hyperrealism",
+      "idea": "Freckled face with snow crystals on a scarf",
+      "ejemplo": "Freckled face with snow crystals on a scarf, hyperrealism"
+    }
+  },
+  "editorial portrait": {
+    "es": "Retrato de una mujer de pelo rizado junto a un cristal mojado",
+    "en": "Portrait of a curly-haired woman beside rain-streaked glass",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Retrato editorial",
+      "en": "Editorial portrait",
+      "slug": "retrato-editorial",
+      "key": "editorial-portrait",
+      "explicacion": "El entorno puede sugerir el estado de ánimo de una persona. Una ventana lluviosa separa el espacio íntimo del movimiento exterior.",
+      "definition": "A setting can suggest a sitter’s mood. A rain-streaked window separates private space from a busy exterior.",
+      "tip": "Deja aire en la dirección de la mirada y enfoca el ojo más cercano. Compara el efecto de incluir o excluir el marco de la ventana.",
+      "hint": "Leave space in the direction of the gaze and focus on the nearer eye. Compare a crop with the window frame against one without it.",
+      "style": "editorial portrait",
+      "idea": "Portrait of a curly-haired woman beside rain-streaked glass",
+      "ejemplo": "Portrait of a curly-haired woman beside rain-streaked glass, editorial portrait"
+    }
+  },
+  "documentary photography": {
+    "es": "Artesano que trabaja en un violín sobre un banco de madera",
+    "en": "Craftsman working on a violin at a wooden bench",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Fotografía documental",
+      "en": "Documentary photography",
+      "slug": "fotografia-documental",
+      "key": "documentary-photography",
+      "explicacion": "Para contar un oficio, muestra una acción concreta y las huellas del trabajo. La herramienta en contacto con la madera explica el gesto.",
+      "definition": "To illustrate a craft, describe an action and the marks it leaves behind. Contact between tool and wood explains the gesture.",
+      "tip": "Incluye las dos manos y el banco de trabajo en un plano medio. Presenta la escena como recreación, sin atribuirle valor de testimonio.",
+      "hint": "Frame both hands and the workbench in a medium shot. Present the scene as a recreation without claiming documentary evidence.",
+      "style": "documentary photography",
+      "idea": "Craftsman working on a violin at a wooden bench",
+      "ejemplo": "Craftsman working on a violin at a wooden bench, documentary photography"
+    }
+  },
+  "macro photography": {
+    "es": "Caballito del diablo azul sujeto a un tallo verde",
+    "en": "Blue damselfly clinging to a green stem",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Macrofotografía",
+      "en": "Macro photography",
+      "slug": "macrofotografia",
+      "key": "macro-photography",
+      "explicacion": "Acerca al espectador a un sujeto pequeño mediante una referencia de escala. El grosor del tallo permite apreciar la delicadeza de las alas.",
+      "definition": "Use a scale cue to bring a tiny subject closer. The thickness of the stem makes the wings look especially delicate.",
+      "tip": "Alinea el plano de enfoque con los ojos y las alas. Prueba un fondo verde uniforme para separar las nervaduras transparentes.",
+      "hint": "Align the focus plane with the eyes and wings. Try an even green backdrop to separate transparent wing veins.",
+      "style": "macro photography",
+      "idea": "Blue damselfly clinging to a green stem",
+      "ejemplo": "Blue damselfly clinging to a green stem, macro photography"
+    }
+  },
+  "wildlife photography": {
+    "es": "Zorro rojo caminando en un bosque nevado",
+    "en": "Red fox walking through snowy woodland",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ]
+  },
+  "landscape photography": {
+    "es": "Cumbres rocosas reflejadas en un lago de montaña en calma",
+    "en": "Rocky peaks reflected in a still mountain lake",
+    "mini": [
+      360,
+      240
+    ],
+    "web": [
+      1200,
+      800
+    ],
+    "lesson": {
+      "titulo": "Fotografía de paisaje",
+      "en": "Landscape photography",
+      "slug": "fotografia-paisaje",
+      "key": "landscape-photography",
+      "explicacion": "Organiza la distancia en tres planos. Las piedras dan escala al lago y la línea de cumbres cierra el recorrido visual.",
+      "definition": "Organise distance into three planes. Stones establish the scale of the lake and the ridgeline gives the eye a destination.",
+      "tip": "Sitúa el horizonte en el centro para destacar la simetría. Bájalo al tercio inferior si prefieres enseñar el cielo.",
+      "hint": "Centre the horizon to emphasise symmetry. Lower it to the bottom third to give the sky more space.",
+      "style": "landscape photography",
+      "idea": "Rocky peaks reflected in a still mountain lake",
+      "ejemplo": "Rocky peaks reflected in a still mountain lake, landscape photography"
+    }
+  },
+  "epic fantasy": {
+    "es": "Cascada turquesa entre gigantescas agujas de roca",
+    "en": "Turquoise waterfall between towering rock spires",
+    "mini": [
+      246,
+      360
+    ],
+    "web": [
+      821,
+      1200
+    ],
+    "lesson": {
+      "titulo": "Fantasía épica",
+      "en": "Epic fantasy",
+      "slug": "fantasia-epica",
+      "key": "epic-fantasy",
+      "explicacion": "Construye una escala monumental mediante contrastes de tamaño. Una cascada continua permite recorrer la altura de la roca con la mirada.",
+      "definition": "Build monumental scale through size contrasts. A continuous waterfall guides the eye along the full height of the rock.",
+      "tip": "Usa un encuadre vertical y escalona las crestas con bruma. Reserva el turquesa más brillante para el cauce.",
+      "hint": "Use a vertical frame and separate successive ridges with mist. Reserve the brightest turquoise for the water.",
+      "style": "epic fantasy",
+      "idea": "Turquoise waterfall between towering rock spires",
+      "ejemplo": "Turquoise waterfall between towering rock spires, epic fantasy"
+    }
+  },
+  "dark fantasy": {
+    "es": "Fortaleza de ventanas violetas sobre una isla a la luz de la luna",
+    "en": "Fortress with violet windows on a moonlit island",
+    "mini": [
+      240,
+      360
+    ],
+    "web": [
+      512,
+      768
+    ],
+    "lesson": {
+      "titulo": "Fantasía oscura",
+      "en": "Dark fantasy",
+      "slug": "fantasia-oscura",
+      "key": "dark-fantasy",
+      "explicacion": "Sugiere una amenaza con la silueta y el espacio vacío. Las ventanas encendidas hacen que una fortaleza aislada parezca habitada.",
+      "definition": "Suggest unease through silhouette and empty space. Lit windows imply that an isolated fortress is inhabited.",
+      "tip": "Separa las torres del cielo con un borde de luz lunar. Mantén visibles los reflejos del agua en las sombras.",
+      "hint": "Separate the towers from the sky with a rim of moonlight. Retain the reflections in the dark water.",
+      "style": "dark fantasy",
+      "idea": "Fortress with violet windows on a moonlit island",
+      "ejemplo": "Fortress with violet windows on a moonlit island, dark fantasy"
+    }
+  },
+  "science fiction": {
+    "es": "Astronauta de frente enmarcado por un casco blanco",
+    "en": "Astronaut facing the viewer inside a white helmet",
+    "mini": [
+      288,
+      360
+    ],
+    "web": [
+      960,
+      1200
+    ],
+    "lesson": {
+      "titulo": "Ciencia ficción",
+      "en": "Science fiction",
+      "slug": "ciencia-ficcion",
+      "key": "science-fiction",
+      "explicacion": "Diseña tecnología imaginaria a partir de una función. El visor protege el rostro y delimita lo que puede verse del exterior.",
+      "definition": "Design imaginary technology around a function. A visor protects the face and limits what the viewer sees of the exterior.",
+      "tip": "Describe el cierre del casco y el reflejo del visor. Evita brillos sobre los ojos si la expresión es el centro de la escena.",
+      "hint": "Describe the helmet seal and the visor reflection. Keep glare away from the eyes when expression matters most.",
+      "style": "science fiction",
+      "idea": "Astronaut facing the viewer inside a white helmet",
+      "ejemplo": "Astronaut facing the viewer inside a white helmet, science fiction"
+    }
+  }
+}

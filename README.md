@@ -1,6 +1,6 @@
 # FantasyForge by TEKLAB
 
-**[Web 1.4](docs/web-1.4.md)** · [Public generator and AI budget](docs/web-1.3.md). Connect is restricted to private Studio.
+**[Web 1.5](docs/web-1.5.md)** · [Public generator and AI budget](docs/web-1.3.md). Connect is restricted to private Studio.
 
 [Open the generator](https://fantasyforge.teklabtools.com/en) · [Español](README.es.md) · [Catalog](docs/catalog.md)
 

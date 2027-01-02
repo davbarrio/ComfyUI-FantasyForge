@@ -6,23 +6,19 @@ function button(parent,label,fn){
 }
 export async function library({t,mode,metric,generate,options,random}){
  const get=async name=>(await fetch('/'+name+'.json')).json()
- const [all,scenes,art,atlas]=await Promise.all([get('lessons'),get('scenes'),get('art').catch(()=>[]),get('atlas').catch(()=>({}))])
+ const [all,scenes,art,atlas,notes]=await Promise.all([get('lessons'),get('scenes'),get('art').catch(()=>[]),get('atlas').catch(()=>({})),get('atlas-notes').catch(()=>({}))])
  const name=x=>t(x.titulo,x.en),desc=x=>t(x.explicacion,x.definition),tip=x=>t(x.tip,x.hint)
- const summaries=[
-  ['Luz natural y materiales creíbles, sin exagerar el detalle.','Natural lighting and convincing everyday textures.'],
-  ['Texturas minuciosas y reflejos precisos a corta distancia.','Fine surface textures and precise reflections up close.'],
-  ['La mirada, el gesto y el encuadre cuentan la historia.','Expression, gesture and framing tell the story.'],
-  ['Instantes espontáneos con luz y color naturales.','Candid moments in available light and natural colors.'],
-  ['Detalles diminutos a gran escala con foco selectivo.','Tiny details at large scale with selective focus.'],
-  ['Conducta animal y entorno en una misma toma.','Animal behavior and habitat in one frame.'],
-  ['Capas de terreno y profundidad atmosférica.','Layered terrain and atmospheric depth.'],
-  ['Arquitectura monumental y figuras a escala humana.','Monumental architecture against human scale.'],
-  ['Siluetas y sombras que sugieren lo desconocido.','Silhouettes and shadows hint at the unknown.'],
-  ['Tecnología y espacios imaginarios con una lógica visual.','Plausible technology in imagined environments.']
- ]
- const extra=[
- ['Realismo','Realism','photorealism','Light falling across worn leather'],['Hiperrealismo','Hyperrealism','hyperrealism','A linen sleeve with individual fibres in side light'],['Retrato','Portrait','editorial portrait','A violinist adjusting a string beside a window'],['Fotografía','Photography','documentary photography','A street vendor setting out fruit before sunrise'],['Macro','Macro','macro photography','A bead of dew magnifying a fern vein'],['Fauna','Wildlife','wildlife photography','An otter breaking the surface of a river'],['Paisaje','Landscape','landscape photography','A line of pines along a glacial lake'],['Fantasía épica','Epic fantasy','epic fantasy','A mountain fortress under a winged shadow'],['Fantasía oscura','Dark fantasy','dark fantasy','A knight beneath a ruined bell tower'],['Ciencia ficción','Science fiction','science fiction','An orbital dock lit by a blue planet']
- ].map(([titulo,en,style,idea],i)=>({titulo,en,style,idea,ejemplo:idea+', '+style,explicacion:summaries[i][0],definition:summaries[i][1]}))
+ const additions=Object.values(notes).flatMap(n=>n.lesson?[n.lesson]:[])
+ all.push(...additions)
+ const extra=[...additions.slice(0,5),all[86],...additions.slice(5)]
+ for(const x of [...all.slice(0,61),...extra]){
+  for(const id of ['art','pickstyle']){
+   const select=$(id)
+   const option=Array.from(select.options).find(o=>o.value===x.style)
+   if(option){option.value=x.style;option.textContent=name(x)}
+   else select.add(new Option(name(x),x.style))
+  }
+ }
  const categories=[t('Todas','All'),t('Cine y fotografía','Film and photography'),t('Fantasía y ficción','Fantasy and fiction'),t('Dibujo y pintura','Drawing and painting'),t('Grabado e impresión','Printmaking'),t('Materiales y 3D','Materials and 3D')]
  const styles=all.slice(0,61)
  const group=x=>{
@@ -46,16 +42,25 @@ export async function library({t,mode,metric,generate,options,random}){
   const c=$(id);if(!c||value==null)return
   if(c.tagName==='SELECT'&&!Array.from(c.options).some(o=>o.value===value))c.add(new Option(value,value))
   c.value=value;c.dispatchEvent(new Event('input'))
-  if(id==='art')c.dispatchEvent(new Event('change'))
+  if(id==='art'||id==='pickstyle')c.dispatchEvent(new Event('change',{bubbles:true}))
  }
  function apply(x,withText,preload=false){
   dialog.close()
   const classic=!$('app').hidden,i=all.indexOf(x),field=classic?'base':'idea'
   if(x.style){
    set(classic?'pickstyle':'art',x.style)
-   if(classic&&!withText&&!$('base').value&&i<0)set('base',x.idea||x.ejemplo)
+
   }
-  if(withText&&i!==79&&i!==80&&i!==81)set(field,x.idea||(x.style&&x.ejemplo.startsWith(x.style+', ')?x.ejemplo.slice(x.style.length+2):x.ejemplo))
+  const n=!x.image&&notes[x.style]
+  if(withText&&n){
+   const before=$(field).value
+   let undo=$('undoAtlas')
+   if(!undo){undo=el('button',t('Recuperar texto anterior','Restore previous text'));undo.id='undoAtlas'}
+   undo.onclick=()=>{set(field,before);undo.remove();$(field).focus()}
+   if(before)($(field).closest('label')||$(field)).after(undo)
+   else undo.remove()
+   set(field,n.en)
+  }else if(withText&&i!==79&&i!==80&&i!==81)set(field,x.idea||(x.style&&x.ejemplo.startsWith(x.style+', ')?x.ejemplo.slice(x.style.length+2):x.ejemplo))
   if(i>=61&&i<84){
    const model=['SDXL','SDXL','SD 1.5','FLUX','Midjourney','Generic'][i-61]
    if(model){
@@ -91,21 +96,44 @@ export async function library({t,mode,metric,generate,options,random}){
   $(field).focus();$(classic?'app':'maker').scrollIntoView()
  }
  function actions(x){
-  const q=el('blockquote',x.prompt||x.ejemplo);body.append(q)
+  const q=el('blockquote',notes[x.style]&&!x.image?notes[x.style].en+', '+x.style:x.prompt||x.ejemplo);body.append(q)
   const row=el('div');row.className='row';body.append(row)
   const b=button(row,t('Copiar','Copy'),async()=>{try{await navigator.clipboard.writeText(q.textContent);b.textContent='✓ OK';metric('copy')}catch{getSelection().selectAllChildren(q)}})
-  if(x.style)button(row,t('Usar estilo','Use style'),()=>apply(x,false))
-  button(row,t('Probar ejemplo','Try example'),()=>apply(x,true)).className='mint'
+  if(x.style)button(row,t('Usar este estilo','Use this style'),()=>apply(x,false))
+  button(row,t('Probar este ejemplo','Try this example'),()=>apply(x,true)).className='mint'
  }
- function figure(x){
-  const i=all.indexOf(x),img=el('img')
-  const src=scenes.find(s=>s.style===x.style)||scenes[({7:1,8:10,9:4})[extra.indexOf(x)]]|| (i===44?scenes[11]:null)
-  img.src=atlas[x.style]||src?.image||'/figures/'+(i<0?92+extra.indexOf(x):i)+'.svg'
-  img.alt=src?.alt||t('Esquema de ','Diagram of ')+name(x)
+ function figure(x,large=false){
+  const i=all.indexOf(x),img=el('img'),n=notes[x.style]
+  const fallback='/figures/'+(i>=97?i+1:i)+'.svg'
+  img.decoding='async'
+  if(n&&atlas[x.style]){
+   const file=atlas[x.style]
+   ;[img.width,img.height]=n[large?'web':'mini']
+   img.alt=t(n.es,n.en)
+   img.onerror=()=>{
+    if(large){large=false;img.src=file.replace('/web/','/mini/');return}
+    img.onerror=null;img.alt=name(x);img.src=fallback
+   }
+   if(!large)img.loading='lazy'
+   img.src=large?file:file.replace('/web/','/mini/')
+  }else{img.src=fallback;img.alt=name(x)}
   return img
  }
+ function illustrate(x){
+  const n=notes[x.style]
+  const zoom=button(body,'',()=>dialog.classList.toggle('zoom'))
+  zoom.setAttribute('aria-label',t('Ampliar o reducir','Toggle zoom'))
+  zoom.append(figure(x,true))
+  if(n){
+   body.append(el('p',x.titulo+' · '+x.en),el('p',n.es))
+   const a=el('a',t('Imágenes creadas por NOCTILVA','Images created by NOCTILVA'))
+   a.href='https://noctilva.com/';a.rel='noreferrer'
+   body.append(a,el('small',t(' · Recreación con IA',' · AI recreation')))
+  }
+  body.append(el('p',desc(x)),el('p',tip(x)))
+ }
  function detail(x){
-  show(name(x));body.append(figure(x),el('p',desc(x)),el('p',tip(x)))
+  show(name(x));illustrate(x)
   actions(x)
   if(all.includes(x)){
    const a=el('a',t('Leer la guía','Read guide'));a.className='read'
@@ -122,14 +150,15 @@ export async function library({t,mode,metric,generate,options,random}){
  }
  let favorites=savedStyles('ffArtFavorites'),recent=savedStyles('ffArtRecent'),styleFilter=''
  const save=(key,a)=>{try{localStorage.setItem(key,JSON.stringify(a))}catch{}}
- $('art').addEventListener('change',()=>{
-  const k=$('art').value
+ for(const id of ['art','pickstyle'])$(id).addEventListener('change',()=>{
+  const k=$(id).value
   if(!k)return
   recent=[k,...recent.filter(id=>id!==k)].slice(0,12)
   save('ffArtRecent',recent)
  })
+ let target='art'
  function selectArt(x){
-  set('art',x.style)
+  set(target,x.style)
   browser.close()
  }
  function paint(){
@@ -143,12 +172,13 @@ export async function library({t,mode,metric,generate,options,random}){
    const card=el('article');tiles.append(card);card.dataset.style=x.style
    const tile=button(card,name(x),()=>selectArt(x))
    tile.className='styleTile'
+   tile.setAttribute('aria-current',String($(target).value===x.style))
    const image=figure(x);image.loading='lazy';tile.prepend(image)
-   card.append(el('p',desc(x)))
+   card.append(el('p',notes[x.style]?.[document.documentElement.lang]||desc(x)))
    const tools=el('div');card.append(tools)
    button(tools,t('Ampliar','Preview'),()=>{
-    show(name(x));body.append(figure(x),el('p',desc(x)))
-    button(body,t('Usar estilo','Use style'),()=>{dialog.close();selectArt(x)}).className='mint'
+    show(name(x));illustrate(x)
+    button(body,t('Usar este estilo','Use this style'),()=>{dialog.close();selectArt(x)}).className='mint'
    })
    const star=button(tools,'♡',()=>{
     favorites=favorites.includes(x.style)?favorites.filter(k=>k!==x.style):[x.style,...favorites]
@@ -172,7 +202,14 @@ export async function library({t,mode,metric,generate,options,random}){
   paint()
  }
  picker.onchange=$('artQuery').oninput=paint
- $('chooseArt').onclick=()=>{paint();browser.showModal();browser.scrollTop=0}
+ document.body.append(browser)
+ const classicPicker=el('button',t('Explorar estilos por categoría','Explore styles by category'))
+ classicPicker.id='classicArt'
+ $('direction').before(classicPicker)
+ for(const [b,id] of [[classicPicker,'pickstyle'],[$('chooseArt'),'art']]){
+  b.setAttribute('aria-haspopup','dialog')
+  b.onclick=()=>{target=id;paint();browser.showModal();browser.scrollTop=0;$('artQuery').focus()}
+ }
  let expanded=false
  function render(){
   const q=norm($('findStyle').value.trim()),cat=+$('category').value
@@ -217,7 +254,7 @@ export async function library({t,mode,metric,generate,options,random}){
   $('photos').replaceChildren()
   $('total').textContent=filtered.length+' '+t('escenas disponibles','available scenes')
   if(!filtered.length){
-   $('total').textContent+=t(' · Ejercicios de fotografía, sin imagen',' · Photography exercises without images')
+   $('total').textContent+=t(' · Ejercicios de fotografía',' · Photography exercises')
    for(const x of all.slice(84).filter(x=>n===1||x.slug.includes("hiperrealista")))button($('photos'),name(x),()=>detail(x))
   }
   filtered.forEach((x,i)=>{
@@ -225,6 +262,6 @@ export async function library({t,mode,metric,generate,options,random}){
   })
  }
  filters.forEach((f,i)=>button($('filters'),f,()=>filter(i)));filter(0)
- const index=Number(location.hash.match(/^#apply-(\d{1,2})$/)?.[1])
- if(all[index])apply(all[index],true,true)
+ const match=location.hash.match(/^#(apply|style)-(\d{1,3})$/)
+ if(match&&all[match[2]])apply(all[match[2]],match[1]==='apply',true)
 }

@@ -80,12 +80,18 @@ def build(out):
     atlas=json.loads((out/'atlas.json').read_bytes())
     if len(atlas)!=71 or any(x['style'] not in atlas for x in lessons[:61]):
         raise ValueError('Incomplete style atlas')
+    from import_atlas import size
+    notes=json.loads((out/'atlas-notes.json').read_bytes())
+    lessons.extend(n['lesson'] for n in notes.values() if 'lesson' in n)
+    if len(lessons)!=101 or set(notes)!=set(atlas):raise ValueError('Missing notes')
+    media={}
+    for key,src in atlas.items():
+        if src!='/atlas/web/'+key.lower().replace(' ','-')+'.webp' or not re.fullmatch('/atlas/web/[a-z0-9-]+[.]webp',src):raise ValueError(key)
+        for folder in ('mini','web'):
+            if list(size((out/src[1:].replace('/web/','/'+folder+'/')).read_bytes()))!=notes[key][folder]:raise ValueError(key)
     figures=out/'figures';figures.mkdir(exist_ok=True)
-    for i,name in enumerate([r['en'] for r in lessons]+['Realism','Hyperrealism','Portrait','Photo','Macro','Wildlife','Landscape','Epic','Dark','Sci-fi']):
+    for i,name in enumerate([r['en'] for r in lessons[:92]]+['Realism','Hyperrealism','Portrait','Photo','Macro','Wildlife','Landscape','Epic','Dark','Sci-fi']):
         (figures/f'{i}.svg').write_text(diagram(i,name),'utf8')
-    for src in atlas.values():
-        if not re.fullmatch(r'/(?:figures/[0-9]+[.]svg|assets/estilos/[a-z0-9-]+[.]webp)',src) or not (out/src[1:]).is_file():
-            raise ValueError('Unknown public style asset')
     routes=[]
     for en in (0,1):
         def t(a,b):return b if en else a
@@ -95,7 +101,38 @@ def build(out):
         def note(i,x):
             image=atlas.get(x.get('style'),f'/figures/{i}.svg')
             return f"""<section id="s{i}"><h2>{title(x)}</h2><img src="{image}" width="300" height="160" loading="lazy" alt="{title(x)}"><p>{x[t('explicacion','definition')]}</p><blockquote>{html.escape(x['ejemplo'])}</blockquote><button data-copy>{t('Copiar','Copy')}</button><p>{x[t('tip','hint')]}</p><a href="{home}#apply-{i}">{t('Aplicar al generador','Apply to generator')} →</a></section>"""
-        for i in [*range(-2,61),*range(84,92)]:
+        def picture(row,thumb=False):
+            style=row['style']
+            n=notes[style]
+            url=atlas[style]
+            src=url.replace('/web/','/mini/') if thumb else url
+            w,h=n['mini' if thumb else 'web']
+            alt=html.escape(n[lang])
+            tag=f'<img src="{src}" width="{w}" height="{h}" decoding="async" alt="{alt}"'
+            if thumb:return tag+' loading="lazy">'
+            return f'<figure class="study"><a href="{url}" aria-label="{t("Ampliar","Enlarge")} · {alt}">{tag}></a><figcaption>{alt} · {credit}</figcaption></figure>'
+        credit=t('Recreación con IA','AI recreation')+' · <a href="https://noctilva.com/" rel="noreferrer">'+t('Imágenes creadas por NOCTILVA','Images created by NOCTILVA')+'</a>'
+        def study(i,x):
+            n=notes.get(x['style'])
+            if not n:return note(i,x)
+            prompt=n['en']+', '+x['style']
+            return f"""<section id="s{i}"><h2>{x['titulo']} · {x['en']}</h2>
+{picture(x)}<p>{x[t('explicacion','definition')]}</p>
+<h3>{t('Descripción en español','Spanish description')}</h3><p lang="es">{n['es']}</p>
+<h3>{t('Prompt en inglés','English prompt')}</h3><blockquote lang="en">{prompt}</blockquote><button data-copy>{t('Copiar','Copy')}</button>
+<p>{x[t('tip','hint')]}</p>
+<div class="row"><a href="{home}#style-{i}">{t('Usar este estilo','Use this style')}</a>
+<a href="{home}#apply-{i}">{t('Probar este ejemplo','Try this example')} →</a></div>
+<p><a href="{t('/iluminacion','/cinematic-light')}">{t('Cómo dirigir la luz','Lighting guide')}</a> · <a href="{t('/ajustes','/settings-guide')}#s75">{t('Composición','Composition')}</a></p></section>"""
+        def directory():
+            cards=[]
+            for j in [0,*range(92,97),86,*range(97,101),44,*range(1,44),*range(45,61)]:
+                r=lessons[j]
+                cards.append(f'<a href="{route(r)}">{picture(r,True)}<strong>{title(r)}</strong></a>')
+            guides=''.join(f'<li><a href="{route(r)}">{title(r)}</a></li>' for r in lessons[84:92] if r['style'] not in notes)
+            return f'<p>{credit}</p><div class="styleIndex">{"".join(cards)}</div><h2>{t("Ejercicios fotográficos","Photography exercises")}</h2><ul>{guides}</ul>'
+        groups=[[0,9,44,98,99,100,43,20],[1,4,48,54,6,37,32,14,26],[2,13,38,53,60,22,59,7,31],[3,5,15,19,25,39,49,36],[8,24,33,51,52,57,50],[10,28,58,55,11,41,42],[12,45,46,16,40,47,17,30,21],[18,23,29,34,35,56,27],[92,93,94,84,87,95,91],[96,85,86,97,90],[88,89,42,92]]
+        for i in [*range(-2,61),*range(84,len(lessons))]:
             x=lessons[i]
             path=route(x) if i>=0 else index if i==-1 else t('/ajustes','/settings-guide')
             other=('/estilos/'+x['slug'] if en else '/styles/'+x['key']) if i>=0 else t('/styles','/estilos') if i==-1 else t('/settings-guide','/ajustes')
@@ -105,10 +142,11 @@ def build(out):
             crumb=t('Estilos','Styles')
             body=f'<nav><a href="{home}">FantasyForge</a> / <a href="{index}">{crumb}</a> / <a href="{other}">{t("EN","ES")}</a></nav><h1>{name}</h1>'
             if i==-2:body+=''.join(note(n,lessons[n]) for n in range(61,84))
-            elif i==-1:body+=''.join(f'<h2><a href="{route(r)}">{title(r)}</a></h2><p>{r[t("explicacion","definition")]}</p>' for r in lessons[:61]+lessons[84:])
+            elif i==-1:body+=directory()
             else:
-                body+=note(i,x)
-                related=[lessons[n] for n in sorted(range(84,92) if i>=84 else range(61),key=lambda j:abs(i-j)) if n!=i][:2]
+                body+=study(i,x)
+                group=next(g for g in groups if i in g)
+                related=[lessons[j] for j in sorted(group,key=lambda j:abs(i-j)) if j!=i][:3]
                 body+='<h2>'+t('Prueba de contraste','Comparison exercise')+'</h2>'
                 for r in related:
                     body+=f'<p><a href="{route(r)}">{title(r)}</a> · {r[t("explicacion","definition")]}</p>'
@@ -118,18 +156,30 @@ def build(out):
             if i==-2:trail=[(home,'FantasyForge'),(path,name)]
             schema=json.dumps({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':k+1,'name':v,'item':origin+u} for k,(u,v) in enumerate(trail)]})
             doc=f"""<!doctype html><html lang="{lang}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{name} | FantasyForge</title><meta name=description content="{html.escape(description)}"><link rel=canonical href="{origin+path}"><link rel="alternate" hreflang="es" href="{origin+es}"><link rel="alternate" hreflang="en" href="{origin+eng}"><link rel="alternate" hreflang="x-default" href="{origin+es}"><meta property="og:url" content="{origin+path}"><meta property="og:title" content="{name}"><meta property="og:description" content="{html.escape(description)}"><meta property="og:image" content="{origin}/og-{lang}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel=stylesheet href="/theme.css"><script type="application/ld+json">{schema}</script><article>{body}</article><script type="module" src="/examples.mjs"></script><script type="module" src="/consent.mjs"></script><footer><button hidden data-core-privacy>{t('Preferencias de privacidad','Privacy choices')}</button><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a href="/legal">Legal</a><a href="https://teklabtools.com/contacto/">TEKLAB</a></footer></html>"""
+            if i>=0 and x['style'] in notes:
+                n=notes[x['style']]
+                url=origin+atlas[x['style']]
+                media[origin+path]=(url,*n['web'])
+                obj={'@context':'https://schema.org','@type':'ImageObject','contentUrl':url,'caption':n[lang],'width':n['web'][0],'height':n['web'][1],'creditText':'NOCTILVA','creator':{'@type':'Organization','name':'NOCTILVA','url':'https://noctilva.com/'},'digitalSourceType':'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'}
+                doc=doc.replace('<article>',f'<meta property="og:image:alt" content="{html.escape(n[lang])}"><script type="application/ld+json">{json.dumps(obj)}</script><article>')
             file=out/(path[1:]+'.html');file.parent.mkdir(exist_ok=True);file.write_text(doc,'utf8');routes.append(path)
     for f in out.rglob('*.html'):
         if 'analytics' in f.parts:continue
         s=f.read_text('utf8')
         lang='en' if 'lang="en"' in s else 'es'
         s=s.replace('<link rel=icon href="/icon.png">','').replace('<meta charset=utf-8>','<meta charset=utf-8><link rel="icon" href="/favicon.ico"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-        s=re.sub('(<meta property="og:image" content=")[^"]+"',r'\g<1>'+origin+'/og-'+lang+'.jpg"',s)
+        key=origin+'/'+f.relative_to(out).with_suffix('').as_posix()
+        url,w,h=media.get(key,(origin+'/og-'+lang+'.jpg',1200,630))
+        s=re.sub('(<meta property="og:image" content=")[^"]+"',r'\g<1>'+url+'"',s)
         if f.name in ['index.html','en.html']:
             s=s.replace('<header>', '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@type':'WebSite','url':origin,'name':'FantasyForge'})+'</script><header>')
         if 'property="og:image"' in s:
-            s=s.replace('<meta property="og:image"', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image"')
+            s=s.replace('<meta property="og:image"', f'<meta name="twitter:image" content="{url}"><meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image"')
         f.write_text(s,'utf8')
     urls=sorted(origin+('/' if f.stem=='index' else '/'+f.relative_to(out).with_suffix('').as_posix()) for f in out.rglob('*.html') if f.name!='404.html' and 'analytics' not in f.parts)
-    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>','utf8')
+    def entry(u):
+        image='<image:image><image:loc>'+media[u][0]+'</image:loc></image:image>' if u in media else ''
+        return '<url><loc>'+u+'</loc>'+image+'</url>'
+    if len(media)!=142 or len(set(urls))!=185:raise ValueError('Unexpected Atlas routes')
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+''.join(map(entry,urls))+'</urlset>','utf8')
     return routes
