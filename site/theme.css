@@ -158,3 +158,25 @@ section{padding:15px}.grid{grid-template-columns:1fr}.fields{gap:10px}h2{font-si
 #artBrowser .styleTile:hover,#artBrowser .styleTile:focus-visible{background:#123756}
 @media(max-width:950px){.artTools,#artList{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}}
 @media(max-width:480px){#artList .styleTile{font-size:clamp(.78rem,3.8vw,.94rem)}#artList article>div{margin:auto .25rem .4rem}#artBrowser button,#artBrowser select{font-size:.85rem;padding:.45rem .28rem}#artList p{font-size:.81rem;margin:.2rem .4rem .65rem}.artTools input,.artTools select{grid-column:1/-1}}
+
+.aiBridge{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center;margin-top:.85rem}
+.aiBridge small{font-weight:400;letter-spacing:normal;color:#c6d9e8;font-size:.92rem;line-height:1.45}
+#bridgeQuota{color:#89edd7}
+#aiCost{flex-basis:100%}
+#enhance{font-size:.98rem;min-height:44px;color:#99ecd9;border-color:#487e81;white-space:normal}
+#enhance.needsReview{border-color:#f6cb60;color:#ffe19b;background:#322c21}
+#unknown{color:#ffdc91;margin:.45rem 0}
+#unknown:empty,#deviceText:empty{display:none}
+#maker,#app,#result{scroll-margin-top:1rem}
+#maker .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+#maker .quick button{grid-column:auto}
+#maker #aiStatus:empty{min-height:0;margin:0}
+#app .hint{font-size:.91rem}
+#maker #idea{min-height:7rem}
+#maker #create:disabled{opacity:.68}
+@media(max-width:600px){
+ #maker .quick{grid-template-columns:1fr}
+ #app .row:has(#go){display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+ #app #go,#app #surprise,#enhance{font-size:.94rem;white-space:normal;min-height:46px;padding:.4rem}
+ .aiBridge{gap:.3rem}
+}

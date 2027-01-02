@@ -18,7 +18,7 @@ def prepare():
     require((site/'citadel.webp').read_bytes()[8:12]==b'WEBP', 'Invalid image')
     for lang in ['index','en']:
         require((site/(lang+'.html')).read_text('utf8').count('data-recipe=')==6, 'Missing recipes')
-    for test in ['editorial','noctilva','batches','ai','budget','v13','gemma']:
+    for test in ['editorial','noctilva','batches','ai','budget','v13','gemma','translation']:
         subprocess.run(['node','tests/'+test+'.mjs'],check=True)
     # Reject local files that could leak into Pages via copytree.
     tracked=set(run('git','ls-files','site').splitlines())

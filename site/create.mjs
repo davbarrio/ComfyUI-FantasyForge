@@ -12,7 +12,7 @@ export function resolveStyle(text,manual){
  if(/fauna|wildlife|animales/.test(q))tags.push('wildlife')
  return tags.join(', ')||'Match the medium and style requested in the idea'
 }
-export async function start({C,t,generate,restore,options,random,creative,scene}){
+export async function start({C,t,generate,restore,options,random,creative,scene,manual}){
  const sets=await (await fetch('/collections.json')).json()
  const lang=document.documentElement.lang
  const say=s=>$('feedback').textContent=s
@@ -36,18 +36,43 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  addEventListener('classic-mode',()=>mode(true))
  $('base').addEventListener('input',()=>idea.value=$('base').value)
  idea.oninput=()=>$('base').value=idea.value
- if(creative){
+ function applyInspiration(){
+  if(!creative)return
   const mapping={style:'art',light:'opt-light',color:'opt-palette',mood:'opt-mood',frame:'opt-frame'}
   for(const [key,value] of Object.entries(creative.locks)){
    const select=$(mapping[key]);if(!select)continue
    if(!Array.from(select.options).some(o=>o.value===value))select.add(new Option(value,value))
    select.value=value
   }
-  idea.value=C.world[creative.world]?.en||''
+  idea.value=$('base').value||C.world[creative.world]?.en||''
   for(const [key,value] of Object.entries({fantasy:creative.fantasy,realism:creative.real,format:creative.format})){
    if(value==null)continue
-   const el=$('opt-'+key);el.add(new Option(value,value));el.value=value
+   const el=$('opt-'+key);if(!Array.from(el.options).some(o=>o.value===String(value)))el.add(new Option(value,value));el.value=value
   }
+ }
+ if(!$('base').value)applyInspiration()
+ addEventListener('restore-inspiration',applyInspiration)
+ $('enhance').onclick=()=>{
+  if(busy)return
+  const o=options()
+  idea.value=$('base').value
+  $('target').value=o.profile==='SD1.5'?'SD 1.5':o.profile
+  $('target').onchange()
+  const set=(id,value)=>{
+   const el=$(id)
+   if(el.tagName==='SELECT'&&value&&!Array.from(el.options).some(x=>x.value===String(value)))el.add(new Option(value,value))
+   el.value=value??''
+  }
+  set('art',o.locks.style||'')
+  for(const [k,id] of Object.entries({color:'palette',mood:'mood',frame:'frame',lens:'lens',light:'light'}))set('opt-'+id,o.locks[k])
+  for(const [k,id] of Object.entries({real:'realism',fantasy:'fantasy',format:'format'}))set('opt-'+id,manual.has(k)?o[k]:'')
+  set('opt-theme',o.world>=0?C.world[o.world][lang]:'')
+  set('opt-exclude',o.exclude)
+  set('opt-language','English')
+  if(manual.has('detail'))set('opt-detail',+o.detail<34?'minimal':+o.detail>66?'intricate':'balanced')
+  mode(false);metric('mode-ai')
+  if(location.protocol==='https:')refresh()
+  idea.focus({preventScroll:true});$('maker').scrollIntoView({block:'start'})
  }
  document.querySelectorAll('a[href="#app"],a[href="#maker"]').forEach(a=>a.onclick=e=>{
   e.preventDefault()
@@ -66,10 +91,11 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
  }
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.previousElementSibling.textContent,b))
  $('clip').onclick=()=>copy(out.value)
- let index=0,previous='',busy=false,config={},widget,token
+ $('recoverDraft').onclick=()=>{if(previous)display({positive:previous,negative:priorNegative},t('Recuperado','Restored'))}
+ let index=0,previous='',priorNegative='',busy=false,config={},widget,token
  const reveal=()=>{mode(false);out.focus({preventScroll:true});$('output').scrollIntoView({block:'center'})}
  function display(row,label){
-  previous=out.value;out.value=row.positive;neg.value=row.negative||'';$('minus').hidden=!neg.value;say(label)
+  priorNegative=neg.value;previous=out.value;$('recoverDraft').hidden=!previous;out.value=row.positive;neg.value=row.negative||'';$('minus').hidden=!neg.value;say(label)
  }
  $('target').onchange=()=>{if(['Midjourney','FLUX','Generic'].includes($('target').value)){neg.value='';$('minus').hidden=true}}
  $('sample').onclick=()=>{index=(index+1)%examples.length;idea.value=examples[index][0];idea.oninput();$('versions').replaceChildren()}
@@ -134,7 +160,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
   expired:t('Verificación caducada. Verifica de nuevo.','Verification expired. Verify again.'),
   verification:t('Completa la verificación de Cloudflare.','Complete Cloudflare verification.'),
   format:t('La IA devolvió un formato inválido. Conservas tu crédito.','Invalid AI output. Your credit is intact.'),
-  provider:t('Granite no respondió correctamente. Conservas tu crédito.','Granite failed. Your credit is intact.'),
+  provider:t('Gemma no respondió correctamente. Conservas tu crédito.','Gemma failed. Your credit is intact.'),
   budget:t('No se pudo consultar la cuota.','Quota service unavailable.'),
   invalid:t('Revisa la longitud de tu idea y ajustes.','Check idea and settings length.'),
   paused
@@ -149,6 +175,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
   $('aiNav').lastChild.textContent=label
   $('balance').textContent=enabled?t(data.left+' de '+data.limit+' consultas gratis disponibles',data.left+' of '+data.limit+' free requests available'):label
   const msg=data.error==='daily'?quota:data.error==='global'?globalQuota:enabled?$('balance').textContent:paused
+  $('bridgeQuota').textContent=data.enabled?t(data.left+' de '+data.limit+' disponibles',data.left+' of '+data.limit+' available'):label
   $('availability').textContent=msg
   if(!data.reset||!data.now||!data.enabled)return
   const start=performance.now()
@@ -166,11 +193,12 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
    say(paused);$('availability').scrollIntoView();return
   }
   if(!$('aiConsent').checked){note(t('Confirma el envío del texto a Cloudflare.','Confirm sending the text to Cloudflare.'));$('aiConsent').focus();return}
+  if($('opt-exclude').value.length>180){note(t('Reduce las exclusiones a 180 caracteres.','Shorten exclusions to 180 characters.'));$('opt-exclude').closest('details').open=true;$('opt-exclude').focus();return}
   if(!token){note(messages.verification);$('challenge').scrollIntoView({block:'center'});return}
   const text=['create','three','surprise'].includes(action)?idea.value:out.value
   if(!text.trim()&&action!=='surprise'){note(t('Escribe una idea o genera primero un prompt.','Enter an idea or generate a prompt first.'));return}
   const id=crypto.randomUUID(),start=Date.now(),headers={'Content-Type':'application/json'}
-  busy=true;lock();notice.setAttribute('aria-busy','true')
+  busy=true;$('create').textContent=t('Generando…','Generating…');lock();notice.setAttribute('aria-busy','true')
   const update=()=>note(t('La IA está desarrollando tu idea…','AI is developing your idea…')+' '+Math.floor((Date.now()-start)/1000)+' s')
   update();progress=setInterval(update,1000)
   try{
@@ -197,7 +225,7 @@ export async function start({C,t,generate,restore,options,random,creative,scene}
    clearInterval(progress);notice.removeAttribute('aria-busy')
    token=null
    try{window.turnstile?.reset(widget)}catch{note(messages.verification)}
-   await refresh();busy=false;lock()
+   await refresh();busy=false;$('create').textContent=t('Generar mi prompt con IA','Generate my prompt with AI');lock()
   }
  }
  $('create').onclick=()=>run('create');document.querySelector('[data-op]').onclick=()=>run('vary')
